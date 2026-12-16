@@ -8,7 +8,6 @@ import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-fi
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
-import { Table, type ColumnDef } from "@/components/zeta/data-display/table"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import {
@@ -96,11 +95,11 @@ const stateCounts: Readonly<Record<string, number>> = {
 }
 
 const cityCounts = [
-  { name: "Los Angeles", value: 1230 },
-  { name: "New York", value: 1120 },
-  { name: "Houston", value: 980 },
-  { name: "Chicago", value: 860 },
-  { name: "Phoenix", value: 720 },
+  { name: "Los Angeles, CA", value: 1230 },
+  { name: "New York, NY", value: 1120 },
+  { name: "Houston, TX", value: 980 },
+  { name: "Chicago, IL", value: 860 },
+  { name: "Phoenix, AZ", value: 720 },
 ]
 
 const reportData: Record<TabId, readonly { title: string; description: string; labels: readonly string[]; weights: readonly number[] }[]> = {
@@ -213,12 +212,6 @@ function DonutCard({ title, description, data, centerValue, centerLabel }: Donut
   )
 }
 
-const compositionColumns: ColumnDef<CompositionDatum>[] = [
-  { accessorKey: "label", header: "Category" },
-  { accessorKey: "count", header: "HCPs", meta: { align: "right" } },
-  { accessorKey: "percentage", header: "% of audience", meta: { align: "right" } },
-]
-
 const compositionViews = {
   Specialty: providerComposition,
   Subspecialty: [
@@ -240,7 +233,6 @@ type CompositionView = keyof typeof compositionViews
 
 function ProviderCompositionCard() {
   const [dimension, setDimension] = React.useState<CompositionView>("Specialty")
-  const [detailView, setDetailView] = React.useState<"chart" | "table">("chart")
   const data = compositionViews[dimension]
   const total = data.reduce((sum, item) => sum + item.count, 0)
 
@@ -253,19 +245,16 @@ function ProviderCompositionCard() {
       </header>
       <CardBody className="grid gap-3 px-5 pb-5 pt-3">
         <div className="flex min-h-5 flex-wrap items-center justify-end gap-2"><div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <Button key={view} size="Extra Small" type={dimension === view ? "Outline" : "Ghost"} aria-pressed={dimension === view} onClick={() => setDimension(view)}>{view}</Button>)}</div></div>
-        {detailView === "chart" ? (
-          <PackageChartBoundary><PieChart
-            data={data.map((item) => ({ name: item.label, value: item.count }))}
-            type="donut"
-            centerValue={total.toLocaleString()}
-            centerLabel="HCPs"
-            legend="breakdown"
-            height={224}
-            label={`${dimension} distribution`}
-          /></PackageChartBoundary>
-        ) : <Table data={[...data]} columns={compositionColumns} getRowId={(item) => item.label} selectable={false} showPagination={false} showColumnMenu={false} aria-label={`${dimension} composition table`} />}
+        <PackageChartBoundary><PieChart
+          data={data.map((item) => ({ name: item.label, value: item.count }))}
+          type="donut"
+          centerValue={total.toLocaleString()}
+          centerLabel="HCPs"
+          legend="breakdown"
+          height={224}
+          label={`${dimension} distribution`}
+        /></PackageChartBoundary>
         <p className="text-xs text-muted-foreground">Percentages are based on {total.toLocaleString()} HCPs in the selected audience.</p>
-        <div className="flex justify-center gap-1"><Button size="Icon Extra Small" type={detailView === "chart" ? "Default" : "Ghost"} aria-label="Show composition chart" aria-pressed={detailView === "chart"} onClick={() => setDetailView("chart")} /><Button size="Icon Extra Small" type={detailView === "table" ? "Default" : "Ghost"} aria-label="Show composition table" aria-pressed={detailView === "table"} onClick={() => setDetailView("table")} /></div>
       </CardBody>
       <footer className="flex items-start gap-2 border-t border-border bg-muted/40 px-5 py-3 text-xs leading-[18px] text-muted-foreground"><LucideSparklesFigma aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" /><p className="min-w-0 flex-1"><strong className="font-semibold text-foreground">{data[0]?.label}</strong> represents the largest share of this audience.</p></footer>
     </Card>
@@ -313,17 +302,19 @@ function StateMapCard() {
   const [geoView, setGeoView] = React.useState<"state" | "city">("state")
   const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
   const isStateView = geoView === "state"
+  const geographicControls = (
+    <div className="flex justify-end" role="group" aria-label="Geographic view">
+      <Button size="Extra Small" type={isStateView ? "Secondary" : "Ghost"} aria-pressed={isStateView} onClick={() => setGeoView("state")}>State</Button>
+      <Button size="Extra Small" type={!isStateView ? "Secondary" : "Ghost"} aria-pressed={!isStateView} onClick={() => setGeoView("city")}>City</Button>
+    </div>
+  )
+
   return (
-    <div className="grid gap-2">
-      <div className="flex justify-end" role="group" aria-label="Geographic view">
-        <Button size="Extra Small" type={isStateView ? "Secondary" : "Ghost"} aria-pressed={isStateView} onClick={() => setGeoView("state")}>State</Button>
-        <Button size="Extra Small" type={!isStateView ? "Secondary" : "Ghost"} aria-pressed={!isStateView} onClick={() => setGeoView("city")}>City</Button>
-      </div>
-      <PackageChartBoundary><ChartCard
+    <PackageChartBoundary><ChartCard
         title="Geographic footprint"
         subtitle={isStateView ? "HCP concentration by state" : "HCP concentration by city"}
         icon={<MapPinned aria-hidden="true" />}
-        kpi={isStateView ? { label: "Top state", value: "CA 5,960" } : { label: "Top city", value: "Los Angeles 1,230" }}
+        kpi={isStateView ? { label: "Top state", value: "CA 5,960" } : { label: "Top city", value: "Los Angeles, CA 1,230" }}
         insight={isStateView ? "California, New York, and Texas have the highest HCP concentration." : "Los Angeles, New York, and Houston are the highest-concentration cities."}
       >
         {isStateView ? <GeoMap
@@ -334,6 +325,8 @@ function StateMapCard() {
           legend
           valueLabel="HCPs"
           formatValue={(value) => value.toLocaleString()}
+          controls={geographicControls}
+          height={260}
           label="United States state concentration map"
         /> : <RankedBars
           data={cityCounts}
@@ -341,10 +334,11 @@ function StateMapCard() {
           labels="beside"
           limit={5}
           formatValue={(value) => value.toLocaleString()}
+          controls={geographicControls}
+          height={260}
           label="City-level HCP concentration"
         />}
       </ChartCard></PackageChartBoundary>
-    </div>
   )
 }
 
