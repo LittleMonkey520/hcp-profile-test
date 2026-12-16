@@ -21,3 +21,4 @@ src/components/olympus/
 starter-shells.json
 .vercel
 .env*
+public/olympus-package-compat.css

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-brand="zeta">
-      <body>{children}</body>
+      <body><link rel="stylesheet" href="/olympus-package-compat.css" />{children}</body>
     </html>
   )
 }

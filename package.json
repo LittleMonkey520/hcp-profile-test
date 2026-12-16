@@ -9,7 +9,10 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "design-system:check": "node .codex/skills/scripts/audit-hand-built-ui.js .",
-    "build": "npm run design-system:check && next build"
+    "build": "npm run design-system:check && next build",
+    "postinstall": "node vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/build-css.cjs . public/olympus-package-compat.css",
+    "predev": "node vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/build-css.cjs . public/olympus-package-compat.css",
+    "prebuild": "node vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/build-css.cjs . public/olympus-package-compat.css"
   },
   "dependencies": {
     "next": "^15.5.29",
@@ -64,7 +67,7 @@
     "react-hook-form": "^7.81.0",
     "react-icons": "^5.7.0",
     "react-medium-image-zoom": "^5.4.8",
-    "react-resizable-panels": "^4.12.2",
+    "react-resizable-panels": "4.14.8",
     "recharts": "^3.8.0",
     "sonner": "^2.0.7",
     "swiper": "^14.0.6",
@@ -79,7 +82,12 @@
     "zustand": "^4.0.0",
     "d3": "^7.9.0",
     "@types/d3": "^7.4.3",
-    "@xyflow/react": "^12.11.0"
+    "@xyflow/react": "^12.11.0",
+    "@olympus/ui": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-ui-0.2.12.tgz",
+    "@olympus/charts": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-charts-0.0.16.tgz",
+    "@olympus/motion": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-motion-0.0.5.tgz",
+    "@olympus/tokens": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-tokens-0.1.9.tgz",
+    "@radix-ui/react-portal": "1.2.3"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
@@ -89,5 +97,8 @@
     "tailwindcss": "^4.3.0",
     "@tailwindcss/postcss": "^4.3.0",
     "postcss": "^8.0.0"
+  },
+  "overrides": {
+    "react-resizable-panels": "$react-resizable-panels"
   }
 }

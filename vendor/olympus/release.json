@@ -1,0 +1,9 @@
+{
+  "distributionCommit": "9995f00661296b6894057d69ef1b09c9d904b1f7",
+  "releaseId": "8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8",
+  "adapterId": "b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793",
+  "peers": {
+    "panels": "4.14.8",
+    "portal": "1.2.3"
+  }
+}
