@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { scaleQuantize } from "d3"
-import { ChevronDown, UsersRound } from "lucide-react"
+import { ChevronDown, PieChart as PieChartIcon, UsersRound } from "lucide-react"
 import { Label, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
@@ -242,14 +242,14 @@ function ProviderCompositionCard() {
   const total = data.reduce((sum, item) => sum + item.count, 0)
 
   return (
-    <Card>
-      <CardHeader
-        title="Provider composition"
-        description="Distribution of validated HCPs"
-        action={<div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <Button key={view} size="Extra Small" type={dimension === view ? "Outline" : "Ghost"} aria-pressed={dimension === view} onClick={() => setDimension(view)}>{view}</Button>)}</div>}
-        className="items-start"
-      />
-      <CardBody className="grid gap-3 px-4 pb-4">
+    <Card className="gap-0 p-0">
+      <header className="flex items-start gap-3 px-5 pt-5">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-chart-1/15 text-chart-1"><PieChartIcon aria-hidden="true" className="size-4" /></div>
+        <div className="min-w-0 flex-1"><h3 className="truncate text-sm font-semibold leading-5 text-foreground">Provider composition</h3><p className="truncate text-xs leading-[18px] text-muted-foreground">Distribution of validated HCPs</p></div>
+        <div className="shrink-0 text-right"><div className="text-xs text-muted-foreground">Total HCPs</div><div className="text-2xl font-semibold leading-7 tabular-nums tracking-tight text-foreground">{total}</div></div>
+      </header>
+      <CardBody className="grid gap-3 px-5 pb-5 pt-3">
+        <div className="flex min-h-5 flex-wrap items-center justify-end gap-2"><div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <Button key={view} size="Extra Small" type={dimension === view ? "Outline" : "Ghost"} aria-pressed={dimension === view} onClick={() => setDimension(view)}>{view}</Button>)}</div></div>
         {detailView === "chart" ? (
           <div className="grid gap-4 lg:grid-cols-2">
             <ChartContainer config={{ value: { label: dimension, color: "hsl(var(--chart-1))" } }} className="h-56 w-full" aria-label={`${dimension} distribution`}>
@@ -268,6 +268,7 @@ function ProviderCompositionCard() {
         <p className="text-xs text-muted-foreground">Percentages are based on {total.toLocaleString()} HCPs in the selected audience.</p>
         <div className="flex justify-center gap-1"><Button size="Icon Extra Small" type={detailView === "chart" ? "Default" : "Ghost"} aria-label="Show composition chart" aria-pressed={detailView === "chart"} onClick={() => setDetailView("chart")} /><Button size="Icon Extra Small" type={detailView === "table" ? "Default" : "Ghost"} aria-label="Show composition table" aria-pressed={detailView === "table"} onClick={() => setDetailView("table")} /></div>
       </CardBody>
+      <footer className="flex items-start gap-2 border-t border-border bg-muted/40 px-5 py-3 text-xs leading-[18px] text-muted-foreground"><LucideSparklesFigma aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" /><p className="min-w-0 flex-1"><strong className="font-semibold text-foreground">{data[0]?.label}</strong> represents the largest share of this audience.</p></footer>
     </Card>
   )
 }
