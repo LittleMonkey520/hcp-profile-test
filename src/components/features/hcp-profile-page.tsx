@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown, ChevronUp, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
+import { ChevronDown, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -66,20 +66,6 @@ const tabs = [
   { id: "location", label: "Location & commerce" },
   { id: "crm", label: "CRM comparison" },
 ] as const
-
-interface BriefSection {
-  id: string
-  label: string
-  summary: string
-}
-
-const briefSections: readonly BriefSection[] = [
-  { id: "audience-at-a-glance", label: "Audience at a glance", summary: "Review provider mix and geographic concentration across the selected HCP audience." },
-  { id: "prescribing-behavior-trends", label: "Prescribing behavior & trends", summary: "Compare prescription volume, competitive therapy activity, payer mix, and loyalty signals." },
-  { id: "content-section", label: "Content & TV", summary: "See the clinical topics and viewing interests that can inform content and media planning." },
-  { id: "location-section", label: "Location & commerce", summary: "Understand observed location categories and commerce signals for the selected audience." },
-  { id: "crm-section", label: "CRM comparison", summary: "Compare audience scale and specialty depth before activation." },
-]
 
 const providerComposition = [
   { label: "Cardiology", value: 35, count: 250, percentage: "35.2%" },
@@ -397,28 +383,11 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
-  const [briefExpanded, setBriefExpanded] = React.useState(false)
-  const [pendingSectionId, setPendingSectionId] = React.useState<string | null>(null)
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
   const specialtyCount = Math.min(10, selected.reduce((sum, audience) => sum + audience.specialties, 0))
   const subSpecialtyCount = Math.min(18, selected.reduce((sum, audience) => sum + audience.subSpecialties, 0))
-  const summary = selected.length > 1
-    ? "The combined audience broadens specialist reach while retaining strong high-value channel overlap. Review each source independently in CRM comparison before activation."
-    : selected[0]?.id === "endocrinology-list" || selected[0]?.id === "neurology-list"
-      ? "This Zeta specialist audience offers immediate planning scale with strong digital and CTV reach."
-      : "This validated client audience is concentrated in specialist care and ready for channel planning."
-
-  React.useEffect(() => {
-    if (presentationMode !== "all-data" || pendingSectionId === null) return
-    document.getElementById(pendingSectionId)?.scrollIntoView({ behavior: "smooth", block: "start" })
-    setPendingSectionId(null)
-  }, [pendingSectionId, presentationMode])
-
-  const navigateToSection = (sectionId: string) => {
-    setPresentationMode("all-data")
-    setPendingSectionId(sectionId)
-  }
+  const brief = "Cardiology accounts for 35.2% of providers, California leads the state footprint with 5,960 HCPs, and Meridian Health represents 45% of payer mix."
 
   if (selectedIds.length === 0) {
     return (
@@ -450,14 +419,10 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         className="w-full pt-4 [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
       <section className="grid gap-4">
-        <Card aria-labelledby="ai-summary-heading" className="gap-0 p-0">
+        <Card aria-labelledby="athena-brief-heading" className="gap-0 p-0">
           <CardBody className="grid gap-4 p-6">
-            <div className="flex items-center justify-between gap-4"><div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h1 id="ai-summary-heading" className="text-base font-semibold leading-6 text-foreground">AI Summary</h1></div><span className="text-xs text-muted-foreground">Audience brief</span></div>
-            <p className="text-sm leading-5 text-foreground">{summary}</p>
-            {briefExpanded ? <ul className="grid gap-3 pl-5 text-sm leading-5 text-foreground">
-              {briefSections.map((section) => <li key={section.id}><span>{section.summary} </span><a href={`#${section.id}`} onClick={() => navigateToSection(section.id)} className="font-medium text-primary underline underline-offset-2">Explore {section.label}</a></li>)}
-            </ul> : null}
-            <Button variant="outline" className="w-full" aria-expanded={briefExpanded} onClick={() => setBriefExpanded((expanded) => !expanded)}>{briefExpanded ? "See less" : "See more"}{briefExpanded ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}</Button>
+            <div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h1 id="athena-brief-heading" className="text-base font-semibold leading-6 text-foreground">Athena Brief</h1></div>
+            <p className="text-sm leading-5 text-foreground">{brief}</p>
           </CardBody>
         </Card>
         <div className="grid gap-4 lg:grid-cols-3">
