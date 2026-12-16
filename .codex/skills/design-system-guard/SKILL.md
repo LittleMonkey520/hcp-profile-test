@@ -5,15 +5,19 @@ description: Apply Olympus component, token, shell, and fallback rules before ed
 
 ## Preflight
 
-Before UI work, read `.proto/preflight.json` once per task. Recheck if the file or recorded design-system commit changes. Continue with `designSystem.ok: true`. If `designSystem.needsRefresh` is true, stop the UI edit and direct the user to **Olympus Design Studio → Refresh design system**. Olympus Design Studio owns refresh and codegen.
+Before UI work, read `.proto/preflight.json` once per task. Recheck if the file or recorded design-system commit changes. Continue with `designSystem.ok: true`. If refresh is indicated solely because the local design system is stale (`stale: true`, `missing: false`, and no local error), continue normal UI work using the installed revision. A newer revision alone does not require refresh; updates are user-triggered. For missing, broken, or uncertain local materialization, stop the UI edit and direct the user to **Olympus Design Studio → Refresh design system**. Olympus Design Studio owns refresh and codegen.
 
-If preflight is missing, ask the user to open the project in Olympus Design Studio. For an explicit fallback check, run `bash .codex/skills/scripts/verify-design-system.sh "$(pwd)"`. Exit 1 or 2 calls for the same refresh. A local pass only verifies remote freshness when the configured remote was reachable.
+If preflight is missing, ask the user to open the project in Olympus Design Studio. For an explicit fallback check, run `bash .codex/skills/scripts/verify-design-system.sh "$(pwd)"`. Exit 1 indicates missing or broken materialization; exit 0 indicates a locally complete copy, including when a newer remote revision exists. A local pass only verifies remote freshness when the configured remote was reachable.
 
 Use the relevant rules from `AGENTS.md` and `shell-constraints.json`. Use the preflight commit and `src/design-system/meta.json` profile/source to identify the materialized runtime. Read supporting files only if they resolve the current decision.
 
+For a request to create or update a design in Figma, find the relevant Olympus Figma library or existing design-system instances and use them with their applicable variables and styles. Inspect matches and configure their properties rather than redrawing existing components. If a needed asset or access is unavailable, investigate supported alternatives and report the gap; complete independent work where feasible. Follow the available Figma workflow for the requested output.
+
 ## Resolve each UI component
 
-Search before editing page or feature UI. Look up each distinct requested control or block by its specific name and try relevant synonyms if needed. Reuse a verified match in the task while the design-system commit, API, and requested variant are unchanged.
+Search before adding or changing page or feature UI. Look up each distinct requested control or block by its specific name and try relevant synonyms if needed. Reuse a verified match in the task while the design-system commit, API, and requested variant are unchanged. Removing existing UI without introducing a replacement does not require catalog lookup.
+
+First identify the outcome and which existing component owns the affected behavior or region. If the initial component or approach cannot fulfill the request, trace its relevant owners and inspect their public configuration, slots, and composition options. Choose a supported path that fulfills the request before introducing another component or reporting a blocker. Keep the investigation targeted and respect read-only boundaries and fallback rules.
 
 ```bash
 node .codex/skills/scripts/catalog-search.js "ComponentName" --project "$(pwd)" --limit 5
@@ -25,6 +29,8 @@ node .codex/skills/scripts/catalog-search.js "ComponentName" --project "$(pwd)" 
 - Use supplied Figma references for the requested page composition. Resolve design-system component APIs, tokens, icons, and shell boundaries from the local Olympus runtime.
 
 **Cards.** Use `Card` from `@/components/zeta/cards/card` for a generic surface, including an empty card. `<Card />` is valid when the surface is intentionally empty. Use `CardBody` for content and let `Card` provide the surface and default padding. For file upload or drop zones, use `CardLibraryUpload` from `@/components/zeta/cards/card-library-upload`. Wire browse via `buttonProps`, drag state and handlers via its public props, and file validation and upload in the feature.
+
+**Charts.** For standalone charts, use `ChartCard` from `@olympus/charts` instead of a generic `Card`; provide its required title and render the chart as children. Do not wrap a component that already renders its own card surface (including Olympus `*Card` components); check its API or source.
 
 ### When the catalog has a gap
 
@@ -41,6 +47,10 @@ Keep Olympus around the missing feature. A page assembled from existing componen
 - Keep status labels within the owning data model's allowed values. Convey state, progress, counts, and selection once. Use helper text for information the UI does not convey. Show content directly when navigation, filters, or a step control would have only one option.
 
 ## Verify an edit
+
+For a clear request to remove one picked object of any type, review the focused diff and affected references to confirm the intended occurrence was removed through project-owned usage, data, or supported configuration, with no unintended shared-definition or shell changes or dangling references. Do not require a catalog lookup, project-wide type-check, or design-system audit solely for that removal. Run additional checks when the change, a failure, or the user warrants them. If preview verification is explicitly off, do not run it; otherwise use the available preview to check the affected route when feasible. Report any preview verification not performed.
+
+For other edits:
 
 1. For focused edits, run `npm run type-check` when TypeScript changed and `npm run design-system:check` for UI changes. Use `npm run build` for dependency or build-config changes, shell or route architecture, broad changes, production-only behavior, or a PR or release gate. Keep Next.js production and live development output separate. Reuse checks the build already runs.
 2. Use `ods_verify_preview` when offered. Otherwise use a headless browser on the existing preview. Check the affected route after hydration for a blank screen, server errors, and React/Next.js errors. Exercise each changed control. Use a visible browser only if requested or required for authentication.

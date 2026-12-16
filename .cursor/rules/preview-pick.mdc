@@ -1,0 +1,21 @@
+---
+description: "Edits an element picked in the Olympus preview using its resolved text or public component props."
+alwaysApply: false
+---
+
+Read the request's pick snapshot first. Use `.proto/selection.json` when the request supplies no snapshot. For `Picked elements (N):`, apply the request to each targeted entry in `elements`. Keep the edit scoped to the selection unless the user requests a broader change. Start source lookup with the listed paths and the owning file's direct parent or child import. If those cannot fulfill the request, trace relevant ownership and configuration further as needed to find a supported path. Skip repository scans, snapshot directory searches and repeated `data-figma-id` lookups.
+
+## Choose the edit path
+
+- **Plain text only.** With `editPolicy: editable` and a resolved `textSourceFile` and `textSourceLine`, read only that source location after the snapshot and change the literal. Keep the markup and props. Batch exact replacements in the same file. For an unresolved text location, ask for a pick of the text. Skip setup, the design-system guard and catalog lookup for this path.
+- **Single-object removal.** For an unambiguous request to delete one picked object, use focused source inspection to remove that specific occurrence through its project-owned usage, data, or supported configuration. This applies to any object type, including interactive or dynamic UI. Remove related code only when it is confirmed unused; never delete or change a shared definition to remove one occurrence. Preserve unrelated content and behavior, shell ownership, and read-only design-system files. Review the focused diff and follow the guard's picked-removal verification. If the target, ownership, or effect is unclear, resolve it before editing; ask for a fresh pick if it remains ambiguous. Use the normal workflow if the requested change is broader.
+- **Controlled status.** If `textEditPolicy` is `controlled-status` or the UI is a status badge, status pill, or tag, use the owning prop with an exact value from `componentApiChain[].propConstraints`, including any prefix such as `Type=Archived`. If absent, inspect the listed component source and its local type or option declarations. Leave the value unchanged if the allowed list is unavailable or excludes the request.
+- **Public component configuration.** Follow `componentApiChain` from child to parent and inspect the owning component's public API in the listed source. Find its usage at `ownerSourceFile` and `ownerSourceLine`. Use a supported prop first, including for default text in read-only chrome. If props cannot represent the structure and the component accepts `children`, compose existing Olympus components in that slot.
+
+For UI changes, follow `/design-system-guard`, including its guidance for using a stale but intact installed revision. For additions or changes, resolve each requested control or block in the catalog even when its usage is known. Use a matching export in the editable usage and name its import in the handoff. Use the guard's fallback rule for gaps. For removal-only requests, identify the project-owned usage and remove it and directly related unused code without modifying the design system; no replacement lookup is needed.
+
+## Respect the edit policy
+
+An editable file comes from `textSourceFile` or `sourceFile` and its listed line. Generated design-system files are read-only regardless of the pick. For `design-system-readonly`, treat source and catalog files as API references. Try the owning prop or slot path first. If the API has no supported route or the editable owner cannot be resolved, summarize `editGuidance` and the applicable design-system refresh or approved feature extension. For `unknown`, use the pick resolver fallback and ask one question only if the target remains unresolved.
+
+Confirm in one line with `✔ preview-pick — edited — [result]` or `✔ preview-pick — blocked — [reason]`.

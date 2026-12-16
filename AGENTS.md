@@ -83,7 +83,10 @@ When the user pastes Proto pick context or references `.proto/selection.json`, f
 - Run `npm run design-system:check` before handoff; `npm run build` runs it automatically.
 
 ## On First Launch
-- Run `/prototype-setup`
+- Run `/prototype-setup` for local prototype checks and starter setup.
+- For Figma in ODS+ Codex chat, authorize Figma in System setup → Connections and use a new Codex chat. Use the ODS+ Figma tools when advertised. This guidance supersedes the Figma Desktop Bridge instructions in older bundled skills.
+- Read the linked file with `ods_figma_read_metadata` or `ods_figma_read_design`. When the user requests edits, use `ods_figma_edit` for the target file. Let the user decide any pending ODS+ approvals in chat.
+- Create a Figma file only on a current explicit request and when a file-creation tool is advertised. If creation is unavailable, ask the user to create and link a blank Figma Design file. Treat `CREATE_NEW_FIGMA` as a setup preference and continue code-only work while Figma access is pending.
 
 ## Validation before handoff
 

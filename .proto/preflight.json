@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "checkedAt": "2026-12-16T17:15:18.676Z",
+  "codex": {
+    "ok": true,
+    "loggedIn": true,
+    "email": null,
+    "authMethod": null,
+    "error": null
+  },
+  "figmaMcp": {
+    "ok": true,
+    "active": false,
+    "port": null
+  },
+  "shell": {
+    "ok": true,
+    "wired": true,
+    "designSystem": "olympus"
+  },
+  "designSystem": {
+    "ok": true,
+    "commit": "d069ca219403220aa469a1e4388fa9873bf3d02c",
+    "remoteCommit": "d069ca219403220aa469a1e4388fa9873bf3d02c",
+    "missing": false,
+    "stale": false,
+    "needsRefresh": false,
+    "error": null,
+    "message": "Olympus design system is up to date (d069ca219403)."
+  },
+  "devServer": {
+    "ok": true,
+    "ready": true,
+    "url": "http://127.0.0.1:3000",
+    "port": 3000
+  },
+  "figma": {
+    "fileUrl": null,
+    "createNewFigma": false,
+    "needsPhase": false
+  },
+  "prototypeSetup": {
+    "skipCodexAuthCheck": true,
+    "skipFigmaMcpCheck": true,
+    "skipComposeAppShell": true,
+    "skipDesignSystemGuard": true,
+    "skipRefreshDesignSystem": true
+  }
+}

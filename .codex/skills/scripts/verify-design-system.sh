@@ -66,7 +66,6 @@ if command -v git >/dev/null 2>&1 && [[ -n "$COMMIT" && -n "$OLYMPUS_REPOSITORY"
   REMOTE_COMMIT=$(git ls-remote "$OLYMPUS_REPOSITORY" "refs/heads/$OLYMPUS_REF" 2>/dev/null | awk '{print $1}' || true)
   if [[ -n "$REMOTE_COMMIT" && "$COMMIT" != "$REMOTE_COMMIT" ]]; then
     echo "  ⚠  Olympus is stale — local ${COMMIT:0:12} → remote ${REMOTE_COMMIT:0:12}"
-    echo "     Use Olympus Design Studio → Refresh design system before UI work."
     STALE=1
   elif [[ -n "$REMOTE_COMMIT" ]]; then
     echo "  ✔  matches Olympus/$OLYMPUS_REF (${COMMIT:0:12})"
@@ -85,8 +84,8 @@ fi
 
 if [[ "$STALE" -eq 1 ]]; then
   echo ""
-  echo "⚠ Olympus copy is behind GitHub main — refresh before continuing UI work."
-  exit 2
+  echo "ℹ Olympus copy is behind the configured remote; the installed copy is complete and can be used. Refresh is user-triggered."
+  exit 0
 fi
 
 echo "✔ Olympus design system materialized and complete"

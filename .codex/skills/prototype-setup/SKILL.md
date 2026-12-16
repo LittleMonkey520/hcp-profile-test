@@ -3,7 +3,7 @@ name: prototype-setup
 description: Read Olympus Design Studio preflight and finish the first-time setup of a scaffolded Olympus prototype.
 ---
 
-Read `.proto/preflight.json`. Olympus Design Studio already checks authentication and supplies the components, icons, tokens and starter shell. If preflight is missing, open the project in Olympus Design Studio. If `designSystem.needsRefresh` is true, use **Olympus Design Studio → Refresh design system**. A ready project has both `designSystem.ok` and `devServer.ready`. Report an unready dev server separately from design-system status.
+Read `.proto/preflight.json`. Olympus Design Studio already checks authentication and supplies the components, icons, tokens and starter shell. If preflight is missing, open the project in Olympus Design Studio. Follow the guard to distinguish an installed but stale design system, which can still be used, from missing or broken materialization that needs **Olympus Design Studio → Refresh design system**. Report an unready dev server separately from design-system status.
 
 - Skip the Figma phase when `figma.needsPhase` is false.
 - When the Figma phase is needed and `figmaMcp.ok` is false, ask the user to start Figma Desktop Bridge and rerun preflight.
