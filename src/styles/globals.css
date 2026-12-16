@@ -1,5 +1,4 @@
 @import '../design-system/tokens/globals.css';
-@import '@olympus/charts/styles.css';
 
 @import "tailwindcss" source(none);
 @source "../**/*.{js,ts,jsx,tsx,mdx}";

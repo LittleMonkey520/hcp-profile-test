@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ChevronDown, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart } from "@olympus/charts"
+import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
@@ -41,6 +42,14 @@ interface DistributionDatum {
 interface CompositionDatum extends DistributionDatum {
   count: number
   percentage: string
+}
+
+interface PackageChartBoundaryProps {
+  children: React.ReactNode
+}
+
+function PackageChartBoundary({ children }: PackageChartBoundaryProps) {
+  return <OlympusPackageBoundary brand="zeta" theme="light" className="block w-full">{children}</OlympusPackageBoundary>
 }
 
 const audiences: readonly Audience[] = [
@@ -157,14 +166,14 @@ function ReportCard({ title, description, data }: ReportCardProps) {
     <Card>
       <CardHeader title={title} description={description} />
       <CardBody className="px-4 pb-4">
-        <BarChart
+        <PackageChartBoundary><BarChart
           categories={data.map((item) => item.label)}
           series={[{ key: "hcps", label: "HCPs", values: data.map((item) => item.value) }]}
           axis={false}
           legend={false}
           height={192}
           label={`${title} distribution`}
-        />
+        /></PackageChartBoundary>
       </CardBody>
     </Card>
   )
@@ -183,7 +192,7 @@ function DonutCard({ title, description, data, centerValue, centerLabel }: Donut
     <Card>
       <CardHeader title={title} description={description} />
       <CardBody className="px-4 pb-4">
-        <PieChart
+        <PackageChartBoundary><PieChart
           data={data.map((item) => ({ name: item.label, value: item.value }))}
           type="donut"
           centerValue={centerValue}
@@ -191,7 +200,7 @@ function DonutCard({ title, description, data, centerValue, centerLabel }: Donut
           legend="breakdown"
           height={224}
           label={title}
-        />
+        /></PackageChartBoundary>
       </CardBody>
     </Card>
   )
@@ -238,7 +247,7 @@ function ProviderCompositionCard() {
       <CardBody className="grid gap-3 px-5 pb-5 pt-3">
         <div className="flex min-h-5 flex-wrap items-center justify-end gap-2"><div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <Button key={view} size="Extra Small" type={dimension === view ? "Outline" : "Ghost"} aria-pressed={dimension === view} onClick={() => setDimension(view)}>{view}</Button>)}</div></div>
         {detailView === "chart" ? (
-          <PieChart
+          <PackageChartBoundary><PieChart
             data={data.map((item) => ({ name: item.label, value: item.count }))}
             type="donut"
             centerValue={total.toLocaleString()}
@@ -246,7 +255,7 @@ function ProviderCompositionCard() {
             legend="breakdown"
             height={224}
             label={`${dimension} distribution`}
-          />
+          /></PackageChartBoundary>
         ) : <Table data={[...data]} columns={compositionColumns} getRowId={(item) => item.label} selectable={false} showPagination={false} showColumnMenu={false} aria-label={`${dimension} composition table`} />}
         <p className="text-xs text-muted-foreground">Percentages are based on {total.toLocaleString()} HCPs in the selected audience.</p>
         <div className="flex justify-center gap-1"><Button size="Icon Extra Small" type={detailView === "chart" ? "Default" : "Ghost"} aria-label="Show composition chart" aria-pressed={detailView === "chart"} onClick={() => setDetailView("chart")} /><Button size="Icon Extra Small" type={detailView === "table" ? "Default" : "Ghost"} aria-label="Show composition table" aria-pressed={detailView === "table"} onClick={() => setDetailView("table")} /></div>
@@ -267,7 +276,7 @@ function TrendCard({ title, description, series }: TrendCardProps) {
     <Card>
       <CardHeader title={title} description={description} />
       <CardBody className="px-4 pb-4">
-        <LineChart
+        <PackageChartBoundary><LineChart
           categories={trendData.map((item) => item.week)}
           series={[{ key: series, label: title, values: trendData.map((item) => item[series]) }]}
           curve="smooth"
@@ -276,7 +285,7 @@ function TrendCard({ title, description, series }: TrendCardProps) {
           legend={false}
           height={208}
           label={title}
-        />
+        /></PackageChartBoundary>
         <div className="flex justify-between text-xs text-muted-foreground"><span>12 weeks ago</span><span>Latest week</span></div>
       </CardBody>
     </Card>
@@ -296,7 +305,7 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
 function StateMapCard() {
   const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
   return (
-    <ChartCard
+    <PackageChartBoundary><ChartCard
       title="Geographic footprint"
       subtitle="HCP concentration by state"
       icon={<MapPinned aria-hidden="true" />}
@@ -313,7 +322,7 @@ function StateMapCard() {
         formatValue={(value) => value.toLocaleString()}
         label="United States state concentration map"
       />
-    </ChartCard>
+    </ChartCard></PackageChartBoundary>
   )
 }
 
