@@ -8,7 +8,6 @@ import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-fi
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
-import { CardLibraryStats } from "@/components/zeta/cards/card-library-stats"
 import { Table, type ColumnDef } from "@/components/zeta/data-display/table"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
@@ -449,9 +448,9 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
           </CardBody>
         </Card>
         <div className="grid gap-4 lg:grid-cols-3">
-          <CardLibraryStats className="w-full" headerProps={{ metric: { label: "HCP count", value: hcpCount.toLocaleString(), detail: "Validated NPIs" } }} />
-          <CardLibraryStats className="w-full" headerProps={{ metric: { label: "Specialties", value: specialtyCount.toString(), detail: "Primary classifications" } }} />
-          <CardLibraryStats className="w-full" headerProps={{ metric: { label: "Sub-specialties", value: subSpecialtyCount.toString(), detail: "Specialist classifications" } }} />
+          <MetricCard label="HCP count" value={hcpCount.toLocaleString()} detail="Validated NPIs" />
+          <MetricCard label="Specialties" value={specialtyCount.toString()} detail="Primary classifications" />
+          <MetricCard label="Sub-specialties" value={subSpecialtyCount.toString()} detail="Specialist classifications" />
         </div>
       </section>
       <section aria-label="Intelligence reports" className="grid gap-4">
