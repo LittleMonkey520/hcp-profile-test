@@ -130,16 +130,18 @@ interface AudiencePickerProps {
   label: string
   selectedIds: readonly AudienceId[]
   onChange: (ids: AudienceId[]) => void
+  emptyText?: string
+  showLabel?: boolean
 }
 
-function AudiencePicker({ id, label, selectedIds, onChange }: AudiencePickerProps) {
+function AudiencePicker({ id, label, selectedIds, onChange, emptyText = "Select segment", showLabel = true }: AudiencePickerProps) {
   const names = audiences.filter((audience) => selectedIds.includes(audience.id)).map((audience) => audience.label)
   return (
     <div className="grid min-w-0 gap-1">
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      {showLabel ? <span className="text-xs font-medium text-muted-foreground">{label}</span> : null}
       <Popover
         align="start"
-        trigger={<span id={id} className="flex min-w-0 w-full items-center justify-between gap-2 text-left"><span className="min-w-0 truncate">{names.length > 0 ? names.join(", ") : "Select segment"}</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></span>}
+        trigger={<span id={id} className="flex min-w-0 w-full items-center justify-between gap-2 text-left"><span className="min-w-0 truncate">{names.length > 0 ? names.join(", ") : emptyText}</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></span>}
         triggerButtonProps={{ variant: "outline", "aria-label": label, className: "w-full min-w-0 justify-start" }}
         className="w-80 gap-2"
       >
@@ -282,7 +284,7 @@ function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: numb
 export interface HcpProfilePageProps {}
 
 export function HcpProfilePage({}: HcpProfilePageProps) {
-  const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>(["cardiology-list"])
+  const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
@@ -296,19 +298,20 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
 
   if (selectedIds.length === 0) {
     return (
-      <main className="mx-auto flex w-full max-w-7xl flex-col pb-4">
-        <section className="min-h-96 py-6" aria-labelledby="audience-selection-heading">
-          <Empty className="min-h-96 border border-border">
+      <main className="flex min-h-full w-full flex-1 flex-col">
+        <section className="flex min-h-0 flex-1 items-center justify-center" aria-labelledby="audience-selection-heading">
+          <Empty className="max-w-md flex-none border-0 bg-transparent p-0">
             <EmptyHeader className="w-full max-w-xl">
-              <EmptyMedia variant="icon" aria-hidden="true"><UsersRound /></EmptyMedia>
-              <EmptyTitle id="audience-selection-heading">No segment selected</EmptyTitle>
+              <EmptyMedia variant="default" aria-hidden="true"><UsersRound className="size-5" /></EmptyMedia>
+              <EmptyTitle id="audience-selection-heading">No audience selected</EmptyTitle>
               <EmptyDescription>Select an audience to see its HCP profile</EmptyDescription>
             </EmptyHeader>
             <EmptyContent className="max-w-md items-stretch text-left">
-              <AudiencePicker id="segment-selection-start" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} />
+              <AudiencePicker id="segment-selection-start" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} emptyText="Select an audience" showLabel={false} />
             </EmptyContent>
           </Empty>
         </section>
+        <p className="p-4 text-xs text-muted-foreground">Prototype only · All figures are synthetic and do not represent actual HCPs or live Zeta data.</p>
       </main>
     )
   }
