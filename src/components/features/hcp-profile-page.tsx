@@ -22,6 +22,7 @@ import {
 
 type AudienceId = "cardiology-list" | "oncology-list" | "endocrinology-list" | "neurology-list"
 type TabId = "profile" | "marketing" | "content" | "location" | "crm"
+type PresentationMode = "tabs" | "all-data"
 
 interface Audience {
   id: AudienceId
@@ -336,11 +337,41 @@ function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: numb
   return <div className="grid gap-4 lg:grid-cols-2">{reportData[activeTab].map((report) => <ReportCard key={report.title} title={report.title} description={report.description} data={createDistribution(report.labels, report.weights, hcpCount)} />)}</div>
 }
 
+interface ReportSectionProps {
+  tab: Exclude<TabId, "profile" | "marketing">
+  hcpCount: number
+}
+
+function ReportSection({ tab, hcpCount }: ReportSectionProps) {
+  const tabLabel = tabs.find((item) => item.id === tab)?.label ?? tab
+  return (
+    <section className="grid gap-4" aria-labelledby={`${tab}-reports-heading`}>
+      <h2 id={`${tab}-reports-heading`} className="text-lg font-semibold text-foreground">{tabLabel}</h2>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {reportData[tab].map((report) => <ReportCard key={report.title} title={report.title} description={report.description} data={createDistribution(report.labels, report.weights, hcpCount)} />)}
+      </div>
+    </section>
+  )
+}
+
+function AllInsights({ hcpCount }: { hcpCount: number }) {
+  return (
+    <div className="grid gap-8">
+      <ProfileInsights hcpCount={hcpCount} />
+      <MarketingInsights />
+      <ReportSection tab="content" hcpCount={hcpCount} />
+      <ReportSection tab="location" hcpCount={hcpCount} />
+      <ReportSection tab="crm" hcpCount={hcpCount} />
+    </div>
+  )
+}
+
 export interface HcpProfilePageProps {}
 
 export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
+  const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("tabs")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
   const specialtyCount = Math.min(10, selected.reduce((sum, audience) => sum + audience.specialties, 0))
@@ -391,8 +422,12 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         </div>
       </section>
       <section aria-label="Intelligence reports" className="grid gap-4">
-        <TabsBar tabs={tabs} activeTabId={activeTab} onTabChange={(id) => setActiveTab(id as TabId)} tabListLabel="HCP intelligence views" button={false} button2={false} button3={false} button4={false} button5={false} />
-        <div role="tabpanel" aria-label={tabs.find((tab) => tab.id === activeTab)?.label}><TabInsights activeTab={activeTab} hcpCount={hcpCount} /></div>
+        <div className="flex justify-end" role="group" aria-label="Report presentation">
+          <Button type={presentationMode === "tabs" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "tabs"} onClick={() => setPresentationMode("tabs")}>Tabs</Button>
+          <Button type={presentationMode === "all-data" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "all-data"} onClick={() => setPresentationMode("all-data")}>All data</Button>
+        </div>
+        {presentationMode === "tabs" ? <><TabsBar tabs={tabs} activeTabId={activeTab} onTabChange={(id) => setActiveTab(id as TabId)} tabListLabel="HCP intelligence views" button={false} button2={false} button3={false} button4={false} button5={false} />
+          <div role="tabpanel" aria-label={tabs.find((tab) => tab.id === activeTab)?.label}><TabInsights activeTab={activeTab} hcpCount={hcpCount} /></div></> : <AllInsights hcpCount={hcpCount} />}
       </section>
     </main>
   )
