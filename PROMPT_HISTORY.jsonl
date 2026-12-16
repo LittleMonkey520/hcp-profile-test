@@ -16,3 +16,4 @@
 {"timestamp":"2026-12-16T19:20:05.925Z","prompt":"which design system are you using to create the pie chart and the map?","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-16T19:21:10.656Z","prompt":"do you have access to this:https://design.zetaglobal.net/storybook/?path=/story/charts-all-charts--all-charts","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-16T19:21:49.711Z","prompt":"how do i export storybook markup/spec?","engine":"codex","model":"gpt-5.6-sol"}
+{"timestamp":"2026-12-16T19:26:49.120Z","prompt":"how do i switch from canvas to docs?","engine":"codex","model":"gpt-5.6-luna"}
