@@ -315,14 +315,14 @@ function StateMapCard() {
         subtitle={isStateView ? "HCP concentration by state" : "HCP concentration by city"}
         icon={<MapPinned aria-hidden="true" />}
         kpi={isStateView ? { label: "Top state", value: "CA 5,960" } : { label: "Top city", value: "Los Angeles, CA 1,230" }}
-        insight={isStateView ? "California, New York, and Texas have the highest HCP concentration." : "Los Angeles, New York, and Houston are the highest-concentration cities."}
+        insight="Highest-concentration markets lead the selected audience."
       >
         {isStateView ? <GeoMap
           data={states}
           type="us"
           domain={[0, 6000]}
           callouts={3}
-          legend
+          legend={false}
           valueLabel="HCPs"
           formatValue={(value) => value.toLocaleString()}
           controls={geographicControls}
