@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { ChevronDown, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
-import { BarChart, ChartCard, GeoMap, LineChart, PieChart } from "@olympus/charts"
+import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
@@ -95,6 +95,14 @@ const trendData = [
 const stateCounts: Readonly<Record<string, number>> = {
   AL: 1890, AK: 230, AR: 1210, AZ: 3580, CA: 5960, CO: 2140, CT: 1440, DE: 480, FL: 4250, GA: 3120, HI: 610, IA: 990, ID: 670, IL: 4820, IN: 2530, KS: 940, KY: 1430, LA: 1560, MA: 2760, MD: 2290, ME: 530, MI: 3380, MN: 2180, MO: 2100, MS: 920, MT: 390, NC: 3490, ND: 330, NE: 680, NH: 620, NJ: 3360, NM: 720, NV: 1090, NY: 5380, OH: 4120, OK: 1260, OR: 1550, PA: 3960, RI: 430, SC: 1890, SD: 350, TN: 2650, TX: 5240, UT: 1050, VA: 2900, VT: 290, WA: 2670, WI: 2260, WV: 540, WY: 210,
 }
+
+const cityCounts = [
+  { name: "Los Angeles", value: 1230 },
+  { name: "New York", value: 1120 },
+  { name: "Houston", value: 980 },
+  { name: "Chicago", value: 860 },
+  { name: "Phoenix", value: 720 },
+]
 
 const reportData: Record<TabId, readonly { title: string; description: string; labels: readonly string[]; weights: readonly number[] }[]> = {
   profile: [
@@ -303,26 +311,41 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
 }
 
 function StateMapCard() {
+  const [geoView, setGeoView] = React.useState<"state" | "city">("state")
   const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
+  const isStateView = geoView === "state"
   return (
-    <PackageChartBoundary><ChartCard
-      title="Geographic footprint"
-      subtitle="HCP concentration by state"
-      icon={<MapPinned aria-hidden="true" />}
-      kpi={{ label: "Top state", value: "CA 5,960" }}
-      insight="California, New York, and Texas have the highest HCP concentration."
-    >
-      <GeoMap
-        data={states}
-        type="us"
-        domain={[0, 6000]}
-        callouts={3}
-        legend
-        valueLabel="HCPs"
-        formatValue={(value) => value.toLocaleString()}
-        label="United States state concentration map"
-      />
-    </ChartCard></PackageChartBoundary>
+    <div className="grid gap-2">
+      <div className="flex justify-end" role="group" aria-label="Geographic view">
+        <Button size="Extra Small" type={isStateView ? "Secondary" : "Ghost"} aria-pressed={isStateView} onClick={() => setGeoView("state")}>State</Button>
+        <Button size="Extra Small" type={!isStateView ? "Secondary" : "Ghost"} aria-pressed={!isStateView} onClick={() => setGeoView("city")}>City</Button>
+      </div>
+      <PackageChartBoundary><ChartCard
+        title="Geographic footprint"
+        subtitle={isStateView ? "HCP concentration by state" : "HCP concentration by city"}
+        icon={<MapPinned aria-hidden="true" />}
+        kpi={isStateView ? { label: "Top state", value: "CA 5,960" } : { label: "Top city", value: "Los Angeles 1,230" }}
+        insight={isStateView ? "California, New York, and Texas have the highest HCP concentration." : "Los Angeles, New York, and Houston are the highest-concentration cities."}
+      >
+        {isStateView ? <GeoMap
+          data={states}
+          type="us"
+          domain={[0, 6000]}
+          callouts={3}
+          legend
+          valueLabel="HCPs"
+          formatValue={(value) => value.toLocaleString()}
+          label="United States state concentration map"
+        /> : <RankedBars
+          data={cityCounts}
+          valueLabel="HCPs"
+          labels="beside"
+          limit={5}
+          formatValue={(value) => value.toLocaleString()}
+          label="City-level HCP concentration"
+        />}
+      </ChartCard></PackageChartBoundary>
+    </div>
   )
 }
 
