@@ -19,3 +19,5 @@ src/design-system/
 design-manifest.json
 src/components/olympus/
 starter-shells.json
+.vercel
+.env*
