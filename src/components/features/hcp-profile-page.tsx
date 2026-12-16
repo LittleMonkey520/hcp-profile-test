@@ -382,7 +382,7 @@ export interface HcpProfilePageProps {}
 export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
-  const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("tabs")
+  const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
   const specialtyCount = Math.min(10, selected.reduce((sum, audience) => sum + audience.specialties, 0))
