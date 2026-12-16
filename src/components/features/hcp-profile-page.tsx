@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { UsersRound } from "lucide-react"
+import { ChevronDown, UsersRound } from "lucide-react"
 import { Label, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
@@ -125,7 +125,7 @@ function AudiencePicker({ id, label, selectedIds, onChange }: AudiencePickerProp
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
       <Popover
         align="start"
-        trigger={<span id={id} className="block max-w-full truncate text-left">{names.length > 0 ? names.join(", ") : "Select segment"}</span>}
+        trigger={<span id={id} className="flex min-w-0 w-full items-center justify-between gap-2 text-left"><span className="min-w-0 truncate">{names.length > 0 ? names.join(", ") : "Select segment"}</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></span>}
         triggerButtonProps={{ variant: "outline", "aria-label": label, className: "w-full min-w-0 justify-start" }}
         className="w-80 gap-2"
       >
@@ -291,7 +291,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         types="Filter applied"
         button2={false}
         slot3={false}
-        slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Button variant="outline" className="justify-start">All deciles</Button></div><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Individual HCP</span><Button variant="outline" className="justify-start">All HCPs</Button></div></div>}
+        slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Button variant="outline" className="justify-between"><span>All deciles</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Individual HCP</span><Button variant="outline" className="justify-between"><span>All HCPs</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div></div>}
         className="w-full [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
       <section className="grid gap-4">

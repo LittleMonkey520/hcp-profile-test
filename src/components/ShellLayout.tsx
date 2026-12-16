@@ -2,5 +2,5 @@ import * as React from "react"
 import { ZmpStarterShell } from "@/components/olympus/starter-shells/zmp"
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
-  return <ZmpStarterShell title={"HCP-profile test"}><div className="min-h-0 w-full flex-1 overflow-y-auto">{children}</div></ZmpStarterShell>
+  return <ZmpStarterShell title={"HCP-profile test"} layoutProps={{ breadcrumb: null }}><div className="min-h-0 w-full flex-1 overflow-y-auto">{children}</div></ZmpStarterShell>
 }
