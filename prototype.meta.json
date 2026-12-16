@@ -1,0 +1,11 @@
+{
+  "name": "hcp-profile-test",
+  "displayName": "HCP-profile test",
+  "description": "A new prototype",
+  "emoji": "💎",
+  "colorId": "purple",
+  "colorSwatch": "hsl(var(--colors-purple-400))",
+  "createdAt": "2026-12-16T17:11:20.951Z",
+  "designSystem": "olympus",
+  "appShell": "zmp"
+}
