@@ -10,6 +10,7 @@ import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { CardLibraryStats } from "@/components/zeta/cards/card-library-stats"
 import { ChartBarActive } from "@/components/zeta/data-display/chart-bar-active"
+import { Table, type ColumnDef } from "@/components/zeta/data-display/table"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import { ChartContainer } from "@/components/shadcn/chart"
@@ -40,6 +41,11 @@ interface DistributionDatum {
   fill: string
 }
 
+interface CompositionDatum extends DistributionDatum {
+  count: number
+  percentage: string
+}
+
 const audiences: readonly Audience[] = [
   { id: "cardiology-list", label: "Cardiology Priority HCPs", description: "Client list · Deciles available", hcpCount: 24680, specialties: 8, subSpecialties: 15 },
   { id: "oncology-list", label: "Oncology Treatment Initiators", description: "Client list · Deciles available", hcpCount: 21420, specialties: 9, subSpecialties: 16 },
@@ -59,13 +65,13 @@ const chartFills = ["hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--cha
 const chartFillClasses = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5", "bg-chart-6"] as const
 
 const providerComposition = [
-  { label: "Cardiology", value: 35, fill: "hsl(var(--chart-1))" },
-  { label: "Internal medicine", value: 20, fill: "hsl(var(--chart-2))" },
-  { label: "Family medicine", value: 15, fill: "hsl(var(--chart-3))" },
-  { label: "Neurology", value: 11, fill: "hsl(var(--chart-4))" },
-  { label: "Endocrinology", value: 10, fill: "hsl(var(--chart-5))" },
-  { label: "Remaining categories", value: 9, fill: "hsl(var(--chart-6))" },
-] as const
+  { label: "Cardiology", value: 35, count: 250, percentage: "35.2%", fill: "hsl(var(--chart-1))" },
+  { label: "Internal medicine", value: 20, count: 142, percentage: "20.0%", fill: "hsl(var(--chart-2))" },
+  { label: "Family medicine", value: 15, count: 108, percentage: "15.2%", fill: "hsl(var(--chart-3))" },
+  { label: "Neurology", value: 11, count: 75, percentage: "10.6%", fill: "hsl(var(--chart-4))" },
+  { label: "Endocrinology", value: 10, count: 68, percentage: "9.6%", fill: "hsl(var(--chart-5))" },
+  { label: "Remaining categories", value: 9, count: 67, percentage: "9.4%", fill: "hsl(var(--chart-6))" },
+] as const satisfies readonly CompositionDatum[]
 
 const payerMix = [
   { label: "Meridian Health", value: 45, fill: "hsl(var(--chart-1))" },
@@ -204,6 +210,68 @@ function DonutCard({ title, description, data, centerValue, centerLabel }: Donut
   )
 }
 
+const compositionColumns: ColumnDef<CompositionDatum>[] = [
+  { accessorKey: "label", header: "Category" },
+  { accessorKey: "count", header: "HCPs", meta: { align: "right" } },
+  { accessorKey: "percentage", header: "% of audience", meta: { align: "right" } },
+]
+
+const compositionViews = {
+  Specialty: providerComposition,
+  Subspecialty: [
+    { label: "Interventional", value: 29, count: 206, percentage: "29.0%", fill: "hsl(var(--chart-1))" },
+    { label: "Electrophysiology", value: 22, count: 156, percentage: "22.0%", fill: "hsl(var(--chart-2))" },
+    { label: "Heart failure", value: 18, count: 128, percentage: "18.0%", fill: "hsl(var(--chart-3))" },
+    { label: "General cardiology", value: 17, count: 121, percentage: "17.0%", fill: "hsl(var(--chart-4))" },
+    { label: "Other", value: 14, count: 99, percentage: "14.0%", fill: "hsl(var(--chart-5))" },
+  ],
+  Profession: [
+    { label: "Physician", value: 76, count: 540, percentage: "76.1%", fill: "hsl(var(--chart-1))" },
+    { label: "Nurse practitioner", value: 12, count: 85, percentage: "12.0%", fill: "hsl(var(--chart-2))" },
+    { label: "Physician assistant", value: 8, count: 57, percentage: "8.0%", fill: "hsl(var(--chart-3))" },
+    { label: "Other", value: 4, count: 28, percentage: "3.9%", fill: "hsl(var(--chart-4))" },
+  ],
+} as const satisfies Record<string, readonly CompositionDatum[]>
+
+type CompositionView = keyof typeof compositionViews
+
+function ProviderCompositionCard() {
+  const [dimension, setDimension] = React.useState<CompositionView>("Specialty")
+  const [detailView, setDetailView] = React.useState<"chart" | "table">("chart")
+  const data = compositionViews[dimension]
+  const total = data.reduce((sum, item) => sum + item.count, 0)
+
+  return (
+    <Card>
+      <CardHeader
+        title="Provider composition"
+        description="Distribution of validated HCPs"
+        action={<div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <Button key={view} size="Extra Small" type={dimension === view ? "Outline" : "Ghost"} aria-pressed={dimension === view} onClick={() => setDimension(view)}>{view}</Button>)}</div>}
+        className="items-start"
+      />
+      <CardBody className="grid gap-3 px-4 pb-4">
+        {detailView === "chart" ? (
+          <div className="grid gap-4 lg:grid-cols-2">
+            <ChartContainer config={{ value: { label: dimension, color: "hsl(var(--chart-1))" } }} className="h-56 w-full" aria-label={`${dimension} distribution`}>
+              <PieChart>
+                <Pie data={data} dataKey="value" nameKey="label" innerRadius="58%" outerRadius="86%" stroke="hsl(var(--card))">
+                  <Label position="center" content={({ viewBox }) => {
+                    if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
+                    return <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle"><tspan className="fill-foreground text-2xl font-semibold">{total}</tspan><tspan x={viewBox.cx} dy="1.5em" className="fill-muted-foreground text-xs">HCPs</tspan></text>
+                  }} />
+                </Pie>
+              </PieChart>
+            </ChartContainer>
+            <div className="grid content-center gap-2">{data.map((item, index) => <div key={item.label} className="flex items-center justify-between gap-2 text-sm"><span className="flex items-center gap-2 text-muted-foreground"><span className={`size-2 rounded-[var(--radius-full)] ${chartFillClasses[index % chartFillClasses.length] ?? chartFillClasses[0]}`} />{item.label}</span><span className="flex gap-2 font-medium text-foreground"><span>{item.count}</span><span className="text-muted-foreground">{item.value}%</span></span></div>)}</div>
+          </div>
+        ) : <Table data={[...data]} columns={compositionColumns} getRowId={(item) => item.label} selectable={false} showPagination={false} showColumnMenu={false} aria-label={`${dimension} composition table`} />}
+        <p className="text-xs text-muted-foreground">Percentages are based on {total.toLocaleString()} HCPs in the selected audience.</p>
+        <div className="flex justify-center gap-1"><Button size="Icon Extra Small" type={detailView === "chart" ? "Default" : "Ghost"} aria-label="Show composition chart" aria-pressed={detailView === "chart"} onClick={() => setDetailView("chart")} /><Button size="Icon Extra Small" type={detailView === "table" ? "Default" : "Ghost"} aria-label="Show composition table" aria-pressed={detailView === "table"} onClick={() => setDetailView("table")} /></div>
+      </CardBody>
+    </Card>
+  )
+}
+
 interface TrendCardProps {
   title: string
   description: string
@@ -263,7 +331,7 @@ function ProfileInsights({ hcpCount }: { hcpCount: number }) {
     <div className="grid gap-4">
       <div><h2 className="text-lg font-semibold text-foreground">Audience at a glance</h2><p className="text-sm text-muted-foreground">A view of specialty, location, and practice across the selected audience.</p></div>
       <div className="grid gap-4 xl:grid-cols-3">
-        <DonutCard title="Provider composition" description="Distribution of validated HCPs" data={providerComposition} centerValue={hcpCount.toLocaleString()} centerLabel="HCPs" />
+        <ProviderCompositionCard />
         <StateMapCard />
         <div className="grid gap-4"><Card><CardHeader title="Practice context" description="Care settings represented" /><CardBody className="grid gap-3 px-4 pb-4 text-sm"><div className="flex justify-between"><span>Group practice</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Hospital / health system</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Academic medical center</span><span className="font-medium">24%</span></div></CardBody></Card><Card><CardHeader title="Clinical context" description="Brand & competitor intelligence" /><CardBody className="px-4 pb-4 text-sm text-muted-foreground">Prescribing and competitor insights appear when approved data is available.</CardBody></Card></div>
       </div>
