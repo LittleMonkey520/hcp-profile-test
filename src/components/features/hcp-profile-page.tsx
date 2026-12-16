@@ -51,8 +51,8 @@ const audiences: readonly Audience[] = [
 ]
 
 const tabs = [
-  { id: "profile", label: "HCP profile" },
-  { id: "marketing", label: "Marketing" },
+  { id: "profile", label: "Audience at a glance" },
+  { id: "marketing", label: "Prescribing behavior & trends" },
   { id: "content", label: "Content & TV" },
   { id: "location", label: "Location & commerce" },
   { id: "crm", label: "CRM comparison" },

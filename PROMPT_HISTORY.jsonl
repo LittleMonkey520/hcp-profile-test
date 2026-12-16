@@ -26,3 +26,5 @@
 {"timestamp":"2026-12-16T20:13:11.379Z","prompt":"keep this version as TABs and give another version where all data are in one page without all the HCP profile, market etc tabs ","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-16T20:15:39.419Z","prompt":"Picked elements (2): move this option out of the canvas","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-16T20:17:09.545Z","prompt":"move the toggle option to the bottom left corner","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-16T20:20:13.849Z","prompt":"Picked element: change the title to Audience at a glance\nand update all tabs to match the title of the page/header","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-16T20:21:36.973Z","prompt":"Rename the HCP profile tab to Audience at a glance and rename other tabs to their own section headers (e.g. Marketing → Prescribing behavior & trends)","engine":"codex","model":"gpt-5.6-terra"}
