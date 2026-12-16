@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { scaleQuantize } from "d3"
 import { ChevronDown, UsersRound } from "lucide-react"
 import { Label, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -82,6 +83,20 @@ const trendData = [
   { week: "W9", competitive: 61, newToBrand: 38 }, { week: "W10", competitive: 57, newToBrand: 42 },
   { week: "W11", competitive: 63, newToBrand: 36 }, { week: "W12", competitive: 78, newToBrand: 31 },
 ] as const
+
+const stateTiles = [
+  ["WA", 0, 0], ["MT", 2, 0], ["ND", 4, 0], ["MN", 5, 0], ["WI", 6, 0], ["MI", 7, 0], ["VT", 10, 0], ["NH", 11, 0], ["ME", 12, 0],
+  ["OR", 0, 1], ["ID", 1, 1], ["WY", 3, 1], ["SD", 4, 1], ["IA", 5, 1], ["IL", 6, 1], ["IN", 7, 1], ["OH", 8, 1], ["PA", 9, 1], ["NY", 10, 1], ["MA", 11, 1],
+  ["CA", 0, 2], ["NV", 1, 2], ["UT", 2, 2], ["CO", 3, 2], ["NE", 4, 2], ["MO", 5, 2], ["AR", 6, 2], ["KY", 7, 2], ["WV", 8, 2], ["VA", 9, 2], ["MD", 10, 2], ["NJ", 11, 2], ["CT", 12, 2], ["RI", 13, 2],
+  ["AZ", 1, 3], ["NM", 2, 3], ["KS", 4, 3], ["OK", 5, 3], ["LA", 6, 3], ["TN", 7, 3], ["MS", 8, 3], ["AL", 9, 3], ["GA", 10, 3], ["SC", 11, 3], ["NC", 12, 3],
+  ["TX", 4, 4], ["FL", 10, 4], ["AK", 0, 5], ["HI", 1, 5],
+] as const
+
+const stateCounts: Readonly<Record<string, number>> = {
+  AL: 1890, AK: 230, AR: 1210, AZ: 3580, CA: 5960, CO: 2140, CT: 1440, DE: 480, FL: 4250, GA: 3120, HI: 610, IA: 990, ID: 670, IL: 4820, IN: 2530, KS: 940, KY: 1430, LA: 1560, MA: 2760, MD: 2290, ME: 530, MI: 3380, MN: 2180, MO: 2100, MS: 920, MT: 390, NC: 3490, ND: 330, NE: 680, NH: 620, NJ: 3360, NM: 720, NV: 1090, NY: 5380, OH: 4120, OK: 1260, OR: 1550, PA: 3960, RI: 430, SC: 1890, SD: 350, TN: 2650, TX: 5240, UT: 1050, VA: 2900, VT: 290, WA: 2670, WI: 2260, WV: 540, WY: 210,
+}
+
+const stateColor = scaleQuantize<string>().domain([0, 6000]).range(["hsl(var(--muted))", "hsl(var(--chart-5))", "hsl(var(--chart-4))", "hsl(var(--chart-2))", "hsl(var(--chart-1))"])
 
 const reportData: Record<TabId, readonly { title: string; description: string; labels: readonly string[]; weights: readonly number[] }[]> = {
   profile: [
@@ -228,13 +243,33 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
   return <Card><CardBody className="grid gap-1"><span className="text-sm font-medium text-muted-foreground">{label}</span><span className="text-2xl font-semibold text-foreground">{value}</span><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
 }
 
+function StateMapCard() {
+  const topStates = ["IL", "TX", "NY"] as const
+  return (
+    <Card>
+      <CardHeader title="Geographic footprint" description="HCP concentration by state" />
+      <CardBody className="grid gap-3 px-4 pb-4">
+        <svg viewBox="0 0 470 210" role="img" aria-label="United States state concentration map" className="h-auto w-full">
+          <title>State-level HCP concentration map</title>
+          {stateTiles.map(([state, column, row]) => {
+            const count = stateCounts[state] ?? 0
+            return <g key={state}><title>{`${state}: ${count.toLocaleString()} HCPs`}</title><rect x={column * 31} y={row * 31} width="27" height="27" rx="4" fill={stateColor(count)} stroke="hsl(var(--card))" strokeWidth="1" /><text x={column * 31 + 13.5} y={row * 31 + 17} textAnchor="middle" className="fill-background text-[8px] font-medium">{state}</text></g>
+          })}
+        </svg>
+        <div className="flex items-center justify-between text-xs text-muted-foreground"><span>Fewer HCPs</span><div className="flex gap-1" aria-hidden="true"><span className="size-3 rounded-[var(--radius-sm)] bg-muted" /><span className="size-3 rounded-[var(--radius-sm)] bg-chart-5" /><span className="size-3 rounded-[var(--radius-sm)] bg-chart-2" /><span className="size-3 rounded-[var(--radius-sm)] bg-chart-1" /></div><span>More HCPs</span></div>
+        <p className="text-xs text-muted-foreground">{topStates.map((state) => `${state} ${stateCounts[state]?.toLocaleString() ?? 0}`).join(" · ")}</p>
+      </CardBody>
+    </Card>
+  )
+}
+
 function ProfileInsights({ hcpCount }: { hcpCount: number }) {
   return (
     <div className="grid gap-4">
       <div><h2 className="text-lg font-semibold text-foreground">Audience at a glance</h2><p className="text-sm text-muted-foreground">A view of specialty, location, and practice across the selected audience.</p></div>
       <div className="grid gap-4 xl:grid-cols-3">
         <DonutCard title="Provider composition" description="Distribution of validated HCPs" data={providerComposition} centerValue={hcpCount.toLocaleString()} centerLabel="HCPs" />
-        <ReportCard title="Geographic footprint" description="HCP concentration by state" data={createDistribution(["Illinois", "Texas", "Ohio", "California", "Florida", "New York"], [20, 18, 15, 14, 12, 10], hcpCount)} />
+        <StateMapCard />
         <div className="grid gap-4"><Card><CardHeader title="Practice context" description="Care settings represented" /><CardBody className="grid gap-3 px-4 pb-4 text-sm"><div className="flex justify-between"><span>Group practice</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Hospital / health system</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Academic medical center</span><span className="font-medium">24%</span></div></CardBody></Card><Card><CardHeader title="Clinical context" description="Brand & competitor intelligence" /><CardBody className="px-4 pb-4 text-sm text-muted-foreground">Prescribing and competitor insights appear when approved data is available.</CardBody></Card></div>
       </div>
     </div>
