@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown, PieChart as PieChartIcon, UsersRound } from "lucide-react"
-import { BarChart, GeoMap, LineChart, PieChart } from "@olympus/charts"
+import { ChevronDown, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
+import { BarChart, ChartCard, GeoMap, LineChart, PieChart } from "@olympus/charts"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
@@ -296,21 +296,24 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
 function StateMapCard() {
   const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
   return (
-    <Card>
-      <CardHeader title="Geographic footprint" description="HCP concentration by state" />
-      <CardBody className="px-4 pb-4">
-        <GeoMap
-          data={states}
-          type="us"
-          domain={[0, 6000]}
-          callouts={3}
-          legend
-          valueLabel="HCPs"
-          formatValue={(value) => value.toLocaleString()}
-          label="United States state concentration map"
-        />
-      </CardBody>
-    </Card>
+    <ChartCard
+      title="Geographic footprint"
+      subtitle="HCP concentration by state"
+      icon={<MapPinned aria-hidden="true" />}
+      kpi={{ label: "Top state", value: "CA 5,960" }}
+      insight="California, New York, and Texas have the highest HCP concentration."
+    >
+      <GeoMap
+        data={states}
+        type="us"
+        domain={[0, 6000]}
+        callouts={3}
+        legend
+        valueLabel="HCPs"
+        formatValue={(value) => value.toLocaleString()}
+        label="United States state concentration map"
+      />
+    </ChartCard>
   )
 }
 
