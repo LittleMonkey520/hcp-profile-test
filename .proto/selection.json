@@ -1,38 +1,36 @@
 {
-  "tag": "nav",
-  "hasElementChildren": true,
+  "tag": "span",
+  "hasElementChildren": false,
   "id": null,
   "classes": [
-    "w-auto",
     "min-w-0",
-    "self-stretch",
-    "h-14",
-    "flex",
-    "items-center",
-    "gap-2.5",
-    "p-4"
+    "flex-1",
+    "truncate",
+    "text-sm",
+    "font-normal",
+    "leading-5",
+    "text-primary"
   ],
-  "text": "Breadcrumb More Breadcrumb Breadcrumb",
-  "ariaLabel": "breadcrumb",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > nav.w-auto.min-w-0.self-stretch",
+  "text": "Marketing",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.flex.flex-col.justify-center:nth-of-type(1) > div.flex.items-end.gap-0\\.5 > div.flex.items-end.gap-\\[0\\.1rem\\]:nth-of-type(2) > div.h-9.shrink-0.-mb-px:nth-of-type(2) > div.flex.relative.z-\\[1\\] > div.flex.items-center.gap-2 > button.flex.min-w-0.flex-1 > span.min-w-0.flex-1.truncate:nth-of-type(2)",
   "testId": null,
-  "path": "body > div > div > nav",
-  "outerHtml": "<nav aria-label=\"breadcrumb\" data-slot=\"breadcrumb\" class=\"w-auto min-w-0 self-stretch h-14 flex items-center gap-2.5 p-4\"><ol data-slot=\"breadcrumb-list\" class=\"flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-foreground sm:gap-2.5\"><li data-slot=\"breadcrumb-item\" class=\"inline-flex items-center gap-1.5\"><a data-slot=\"breadcrumb-link\" class=\"transition-colors hover:text-foreground\" href=\"#\">Breadcrumb</a></li><li data-slot=\"breadcrumb-separator\" role=\"p…",
+  "path": "body > div > div > main > div > div > main > section > div > div > div > div > div > div > button > span",
+  "outerHtml": "<span data-slot=\"main-tab-label\" class=\"min-w-0 flex-1 truncate text-sm font-normal leading-5 text-primary\">Marketing</span>",
   "rect": {
-    "x": 179,
-    "y": 65,
-    "width": 1478,
-    "height": 56
+    "x": 513,
+    "y": 411,
+    "width": 55,
+    "height": 16
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-16T17:33:46.605Z",
-  "reactComponent": "Breadcrumb",
+  "pickedAt": "2026-12-16T20:19:20.343Z",
+  "reactComponent": "MainTabItemContent",
   "reactComponentChain": [
-    "Breadcrumb",
-    "Layout",
-    "LayoutDefault",
-    "AppShell",
-    "ZmpStarterShell",
+    "MainTabItemContent",
+    "MainTabItem",
+    "MainTabItem1060814007",
+    "TabsBar",
+    "HcpProfilePage",
     "SegmentViewNode",
     "InnerLayoutRouter",
     "RedirectErrorBoundary",
@@ -46,6 +44,10 @@
     "RenderFromTemplateContext",
     "SegmentStateProvider",
     "OuterLayoutRouter",
+    "Layout",
+    "LayoutDefault",
+    "AppShell",
+    "ZmpStarterShell",
     "__next_root_layout_boundary__",
     "DevRootHTTPAccessFallbackBoundary",
     "AppDevOverlayErrorBoundary",
@@ -55,35 +57,31 @@
     "RootErrorBoundary",
     "AppRouter",
     "ServerRoot",
-    "Root",
-    "BreadcrumbLink",
-    "BreadcrumbItem",
-    "BreadcrumbList",
-    "DefaultBreadcrumb"
+    "Root"
   ],
   "reactSourceChain": [
     {
-      "component": "Breadcrumb",
+      "component": "MainTabItemContent",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "Layout",
+      "component": "MainTabItem",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "LayoutDefault",
+      "component": "MainTabItem1060814007",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "AppShell",
+      "component": "TabsBar",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "ZmpStarterShell",
+      "component": "HcpProfilePage",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -153,6 +151,26 @@
       "sourceLine": null
     },
     {
+      "component": "Layout",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "LayoutDefault",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "AppShell",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "ZmpStarterShell",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
       "component": "__next_root_layout_boundary__",
       "sourceFile": null,
       "sourceLine": null
@@ -201,37 +219,136 @@
       "component": "Root",
       "sourceFile": null,
       "sourceLine": null
-    },
-    {
-      "component": "BreadcrumbLink",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "BreadcrumbItem",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "BreadcrumbList",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "DefaultBreadcrumb",
-      "sourceFile": null,
-      "sourceLine": null
     }
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "Breadcrumb",
+  "exactNodeOwner": "MainTabItemContent",
   "exactComponentChain": [
     {
-      "component": "Breadcrumb",
+      "component": "MainTabItemContent",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "Layout",
-      "isHostRoot": true
+      "callsiteOwner": "MainTabItem",
+      "isHostRoot": false
+    },
+    {
+      "component": "MainTabItem",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "MainTabItem1060814007",
+      "isHostRoot": false
+    },
+    {
+      "component": "MainTabItem1060814007",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "TabsBar",
+      "isHostRoot": false
+    },
+    {
+      "component": "TabsBar",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "HcpProfilePage",
+      "isHostRoot": false
+    },
+    {
+      "component": "HcpProfilePage",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": null,
+      "isHostRoot": false
+    },
+    {
+      "component": "SegmentViewNode",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": null,
+      "isHostRoot": false
+    },
+    {
+      "component": "InnerLayoutRouter",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "OuterLayoutRouter",
+      "isHostRoot": false
+    },
+    {
+      "component": "RedirectErrorBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RedirectBoundary",
+      "isHostRoot": false
+    },
+    {
+      "component": "RedirectBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "OuterLayoutRouter",
+      "isHostRoot": false
+    },
+    {
+      "component": "HTTPAccessFallbackErrorBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "HTTPAccessFallbackBoundary",
+      "isHostRoot": false
+    },
+    {
+      "component": "HTTPAccessFallbackBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "OuterLayoutRouter",
+      "isHostRoot": false
+    },
+    {
+      "component": "LoadingBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "OuterLayoutRouter",
+      "isHostRoot": false
+    },
+    {
+      "component": "ErrorBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "OuterLayoutRouter",
+      "isHostRoot": false
+    },
+    {
+      "component": "InnerScrollAndFocusHandler",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "ScrollAndFocusHandler",
+      "isHostRoot": false
+    },
+    {
+      "component": "ScrollAndFocusHandler",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "OuterLayoutRouter",
+      "isHostRoot": false
+    },
+    {
+      "component": "RenderFromTemplateContext",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": null,
+      "isHostRoot": false
+    },
+    {
+      "component": "SegmentStateProvider",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "OuterLayoutRouter",
+      "isHostRoot": false
+    },
+    {
+      "component": "OuterLayoutRouter",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": null,
+      "isHostRoot": false
     },
     {
       "component": "Layout",
@@ -465,38 +582,85 @@
       "isHostRoot": false
     }
   ],
-  "sourceFile": "src/components/zeta/navigation/breadcrumb.tsx",
-  "sourceLine": null,
+  "sourceFile": "src/components/features/hcp-profile-page.tsx",
+  "sourceLine": 371,
   "dataAttributes": {
-    "data-slot": "breadcrumb"
+    "data-slot": "main-tab-label"
   },
-  "isDesignSystemSource": true,
+  "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
+  "ownerComponent": "HcpProfilePage",
+  "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
+  "ownerSourceLine": 371,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [
     {
-      "component": "Breadcrumb",
-      "sourceFile": "src/components/zeta/navigation/breadcrumb.tsx",
+      "component": "MainTabItemContent",
+      "sourceFile": "src/components/zeta/tabs/main-tab-item-content.tsx",
       "props": [
-        "items",
-        "separator",
-        "breadcrumbItem",
-        "breadcrumbItemProps",
-        "iconPlaceholder",
-        "iconPlaceholderProps",
-        "breadcrumbItem2",
-        "breadcrumbItem2Props",
-        "iconPlaceholder2",
-        "iconPlaceholder2Props",
-        "breadcrumbItem3",
-        "breadcrumbItem3Props",
-        "iconPlaceholder3",
-        "iconPlaceholder3Props",
-        "breadcrumbItem4",
-        "breadcrumbItem4Props",
+        "tone",
+        "label",
+        "badge",
+        "rightIcon",
+        "showLeftIcon",
+        "leftIcon",
+        "interactive",
+        "selected",
+        "disabled",
+        "tabId",
+        "tabIndex",
+        "tabRef",
+        "ariaLabel",
+        "content",
+        "onKeyDown",
+        "onSelect",
+        "onClose",
         "children",
         "className"
+      ],
+      "propConstraints": {
+        "tone": {
+          "allowedValues": [
+            "active",
+            "inactive",
+            "hover",
+            "disabled"
+          ]
+        }
+      }
+    },
+    {
+      "component": "MainTabItem",
+      "sourceFile": "src/components/zeta/tabs/main-tab-item.tsx",
+      "props": []
+    },
+    {
+      "component": "MainTabItem1060814007",
+      "sourceFile": "src/components/zeta/tabs/main-tab-item-1060814007.tsx",
+      "props": []
+    },
+    {
+      "component": "TabsBar",
+      "sourceFile": "src/components/zeta/tabs/tabs-bar.tsx",
+      "props": [
+        "tabs",
+        "activeTabId",
+        "defaultActiveTabId",
+        "onTabChange",
+        "onTabClose",
+        "onAddTab",
+        "tabListLabel",
+        "button",
+        "buttonProps",
+        "button2",
+        "button2Props",
+        "button3",
+        "button3Props",
+        "button4",
+        "button4Props",
+        "button5",
+        "button5Props"
       ]
     },
     {
@@ -674,27 +838,27 @@
     }
   ],
   "configurableProps": [
-    "items",
-    "separator",
-    "breadcrumbItem",
-    "breadcrumbItemProps",
-    "iconPlaceholder",
-    "iconPlaceholderProps",
-    "breadcrumbItem2",
-    "breadcrumbItem2Props",
-    "iconPlaceholder2",
-    "iconPlaceholder2Props",
-    "breadcrumbItem3",
-    "breadcrumbItem3Props",
-    "iconPlaceholder3",
-    "iconPlaceholder3Props",
-    "breadcrumbItem4",
-    "breadcrumbItem4Props",
+    "tone",
+    "label",
+    "badge",
+    "rightIcon",
+    "showLeftIcon",
+    "leftIcon",
+    "interactive",
+    "selected",
+    "disabled",
+    "tabId",
+    "tabIndex",
+    "tabRef",
+    "ariaLabel",
+    "content",
+    "onKeyDown",
+    "onSelect",
+    "onClose",
     "children",
     "className"
   ],
-  "catalogFile": "src/components/zeta/navigation/breadcrumb.tsx",
-  "catalogImport": "@/components/zeta/navigation/breadcrumb",
-  "editPolicy": "design-system-readonly",
-  "editGuidance": "Label/chrome is in the read-only design-system export. Do NOT edit that file. Permanent change: update Figma → refresh design system. Prototype override: wire the label from src/components/features/ (parent props/data), not a DS patch."
+  "catalogFile": "src/components/zeta/tabs/main-tab-item-content.tsx",
+  "catalogImport": "@/components/zeta/tabs/main-tab-item-content",
+  "editPolicy": "editable"
 }

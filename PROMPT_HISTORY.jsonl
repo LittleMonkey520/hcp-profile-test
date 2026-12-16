@@ -24,3 +24,5 @@
 {"timestamp":"2026-12-16T19:55:17.875Z","prompt":"stop using rechart alltogether and use the new charts in the design system for all projects","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-16T20:10:27.195Z","prompt":"use this colors for all the charts:https://design.zetaglobal.net/storybook/?path=/docs/foundations-colors--docs","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-16T20:13:11.379Z","prompt":"keep this version as TABs and give another version where all data are in one page without all the HCP profile, market etc tabs ","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-16T20:15:39.419Z","prompt":"Picked elements (2): move this option out of the canvas","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-16T20:17:09.545Z","prompt":"move the toggle option to the bottom left corner","engine":"codex","model":"gpt-5.6-terra"}
