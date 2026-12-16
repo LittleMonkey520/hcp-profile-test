@@ -14,3 +14,5 @@
 {"timestamp":"2026-12-16T18:51:31.156Z","prompt":"use this screenshot to update Provider composition card:","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-16T19:19:23.838Z","prompt":"where are you pulling the charts from?","engine":"codex","model":"gpt-5.6-luna"}
 {"timestamp":"2026-12-16T19:20:05.925Z","prompt":"which design system are you using to create the pie chart and the map?","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-16T19:21:10.656Z","prompt":"do you have access to this:https://design.zetaglobal.net/storybook/?path=/story/charts-all-charts--all-charts","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-16T19:21:49.711Z","prompt":"how do i export storybook markup/spec?","engine":"codex","model":"gpt-5.6-sol"}
