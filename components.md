@@ -19,6 +19,7 @@ Use `CardGrid2` or `CardGrid4` with its `items` prop when a published card grid 
 
 | Name | React File | Status | Notes |
 |---|---|---|---|
+| HCP Profile | `src/app/(app)/page.tsx` | Complete | Uses Olympus ActionBar, Card, CardLibraryStats, ChartBarActive, Checkbox, Popover, and TabsBar; uses themed shadcn Empty for the audience-selection empty state. |
 
 ## Composed runtime artifacts
 
