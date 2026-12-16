@@ -10,7 +10,6 @@ import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { CardLibraryStats } from "@/components/zeta/cards/card-library-stats"
 import { ChartBarActive } from "@/components/zeta/data-display/chart-bar-active"
-import { Checkbox } from "@/components/zeta/forms/checkbox"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import { ChartContainer } from "@/components/shadcn/chart"
@@ -145,16 +144,10 @@ function AudiencePicker({ id, label, selectedIds, onChange }: AudiencePickerProp
         className="w-80 gap-2"
       >
         <div className="grid gap-2">
-          {audiences.map((audience) => (
-            <Checkbox
-              key={audience.id}
-              id={`${id}-${audience.id}`}
-              label={audience.label}
-              description={audience.description}
-              checked={selectedIds.includes(audience.id)}
-              onCheckedChange={(checked) => onChange(checked === true ? [...selectedIds, audience.id] : selectedIds.filter((selectedId) => selectedId !== audience.id))}
-            />
-          ))}
+          {audiences.map((audience) => {
+            const selected = selectedIds.includes(audience.id)
+            return <Button key={audience.id} type={selected ? "Secondary" : "Ghost"} aria-pressed={selected} onClick={() => onChange(selected ? selectedIds.filter((selectedId) => selectedId !== audience.id) : [...selectedIds, audience.id])} className="h-auto w-full justify-start whitespace-normal text-left"><span className="grid text-left"><span>{audience.label}</span><span className="text-xs font-normal text-muted-foreground">{audience.description}</span></span></Button>
+          })}
         </div>
       </Popover>
     </div>
