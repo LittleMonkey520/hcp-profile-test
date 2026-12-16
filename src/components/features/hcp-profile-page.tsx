@@ -318,10 +318,9 @@ function ProfileInsights({ hcpCount }: { hcpCount: number }) {
   return (
     <div className="grid gap-4">
       <div><h2 className="text-lg font-semibold text-foreground">Audience at a glance</h2><p className="text-sm text-muted-foreground">A view of specialty, location, and practice across the selected audience.</p></div>
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-2">
         <ProviderCompositionCard />
         <StateMapCard />
-        <div className="grid gap-4"><Card><CardHeader title="Practice context" description="Care settings represented" /><CardBody className="grid gap-3 px-4 pb-4 text-sm"><div className="flex justify-between"><span>Group practice</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Hospital / health system</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Academic medical center</span><span className="font-medium">24%</span></div></CardBody></Card><Card><CardHeader title="Clinical context" description="Brand & competitor intelligence" /><CardBody className="px-4 pb-4 text-sm text-muted-foreground">Prescribing and competitor insights appear when approved data is available.</CardBody></Card></div>
       </div>
     </div>
   )
