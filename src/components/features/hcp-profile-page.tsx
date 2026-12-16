@@ -327,7 +327,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         button2={false}
         slot3={false}
         slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Button variant="outline" className="justify-between"><span>All deciles</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Individual HCP</span><Button variant="outline" className="justify-between"><span>All HCPs</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div></div>}
-        className="w-full [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
+        className="w-full pt-4 [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
       <section className="grid gap-4">
         <Card aria-labelledby="ai-summary-heading" className="border-0 bg-[linear-gradient(to_right,hsl(var(--custom-signal-pink-ring)),hsl(var(--custom-signal-cyan-ring)),hsl(var(--custom-signal-orange-ring)))] p-px shadow-sm">
