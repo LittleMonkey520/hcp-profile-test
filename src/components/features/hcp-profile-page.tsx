@@ -1,19 +1,16 @@
 "use client"
 
 import * as React from "react"
-import { scaleQuantize } from "d3"
 import { ChevronDown, PieChart as PieChartIcon, UsersRound } from "lucide-react"
-import { Label, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts"
+import { BarChart, GeoMap, LineChart, PieChart } from "@olympus/charts"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { CardLibraryStats } from "@/components/zeta/cards/card-library-stats"
-import { ChartBarActive } from "@/components/zeta/data-display/chart-bar-active"
 import { Table, type ColumnDef } from "@/components/zeta/data-display/table"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
-import { ChartContainer } from "@/components/shadcn/chart"
 import {
   Empty,
   EmptyContent,
@@ -38,7 +35,6 @@ interface Audience {
 interface DistributionDatum {
   label: string
   value: number
-  fill: string
 }
 
 interface CompositionDatum extends DistributionDatum {
@@ -61,23 +57,20 @@ const tabs = [
   { id: "crm", label: "CRM comparison" },
 ] as const
 
-const chartFills = ["hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3))", "hsl(var(--chart-4))", "hsl(var(--chart-5))", "hsl(var(--chart-6))"] as const
-const chartFillClasses = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5", "bg-chart-6"] as const
-
 const providerComposition = [
-  { label: "Cardiology", value: 35, count: 250, percentage: "35.2%", fill: "hsl(var(--chart-1))" },
-  { label: "Internal medicine", value: 20, count: 142, percentage: "20.0%", fill: "hsl(var(--chart-2))" },
-  { label: "Family medicine", value: 15, count: 108, percentage: "15.2%", fill: "hsl(var(--chart-3))" },
-  { label: "Neurology", value: 11, count: 75, percentage: "10.6%", fill: "hsl(var(--chart-4))" },
-  { label: "Endocrinology", value: 10, count: 68, percentage: "9.6%", fill: "hsl(var(--chart-5))" },
-  { label: "Remaining categories", value: 9, count: 67, percentage: "9.4%", fill: "hsl(var(--chart-6))" },
+  { label: "Cardiology", value: 35, count: 250, percentage: "35.2%" },
+  { label: "Internal medicine", value: 20, count: 142, percentage: "20.0%" },
+  { label: "Family medicine", value: 15, count: 108, percentage: "15.2%" },
+  { label: "Neurology", value: 11, count: 75, percentage: "10.6%" },
+  { label: "Endocrinology", value: 10, count: 68, percentage: "9.6%" },
+  { label: "Remaining categories", value: 9, count: 67, percentage: "9.4%" },
 ] as const satisfies readonly CompositionDatum[]
 
 const payerMix = [
-  { label: "Meridian Health", value: 45, fill: "hsl(var(--chart-1))" },
-  { label: "Harbor Health", value: 30, fill: "hsl(var(--chart-2))" },
-  { label: "Summit Health", value: 15, fill: "hsl(var(--chart-3))" },
-  { label: "Other / unknown", value: 10, fill: "hsl(var(--muted))" },
+  { label: "Meridian Health", value: 45 },
+  { label: "Harbor Health", value: 30 },
+  { label: "Summit Health", value: 15 },
+  { label: "Other / unknown", value: 10 },
 ] as const
 
 const trendData = [
@@ -89,19 +82,9 @@ const trendData = [
   { week: "W11", competitive: 63, newToBrand: 36 }, { week: "W12", competitive: 78, newToBrand: 31 },
 ] as const
 
-const stateTiles = [
-  ["WA", 0, 0], ["MT", 2, 0], ["ND", 4, 0], ["MN", 5, 0], ["WI", 6, 0], ["MI", 7, 0], ["VT", 10, 0], ["NH", 11, 0], ["ME", 12, 0],
-  ["OR", 0, 1], ["ID", 1, 1], ["WY", 3, 1], ["SD", 4, 1], ["IA", 5, 1], ["IL", 6, 1], ["IN", 7, 1], ["OH", 8, 1], ["PA", 9, 1], ["NY", 10, 1], ["MA", 11, 1],
-  ["CA", 0, 2], ["NV", 1, 2], ["UT", 2, 2], ["CO", 3, 2], ["NE", 4, 2], ["MO", 5, 2], ["AR", 6, 2], ["KY", 7, 2], ["WV", 8, 2], ["VA", 9, 2], ["MD", 10, 2], ["NJ", 11, 2], ["CT", 12, 2], ["RI", 13, 2],
-  ["AZ", 1, 3], ["NM", 2, 3], ["KS", 4, 3], ["OK", 5, 3], ["LA", 6, 3], ["TN", 7, 3], ["MS", 8, 3], ["AL", 9, 3], ["GA", 10, 3], ["SC", 11, 3], ["NC", 12, 3],
-  ["TX", 4, 4], ["FL", 10, 4], ["AK", 0, 5], ["HI", 1, 5],
-] as const
-
 const stateCounts: Readonly<Record<string, number>> = {
   AL: 1890, AK: 230, AR: 1210, AZ: 3580, CA: 5960, CO: 2140, CT: 1440, DE: 480, FL: 4250, GA: 3120, HI: 610, IA: 990, ID: 670, IL: 4820, IN: 2530, KS: 940, KY: 1430, LA: 1560, MA: 2760, MD: 2290, ME: 530, MI: 3380, MN: 2180, MO: 2100, MS: 920, MT: 390, NC: 3490, ND: 330, NE: 680, NH: 620, NJ: 3360, NM: 720, NV: 1090, NY: 5380, OH: 4120, OK: 1260, OR: 1550, PA: 3960, RI: 430, SC: 1890, SD: 350, TN: 2650, TX: 5240, UT: 1050, VA: 2900, VT: 290, WA: 2670, WI: 2260, WV: 540, WY: 210,
 }
-
-const stateColor = scaleQuantize<string>().domain([0, 6000]).range(["hsl(var(--muted))", "hsl(var(--chart-5))", "hsl(var(--chart-4))", "hsl(var(--chart-2))", "hsl(var(--chart-1))"])
 
 const reportData: Record<TabId, readonly { title: string; description: string; labels: readonly string[]; weights: readonly number[] }[]> = {
   profile: [
@@ -128,7 +111,7 @@ const reportData: Record<TabId, readonly { title: string; description: string; l
 
 function createDistribution(labels: readonly string[], weights: readonly number[], population: number): DistributionDatum[] {
   const total = weights.reduce((sum, weight) => sum + weight, 0)
-  return labels.map((label, index) => ({ label, value: Math.round(population * ((weights[index] ?? 1) / total)), fill: chartFills[index % chartFills.length] ?? chartFills[0] }))
+  return labels.map((label, index) => ({ label, value: Math.round(population * ((weights[index] ?? 1) / total)) }))
 }
 
 interface AudiencePickerProps {
@@ -173,7 +156,14 @@ function ReportCard({ title, description, data }: ReportCardProps) {
     <Card>
       <CardHeader title={title} description={description} />
       <CardBody className="px-4 pb-4">
-        <ChartBarActive data={[...data]} config={{ value: { label: "HCPs", color: "hsl(var(--chart-1))" } }} className="h-48 w-full" aria-label={`${title} distribution`} />
+        <BarChart
+          categories={data.map((item) => item.label)}
+          series={[{ key: "hcps", label: "HCPs", values: data.map((item) => item.value) }]}
+          axis={false}
+          legend={false}
+          height={192}
+          label={`${title} distribution`}
+        />
       </CardBody>
     </Card>
   )
@@ -191,20 +181,16 @@ function DonutCard({ title, description, data, centerValue, centerLabel }: Donut
   return (
     <Card>
       <CardHeader title={title} description={description} />
-      <CardBody className="grid gap-4 px-4 pb-4 lg:grid-cols-2">
-        <ChartContainer config={{ value: { label: title, color: "hsl(var(--chart-1))" } }} className="h-56 w-full" aria-label={title}>
-          <PieChart>
-            <Pie data={data} dataKey="value" nameKey="label" innerRadius="58%" outerRadius="86%" stroke="hsl(var(--card))">
-              <Label position="center" content={({ viewBox }) => {
-                if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
-                return <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle"><tspan className="fill-foreground text-2xl font-semibold">{centerValue}</tspan><tspan x={viewBox.cx} dy="1.5em" className="fill-muted-foreground text-xs">{centerLabel}</tspan></text>
-              }} />
-            </Pie>
-          </PieChart>
-        </ChartContainer>
-        <div className="grid content-center gap-2">
-          {data.map((item, index) => <div key={item.label} className="flex items-center justify-between gap-2 text-sm"><span className="flex items-center gap-2 text-muted-foreground"><span className={`size-2 rounded-[var(--radius-full)] ${chartFillClasses[index % chartFillClasses.length] ?? chartFillClasses[0]}`} />{item.label}</span><span className="font-medium text-foreground">{item.value}%</span></div>)}
-        </div>
+      <CardBody className="px-4 pb-4">
+        <PieChart
+          data={data.map((item) => ({ name: item.label, value: item.value }))}
+          type="donut"
+          centerValue={centerValue}
+          centerLabel={centerLabel}
+          legend="breakdown"
+          height={224}
+          label={title}
+        />
       </CardBody>
     </Card>
   )
@@ -219,17 +205,17 @@ const compositionColumns: ColumnDef<CompositionDatum>[] = [
 const compositionViews = {
   Specialty: providerComposition,
   Subspecialty: [
-    { label: "Interventional", value: 29, count: 206, percentage: "29.0%", fill: "hsl(var(--chart-1))" },
-    { label: "Electrophysiology", value: 22, count: 156, percentage: "22.0%", fill: "hsl(var(--chart-2))" },
-    { label: "Heart failure", value: 18, count: 128, percentage: "18.0%", fill: "hsl(var(--chart-3))" },
-    { label: "General cardiology", value: 17, count: 121, percentage: "17.0%", fill: "hsl(var(--chart-4))" },
-    { label: "Other", value: 14, count: 99, percentage: "14.0%", fill: "hsl(var(--chart-5))" },
+    { label: "Interventional", value: 29, count: 206, percentage: "29.0%" },
+    { label: "Electrophysiology", value: 22, count: 156, percentage: "22.0%" },
+    { label: "Heart failure", value: 18, count: 128, percentage: "18.0%" },
+    { label: "General cardiology", value: 17, count: 121, percentage: "17.0%" },
+    { label: "Other", value: 14, count: 99, percentage: "14.0%" },
   ],
   Profession: [
-    { label: "Physician", value: 76, count: 540, percentage: "76.1%", fill: "hsl(var(--chart-1))" },
-    { label: "Nurse practitioner", value: 12, count: 85, percentage: "12.0%", fill: "hsl(var(--chart-2))" },
-    { label: "Physician assistant", value: 8, count: 57, percentage: "8.0%", fill: "hsl(var(--chart-3))" },
-    { label: "Other", value: 4, count: 28, percentage: "3.9%", fill: "hsl(var(--chart-4))" },
+    { label: "Physician", value: 76, count: 540, percentage: "76.1%" },
+    { label: "Nurse practitioner", value: 12, count: 85, percentage: "12.0%" },
+    { label: "Physician assistant", value: 8, count: 57, percentage: "8.0%" },
+    { label: "Other", value: 4, count: 28, percentage: "3.9%" },
   ],
 } as const satisfies Record<string, readonly CompositionDatum[]>
 
@@ -251,19 +237,15 @@ function ProviderCompositionCard() {
       <CardBody className="grid gap-3 px-5 pb-5 pt-3">
         <div className="flex min-h-5 flex-wrap items-center justify-end gap-2"><div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <Button key={view} size="Extra Small" type={dimension === view ? "Outline" : "Ghost"} aria-pressed={dimension === view} onClick={() => setDimension(view)}>{view}</Button>)}</div></div>
         {detailView === "chart" ? (
-          <div className="grid gap-4 lg:grid-cols-2">
-            <ChartContainer config={{ value: { label: dimension, color: "hsl(var(--chart-1))" } }} className="h-56 w-full" aria-label={`${dimension} distribution`}>
-              <PieChart>
-                <Pie data={data} dataKey="value" nameKey="label" innerRadius="58%" outerRadius="86%" stroke="hsl(var(--card))">
-                  <Label position="center" content={({ viewBox }) => {
-                    if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
-                    return <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle"><tspan className="fill-foreground text-2xl font-semibold">{total}</tspan><tspan x={viewBox.cx} dy="1.5em" className="fill-muted-foreground text-xs">HCPs</tspan></text>
-                  }} />
-                </Pie>
-              </PieChart>
-            </ChartContainer>
-            <div className="grid content-center gap-2">{data.map((item, index) => <div key={item.label} className="flex items-center justify-between gap-2 text-sm"><span className="flex items-center gap-2 text-muted-foreground"><span className={`size-2 rounded-[var(--radius-full)] ${chartFillClasses[index % chartFillClasses.length] ?? chartFillClasses[0]}`} />{item.label}</span><span className="flex gap-2 font-medium text-foreground"><span>{item.count}</span><span className="text-muted-foreground">{item.value}%</span></span></div>)}</div>
-          </div>
+          <PieChart
+            data={data.map((item) => ({ name: item.label, value: item.count }))}
+            type="donut"
+            centerValue={total.toLocaleString()}
+            centerLabel="HCPs"
+            legend="breakdown"
+            height={224}
+            label={`${dimension} distribution`}
+          />
         ) : <Table data={[...data]} columns={compositionColumns} getRowId={(item) => item.label} selectable={false} showPagination={false} showColumnMenu={false} aria-label={`${dimension} composition table`} />}
         <p className="text-xs text-muted-foreground">Percentages are based on {total.toLocaleString()} HCPs in the selected audience.</p>
         <div className="flex justify-center gap-1"><Button size="Icon Extra Small" type={detailView === "chart" ? "Default" : "Ghost"} aria-label="Show composition chart" aria-pressed={detailView === "chart"} onClick={() => setDetailView("chart")} /><Button size="Icon Extra Small" type={detailView === "table" ? "Default" : "Ghost"} aria-label="Show composition table" aria-pressed={detailView === "table"} onClick={() => setDetailView("table")} /></div>
@@ -284,13 +266,16 @@ function TrendCard({ title, description, series }: TrendCardProps) {
     <Card>
       <CardHeader title={title} description={description} />
       <CardBody className="px-4 pb-4">
-        <ChartContainer config={{ [series]: { label: title, color: "hsl(var(--chart-1))" } }} className="h-52 w-full" aria-label={title}>
-          <LineChart data={trendData} margin={{ left: 8, right: 8, top: 8, bottom: 0 }}>
-            <XAxis dataKey="week" hide />
-            <YAxis hide domain={[0, 100]} />
-            <Line type="monotone" dataKey={series} stroke="var(--color-competitive, var(--color-newToBrand))" strokeWidth={2} dot={false} />
-          </LineChart>
-        </ChartContainer>
+        <LineChart
+          categories={trendData.map((item) => item.week)}
+          series={[{ key: series, label: title, values: trendData.map((item) => item[series]) }]}
+          curve="smooth"
+          dots={false}
+          axis={false}
+          legend={false}
+          height={208}
+          label={title}
+        />
         <div className="flex justify-between text-xs text-muted-foreground"><span>12 weeks ago</span><span>Latest week</span></div>
       </CardBody>
     </Card>
@@ -308,20 +293,21 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
 }
 
 function StateMapCard() {
-  const topStates = ["IL", "TX", "NY"] as const
+  const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
   return (
     <Card>
       <CardHeader title="Geographic footprint" description="HCP concentration by state" />
-      <CardBody className="grid gap-3 px-4 pb-4">
-        <svg viewBox="0 0 470 210" role="img" aria-label="United States state concentration map" className="h-auto w-full">
-          <title>State-level HCP concentration map</title>
-          {stateTiles.map(([state, column, row]) => {
-            const count = stateCounts[state] ?? 0
-            return <g key={state}><title>{`${state}: ${count.toLocaleString()} HCPs`}</title><rect x={column * 31} y={row * 31} width="27" height="27" rx="4" fill={stateColor(count)} stroke="hsl(var(--card))" strokeWidth="1" /><text x={column * 31 + 13.5} y={row * 31 + 17} textAnchor="middle" className="fill-background text-[8px] font-medium">{state}</text></g>
-          })}
-        </svg>
-        <div className="flex items-center justify-between text-xs text-muted-foreground"><span>Fewer HCPs</span><div className="flex gap-1" aria-hidden="true"><span className="size-3 rounded-[var(--radius-sm)] bg-muted" /><span className="size-3 rounded-[var(--radius-sm)] bg-chart-5" /><span className="size-3 rounded-[var(--radius-sm)] bg-chart-2" /><span className="size-3 rounded-[var(--radius-sm)] bg-chart-1" /></div><span>More HCPs</span></div>
-        <p className="text-xs text-muted-foreground">{topStates.map((state) => `${state} ${stateCounts[state]?.toLocaleString() ?? 0}`).join(" · ")}</p>
+      <CardBody className="px-4 pb-4">
+        <GeoMap
+          data={states}
+          type="us"
+          domain={[0, 6000]}
+          callouts={3}
+          legend
+          valueLabel="HCPs"
+          formatValue={(value) => value.toLocaleString()}
+          label="United States state concentration map"
+        />
       </CardBody>
     </Card>
   )
