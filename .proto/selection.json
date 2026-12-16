@@ -6,32 +6,31 @@
       "id": null,
       "classes": [
         "flex",
-        "flex-col",
-        "p-4",
-        "overflow-clip",
-        "rounded-[var(--radius-xl)]",
-        "bg-[hsl(var(--color-opacity-70))]",
-        "border",
-        "border-border"
+        "items-start",
+        "gap-3.5",
+        "py-[18px]",
+        "px-5",
+        "w-full",
+        "min-w-0",
+        "h-[100px]"
       ],
-      "text": "Practice context Care settings represented Group practice 26% Hospital / health system 26% Academic medical center 24%",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > div.grid.gap-4:nth-of-type(1) > div.grid.gap-4.xl\\:grid-cols-3:nth-of-type(2) > div.grid.gap-4:nth-of-type(3) > div.flex.flex-col.p-4:nth-of-type(1)",
+      "text": "HCP count 24,680 Validated NPIs",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-3:nth-of-type(2) > div.flex.flex-col.overflow-clip:nth-of-type(1) > div.flex.items-start.gap-3\\.5",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > section > div > div > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"flex items-start gap-3 px-4 py-3\"><div class=\"min-w-0 flex-1\"><p class=\"text-base font-medium leading-6 text-foreground\">Practice context</p><p class=\"text-sm leading-5 text-muted-foreground\">Care settings represented</p></div></div><div class=\"overflow-hidden grid gap-3 px-4 pb-4 text-sm\"><div class=\"flex justify-between\"…",
+      "path": "body > div > div > main > div > div > main > section > div > div > div",
+      "outerHtml": "<div data-slot=\"header\" class=\"flex items-start gap-3.5 py-[18px] px-5 w-full min-w-0 h-[100px]\"><div data-figma-wrapper=\"owned-column:107333:32744:0\" class=\"flex flex-col items-start gap-[1px] w-full min-w-0\"><p data-figma-text=\"owned-text:107333:32744:0\" class=\"text-xs leading-3 font-semibold text-muted-foreground\">HCP count</p><p data-figma-text=\"owned-text:107333:32744:1\" class=\"text-3xl leading-[30px] font-semibold text-foreground\">24,680</p><p data-figma-text=\"owned-tex…",
       "rect": {
-        "x": 1196,
-        "y": 107,
-        "width": 416,
-        "height": 251
+        "x": 333,
+        "y": 220,
+        "width": 414,
+        "height": 100
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-16T20:23:42.258Z",
-      "reactComponent": "Card",
+      "pickedAt": "2026-12-16T20:46:15.787Z",
+      "reactComponent": "Header",
       "reactComponentChain": [
-        "Card",
-        "ProfileInsights",
-        "AllInsights",
+        "Header",
+        "CardLibraryStats",
         "HcpProfilePage",
         "SegmentViewNode",
         "InnerLayoutRouter",
@@ -59,22 +58,16 @@
         "RootErrorBoundary",
         "AppRouter",
         "ServerRoot",
-        "Root",
-        "CardHeader"
+        "Root"
       ],
       "reactSourceChain": [
         {
-          "component": "Card",
+          "component": "Header",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "ProfileInsights",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "AllInsights",
+          "component": "CardLibraryStats",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -217,32 +210,20 @@
           "component": "Root",
           "sourceFile": null,
           "sourceLine": null
-        },
-        {
-          "component": "CardHeader",
-          "sourceFile": null,
-          "sourceLine": null
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Card",
+      "exactNodeOwner": "Header",
       "exactComponentChain": [
         {
-          "component": "Card",
+          "component": "Header",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "ProfileInsights",
+          "callsiteOwner": "CardLibraryStats",
           "isHostRoot": true
         },
         {
-          "component": "ProfileInsights",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "AllInsights",
-          "isHostRoot": false
-        },
-        {
-          "component": "AllInsights",
+          "component": "CardLibraryStats",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "HcpProfilePage",
@@ -579,22 +560,35 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 317,
+      "sourceLine": 382,
       "dataAttributes": {
-        "data-slot": "card"
+        "data-slot": "header"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "ProfileInsights",
+      "ownerComponent": "HcpProfilePage",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 317,
+      "ownerSourceLine": 382,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Card",
-          "sourceFile": "src/components/zeta/cards/card.tsx",
+          "component": "Header",
+          "sourceFile": "src/components/zeta/headers/header.tsx",
           "props": [
+            "metric",
+            "eyebrow",
+            "title",
+            "children",
+            "className"
+          ]
+        },
+        {
+          "component": "CardLibraryStats",
+          "sourceFile": "src/components/zeta/cards/card-library-stats.tsx",
+          "props": [
+            "header",
+            "headerProps",
             "children",
             "className"
           ]
@@ -774,11 +768,14 @@
         }
       ],
       "configurableProps": [
+        "metric",
+        "eyebrow",
+        "title",
         "children",
         "className"
       ],
-      "catalogFile": "src/components/zeta/cards/card.tsx",
-      "catalogImport": "@/components/zeta/cards/card",
+      "catalogFile": "src/components/zeta/headers/header.tsx",
+      "catalogImport": "@/components/zeta/headers/header",
       "editPolicy": "editable"
     },
     {
@@ -795,23 +792,24 @@
         "border",
         "border-border"
       ],
-      "text": "Clinical context Brand & competitor intelligence Prescribing and competitor insights appear when approved data is available.",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > div.grid.gap-4:nth-of-type(1) > div.grid.gap-4.xl\\:grid-cols-3:nth-of-type(2) > div.grid.gap-4:nth-of-type(3) > div.flex.flex-col.p-4:nth-of-type(2)",
+      "text": "Mounjaro prescriptions 149,732 Simulated total TRx · 12 months",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > div.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(2) > div.flex.flex-col.p-4:nth-of-type(1)",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > section > div > div > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"flex items-start gap-3 px-4 py-3\"><div class=\"min-w-0 flex-1\"><p class=\"text-base font-medium leading-6 text-foreground\">Clinical context</p><p class=\"text-sm leading-5 text-muted-foreground\">Brand &amp; competitor intelligence</p></div></div><div class=\"overflow-hidden px-4 pb-4 text-sm text-muted-foreground\">Prescribing …",
+      "path": "body > div > div > main > div > div > main > section > div > div > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-1\"><span class=\"text-sm font-medium text-muted-foreground\">Mounjaro prescriptions</span><span class=\"text-2xl font-semibold text-foreground\">149,732</span><span class=\"text-xs text-muted-foreground\">Simulated total TRx · 12 months</span></div></div>",
       "rect": {
-        "x": 1196,
-        "y": 374,
-        "width": 416,
-        "height": 207
+        "x": 332,
+        "y": 1013,
+        "width": 308,
+        "height": 110
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-16T20:23:42.259Z",
+      "pickedAt": "2026-12-16T20:46:15.787Z",
       "reactComponent": "Card",
       "reactComponentChain": [
         "Card",
-        "ProfileInsights",
+        "MetricCard",
+        "MarketingInsights",
         "AllInsights",
         "HcpProfilePage",
         "SegmentViewNode",
@@ -841,7 +839,7 @@
         "AppRouter",
         "ServerRoot",
         "Root",
-        "CardHeader"
+        "CardBody"
       ],
       "reactSourceChain": [
         {
@@ -850,7 +848,12 @@
           "sourceLine": null
         },
         {
-          "component": "ProfileInsights",
+          "component": "MetricCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "MarketingInsights",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -1000,7 +1003,7 @@
           "sourceLine": null
         },
         {
-          "component": "CardHeader",
+          "component": "CardBody",
           "sourceFile": null,
           "sourceLine": null
         }
@@ -1012,11 +1015,18 @@
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "ProfileInsights",
+          "callsiteOwner": "MetricCard",
           "isHostRoot": true
         },
         {
-          "component": "ProfileInsights",
+          "component": "MetricCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "MarketingInsights",
+          "isHostRoot": true
+        },
+        {
+          "component": "MarketingInsights",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "AllInsights",
@@ -1360,15 +1370,15 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 317,
+      "sourceLine": 301,
       "dataAttributes": {
         "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "ProfileInsights",
+      "ownerComponent": "MetricCard",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 317,
+      "ownerSourceLine": 301,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
@@ -1563,5 +1573,5 @@
       "editPolicy": "editable"
     }
   ],
-  "pickedAt": "2026-12-16T20:23:42.259Z"
+  "pickedAt": "2026-12-16T20:46:15.787Z"
 }
