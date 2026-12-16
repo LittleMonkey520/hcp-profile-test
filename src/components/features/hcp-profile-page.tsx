@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
+import { ChevronDown, ChevronUp, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -66,6 +66,20 @@ const tabs = [
   { id: "location", label: "Location & commerce" },
   { id: "crm", label: "CRM comparison" },
 ] as const
+
+interface BriefSection {
+  id: string
+  label: string
+  summary: string
+}
+
+const briefSections: readonly BriefSection[] = [
+  { id: "audience-at-a-glance", label: "Audience at a glance", summary: "Review provider mix and geographic concentration across the selected HCP audience." },
+  { id: "prescribing-behavior-trends", label: "Prescribing behavior & trends", summary: "Compare prescription volume, competitive therapy activity, payer mix, and loyalty signals." },
+  { id: "content-section", label: "Content & TV", summary: "See the clinical topics and viewing interests that can inform content and media planning." },
+  { id: "location-section", label: "Location & commerce", summary: "Understand observed location categories and commerce signals for the selected audience." },
+  { id: "crm-section", label: "CRM comparison", summary: "Compare audience scale and specialty depth before activation." },
+]
 
 const providerComposition = [
   { label: "Cardiology", value: 35, count: 250, percentage: "35.2%" },
@@ -328,18 +342,18 @@ function StateMapCard() {
 
 function ProfileInsights({ hcpCount }: { hcpCount: number }) {
   return (
-    <div className="grid gap-4">
-      <div><h2 className="text-lg font-semibold text-foreground">Audience at a glance</h2><p className="text-sm text-muted-foreground">A view of specialty, location, and practice across the selected audience.</p></div>
+    <section id="audience-at-a-glance" className="grid gap-4" aria-labelledby="audience-at-a-glance-heading">
+      <div><h2 id="audience-at-a-glance-heading" className="text-lg font-semibold text-foreground">Audience at a glance</h2><p className="text-sm text-muted-foreground">A view of specialty, location, and practice across the selected audience.</p></div>
       <div className="grid gap-4 lg:grid-cols-2">
         <ProviderCompositionCard />
         <StateMapCard />
       </div>
-    </div>
+    </section>
   )
 }
 
 function MarketingInsights() {
-  return <div className="grid gap-4"><div><h2 className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><Card><CardHeader title="Brand loyalty" description="Illustrative, mutually exclusive sample classifications" /><CardBody className="grid gap-3 px-4 pb-4 lg:grid-cols-3"><MetricCard label="Prescribe more" value="885" detail="than other diabetes brands" /><MetricCard label="Switched" value="58" detail="to Mounjaro after another therapy" /><MetricCard label="Stopped" value="57" detail="Mounjaro and switched therapy" /></CardBody></Card></div></div>
+  return <section id="prescribing-behavior-trends" className="grid gap-4" aria-labelledby="prescribing-behavior-trends-heading"><div><h2 id="prescribing-behavior-trends-heading" className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><Card><CardHeader title="Brand loyalty" description="Illustrative, mutually exclusive sample classifications" /><CardBody className="grid gap-3 px-4 pb-4 lg:grid-cols-3"><MetricCard label="Prescribe more" value="885" detail="than other diabetes brands" /><MetricCard label="Switched" value="58" detail="to Mounjaro after another therapy" /><MetricCard label="Stopped" value="57" detail="Mounjaro and switched therapy" /></CardBody></Card></div></section>
 }
 
 function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: number }) {
@@ -356,7 +370,7 @@ interface ReportSectionProps {
 function ReportSection({ tab, hcpCount }: ReportSectionProps) {
   const tabLabel = tabs.find((item) => item.id === tab)?.label ?? tab
   return (
-    <section className="grid gap-4" aria-labelledby={`${tab}-reports-heading`}>
+    <section id={`${tab}-section`} className="grid gap-4" aria-labelledby={`${tab}-reports-heading`}>
       <h2 id={`${tab}-reports-heading`} className="text-lg font-semibold text-foreground">{tabLabel}</h2>
       <div className="grid gap-4 lg:grid-cols-2">
         {reportData[tab].map((report) => <ReportCard key={report.title} title={report.title} description={report.description} data={createDistribution(report.labels, report.weights, hcpCount)} />)}
@@ -383,6 +397,8 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
+  const [briefExpanded, setBriefExpanded] = React.useState(false)
+  const [pendingSectionId, setPendingSectionId] = React.useState<string | null>(null)
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
   const specialtyCount = Math.min(10, selected.reduce((sum, audience) => sum + audience.specialties, 0))
@@ -392,6 +408,17 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     : selected[0]?.id === "endocrinology-list" || selected[0]?.id === "neurology-list"
       ? "This Zeta specialist audience offers immediate planning scale with strong digital and CTV reach."
       : "This validated client audience is concentrated in specialist care and ready for channel planning."
+
+  React.useEffect(() => {
+    if (presentationMode !== "all-data" || pendingSectionId === null) return
+    document.getElementById(pendingSectionId)?.scrollIntoView({ behavior: "smooth", block: "start" })
+    setPendingSectionId(null)
+  }, [pendingSectionId, presentationMode])
+
+  const navigateToSection = (sectionId: string) => {
+    setPresentationMode("all-data")
+    setPendingSectionId(sectionId)
+  }
 
   if (selectedIds.length === 0) {
     return (
@@ -423,8 +450,15 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         className="w-full pt-4 [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
       <section className="grid gap-4">
-        <Card aria-labelledby="ai-summary-heading" className="border-0 bg-[linear-gradient(to_right,hsl(var(--custom-signal-pink-ring)),hsl(var(--custom-signal-cyan-ring)),hsl(var(--custom-signal-orange-ring)))] p-px shadow-sm">
-          <div className="flex flex-1 flex-col gap-4 rounded-[var(--radius-xl)] bg-card p-6"><div className="flex items-center gap-1"><LucideSparklesFigma className="size-4 shrink-0" /><h1 id="ai-summary-heading" className="text-base font-semibold leading-6 text-foreground">AI Summary</h1></div><p className="text-sm leading-5 text-foreground">{summary}</p></div>
+        <Card aria-labelledby="ai-summary-heading" className="gap-0 p-0">
+          <CardBody className="grid gap-4 p-6">
+            <div className="flex items-center justify-between gap-4"><div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h1 id="ai-summary-heading" className="text-base font-semibold leading-6 text-foreground">AI Summary</h1></div><span className="text-xs text-muted-foreground">Audience brief</span></div>
+            <p className="text-sm leading-5 text-foreground">{summary}</p>
+            {briefExpanded ? <ul className="grid gap-3 pl-5 text-sm leading-5 text-foreground">
+              {briefSections.map((section) => <li key={section.id}><span>{section.summary} </span><a href={`#${section.id}`} onClick={() => navigateToSection(section.id)} className="font-medium text-primary underline underline-offset-2">Explore {section.label}</a></li>)}
+            </ul> : null}
+            <Button variant="outline" className="w-full" aria-expanded={briefExpanded} onClick={() => setBriefExpanded((expanded) => !expanded)}>{briefExpanded ? "See less" : "See more"}{briefExpanded ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}</Button>
+          </CardBody>
         </Card>
         <div className="grid gap-4 lg:grid-cols-3">
           <CardLibraryStats className="w-full" headerProps={{ metric: { label: "HCP count", value: hcpCount.toLocaleString(), detail: "Validated NPIs" } }} />
