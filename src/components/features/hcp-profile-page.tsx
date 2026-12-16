@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { UsersRound } from "lucide-react"
+import { Label, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
@@ -11,6 +12,7 @@ import { ChartBarActive } from "@/components/zeta/data-display/chart-bar-active"
 import { Checkbox } from "@/components/zeta/forms/checkbox"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
+import { ChartContainer } from "@/components/shadcn/chart"
 import {
   Empty,
   EmptyContent,
@@ -54,6 +56,32 @@ const tabs = [
 ] as const
 
 const chartFills = ["hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3))", "hsl(var(--chart-4))", "hsl(var(--chart-5))", "hsl(var(--chart-6))"] as const
+const chartFillClasses = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5", "bg-chart-6"] as const
+
+const providerComposition = [
+  { label: "Cardiology", value: 35, fill: "hsl(var(--chart-1))" },
+  { label: "Internal medicine", value: 20, fill: "hsl(var(--chart-2))" },
+  { label: "Family medicine", value: 15, fill: "hsl(var(--chart-3))" },
+  { label: "Neurology", value: 11, fill: "hsl(var(--chart-4))" },
+  { label: "Endocrinology", value: 10, fill: "hsl(var(--chart-5))" },
+  { label: "Remaining categories", value: 9, fill: "hsl(var(--chart-6))" },
+] as const
+
+const payerMix = [
+  { label: "Meridian Health", value: 45, fill: "hsl(var(--chart-1))" },
+  { label: "Harbor Health", value: 30, fill: "hsl(var(--chart-2))" },
+  { label: "Summit Health", value: 15, fill: "hsl(var(--chart-3))" },
+  { label: "Other / unknown", value: 10, fill: "hsl(var(--muted))" },
+] as const
+
+const trendData = [
+  { week: "W1", competitive: 66, newToBrand: 31 }, { week: "W2", competitive: 53, newToBrand: 35 },
+  { week: "W3", competitive: 58, newToBrand: 42 }, { week: "W4", competitive: 55, newToBrand: 47 },
+  { week: "W5", competitive: 72, newToBrand: 39 }, { week: "W6", competitive: 81, newToBrand: 45 },
+  { week: "W7", competitive: 77, newToBrand: 41 }, { week: "W8", competitive: 83, newToBrand: 32 },
+  { week: "W9", competitive: 61, newToBrand: 38 }, { week: "W10", competitive: 57, newToBrand: 42 },
+  { week: "W11", competitive: 63, newToBrand: 36 }, { week: "W12", competitive: 78, newToBrand: 31 },
+] as const
 
 const reportData: Record<TabId, readonly { title: string; description: string; labels: readonly string[]; weights: readonly number[] }[]> = {
   profile: [
@@ -135,6 +163,94 @@ function ReportCard({ title, description, data }: ReportCardProps) {
   )
 }
 
+interface DonutCardProps {
+  title: string
+  description: string
+  data: readonly DistributionDatum[]
+  centerValue: string
+  centerLabel: string
+}
+
+function DonutCard({ title, description, data, centerValue, centerLabel }: DonutCardProps) {
+  return (
+    <Card>
+      <CardHeader title={title} description={description} />
+      <CardBody className="grid gap-4 px-4 pb-4 lg:grid-cols-2">
+        <ChartContainer config={{ value: { label: title, color: "hsl(var(--chart-1))" } }} className="h-56 w-full" aria-label={title}>
+          <PieChart>
+            <Pie data={data} dataKey="value" nameKey="label" innerRadius="58%" outerRadius="86%" stroke="hsl(var(--card))">
+              <Label position="center" content={({ viewBox }) => {
+                if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
+                return <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle"><tspan className="fill-foreground text-2xl font-semibold">{centerValue}</tspan><tspan x={viewBox.cx} dy="1.5em" className="fill-muted-foreground text-xs">{centerLabel}</tspan></text>
+              }} />
+            </Pie>
+          </PieChart>
+        </ChartContainer>
+        <div className="grid content-center gap-2">
+          {data.map((item, index) => <div key={item.label} className="flex items-center justify-between gap-2 text-sm"><span className="flex items-center gap-2 text-muted-foreground"><span className={`size-2 rounded-[var(--radius-full)] ${chartFillClasses[index % chartFillClasses.length] ?? chartFillClasses[0]}`} />{item.label}</span><span className="font-medium text-foreground">{item.value}%</span></div>)}
+        </div>
+      </CardBody>
+    </Card>
+  )
+}
+
+interface TrendCardProps {
+  title: string
+  description: string
+  series: "competitive" | "newToBrand"
+}
+
+function TrendCard({ title, description, series }: TrendCardProps) {
+  return (
+    <Card>
+      <CardHeader title={title} description={description} />
+      <CardBody className="px-4 pb-4">
+        <ChartContainer config={{ [series]: { label: title, color: "hsl(var(--chart-1))" } }} className="h-52 w-full" aria-label={title}>
+          <LineChart data={trendData} margin={{ left: 8, right: 8, top: 8, bottom: 0 }}>
+            <XAxis dataKey="week" hide />
+            <YAxis hide domain={[0, 100]} />
+            <Line type="monotone" dataKey={series} stroke="var(--color-competitive, var(--color-newToBrand))" strokeWidth={2} dot={false} />
+          </LineChart>
+        </ChartContainer>
+        <div className="flex justify-between text-xs text-muted-foreground"><span>12 weeks ago</span><span>Latest week</span></div>
+      </CardBody>
+    </Card>
+  )
+}
+
+interface MetricCardProps {
+  label: string
+  value: string
+  detail: string
+}
+
+function MetricCard({ label, value, detail }: MetricCardProps) {
+  return <Card><CardBody className="grid gap-1"><span className="text-sm font-medium text-muted-foreground">{label}</span><span className="text-2xl font-semibold text-foreground">{value}</span><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
+}
+
+function ProfileInsights({ hcpCount }: { hcpCount: number }) {
+  return (
+    <div className="grid gap-4">
+      <div><h2 className="text-lg font-semibold text-foreground">Audience at a glance</h2><p className="text-sm text-muted-foreground">A view of specialty, location, and practice across the selected audience.</p></div>
+      <div className="grid gap-4 xl:grid-cols-3">
+        <DonutCard title="Provider composition" description="Distribution of validated HCPs" data={providerComposition} centerValue={hcpCount.toLocaleString()} centerLabel="HCPs" />
+        <ReportCard title="Geographic footprint" description="HCP concentration by state" data={createDistribution(["Illinois", "Texas", "Ohio", "California", "Florida", "New York"], [20, 18, 15, 14, 12, 10], hcpCount)} />
+        <div className="grid gap-4"><Card><CardHeader title="Practice context" description="Care settings represented" /><CardBody className="grid gap-3 px-4 pb-4 text-sm"><div className="flex justify-between"><span>Group practice</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Hospital / health system</span><span className="font-medium">26%</span></div><div className="flex justify-between"><span>Academic medical center</span><span className="font-medium">24%</span></div></CardBody></Card><Card><CardHeader title="Clinical context" description="Brand & competitor intelligence" /><CardBody className="px-4 pb-4 text-sm text-muted-foreground">Prescribing and competitor insights appear when approved data is available.</CardBody></Card></div>
+      </div>
+    </div>
+  )
+}
+
+function MarketingInsights() {
+  return <div className="grid gap-4"><div><h2 className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><Card><CardHeader title="Brand loyalty" description="Illustrative, mutually exclusive sample classifications" /><CardBody className="grid gap-3 px-4 pb-4 lg:grid-cols-3"><MetricCard label="Prescribe more" value="885" detail="than other diabetes brands" /><MetricCard label="Switched" value="58" detail="to Mounjaro after another therapy" /><MetricCard label="Stopped" value="57" detail="Mounjaro and switched therapy" /></CardBody></Card></div></div>
+}
+
+function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: number }) {
+  if (activeTab === "profile") return <ProfileInsights hcpCount={hcpCount} />
+  if (activeTab === "marketing") return <MarketingInsights />
+  return <div className="grid gap-4 lg:grid-cols-2">{reportData[activeTab].map((report) => <ReportCard key={report.title} title={report.title} description={report.description} data={createDistribution(report.labels, report.weights, hcpCount)} />)}</div>
+}
+
 export interface HcpProfilePageProps {}
 
 export function HcpProfilePage({}: HcpProfilePageProps) {
@@ -190,9 +306,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       </section>
       <section aria-label="Intelligence reports" className="grid gap-4">
         <TabsBar tabs={tabs} activeTabId={activeTab} onTabChange={(id) => setActiveTab(id as TabId)} tabListLabel="HCP intelligence views" button={false} button2={false} button3={false} button4={false} button5={false} />
-        <div role="tabpanel" aria-label={tabs.find((tab) => tab.id === activeTab)?.label} className="grid gap-4 lg:grid-cols-2">
-          {reportData[activeTab].map((report) => <ReportCard key={report.title} title={report.title} description={report.description} data={createDistribution(report.labels, report.weights, hcpCount)} />)}
-        </div>
+        <div role="tabpanel" aria-label={tabs.find((tab) => tab.id === activeTab)?.label}><TabInsights activeTab={activeTab} hcpCount={hcpCount} /></div>
       </section>
     </main>
   )
