@@ -417,9 +417,6 @@ function AllInsights({ hcpCount }: { hcpCount: number }) {
     <div className="grid gap-8">
       <ProfileInsights hcpCount={hcpCount} />
       <MarketingInsights />
-      <ReportSection tab="content" hcpCount={hcpCount} />
-      <ReportSection tab="location" hcpCount={hcpCount} />
-      <ReportSection tab="crm" hcpCount={hcpCount} />
     </div>
   )
 }
