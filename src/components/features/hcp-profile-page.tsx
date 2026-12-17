@@ -239,7 +239,7 @@ function ProviderCompositionCard() {
   return (
     <Card className="gap-0 p-0">
       <header className="flex items-start gap-3 px-5 pt-5">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-chart-1/15 text-chart-1"><PieChartIcon aria-hidden="true" className="size-4" /></div>
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-chart-2/15 text-chart-2"><PieChartIcon aria-hidden="true" className="size-4" /></div>
         <div className="min-w-0 flex-1"><h3 className="truncate text-sm font-semibold leading-5 text-foreground">Provider composition</h3><p className="truncate text-xs leading-[18px] text-muted-foreground">Distribution of validated HCPs</p></div>
         <div className="shrink-0 text-right"><div className="text-xs text-muted-foreground">Total HCPs</div><div className="text-2xl font-semibold leading-7 tabular-nums tracking-tight text-foreground">{total}</div></div>
       </header>
