@@ -8,6 +8,7 @@ import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-fi
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
+import { Input } from "@/components/zeta/forms/input"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
@@ -44,6 +45,14 @@ interface CompositionDatum extends DistributionDatum {
   percentage: string
 }
 
+interface HcpProfile {
+  id: string
+  name: string
+  specialty: string
+  location: string
+  audienceIds: readonly AudienceId[]
+}
+
 interface PackageChartBoundaryProps {
   children: React.ReactNode
   className?: string
@@ -58,6 +67,20 @@ const audiences: readonly Audience[] = [
   { id: "oncology-list", label: "Oncology Treatment Initiators", description: "Client list · Deciles available", hcpCount: 21420, specialties: 9, subSpecialties: 16 },
   { id: "endocrinology-list", label: "Zeta Endocrinology Specialists", description: "Zeta NPI audience", hcpCount: 18260, specialties: 7, subSpecialties: 12 },
   { id: "neurology-list", label: "Zeta Neurology Specialists", description: "Zeta NPI audience", hcpCount: 16740, specialties: 7, subSpecialties: 13 },
+]
+
+const hcpProfiles: readonly HcpProfile[] = [
+  { id: "1999900016", name: "Dr. Maya Chen", specialty: "Endocrinology", location: "Chicago, IL", audienceIds: ["cardiology-list", "endocrinology-list"] },
+  { id: "DEMO-0002", name: "Avery Adams", specialty: "Family medicine", location: "New York, NY", audienceIds: ["cardiology-list"] },
+  { id: "DEMO-0003", name: "Jordan Adams", specialty: "Cardiology", location: "Houston, TX", audienceIds: ["cardiology-list"] },
+  { id: "DEMO-0004", name: "Taylor Adams", specialty: "Family medicine", location: "Miami, FL", audienceIds: ["cardiology-list"] },
+  { id: "DEMO-0005", name: "Morgan Adams", specialty: "Cardiology", location: "Chicago, IL", audienceIds: ["cardiology-list"] },
+  { id: "DEMO-0006", name: "Dr. Priya Shah", specialty: "Medical oncology", location: "Boston, MA", audienceIds: ["oncology-list"] },
+  { id: "DEMO-0007", name: "Noah Williams", specialty: "Hematology", location: "Seattle, WA", audienceIds: ["oncology-list"] },
+  { id: "DEMO-0008", name: "Sofia Martinez", specialty: "Diabetes", location: "Phoenix, AZ", audienceIds: ["endocrinology-list"] },
+  { id: "DEMO-0009", name: "Ethan Brooks", specialty: "Endocrinology", location: "Denver, CO", audienceIds: ["endocrinology-list"] },
+  { id: "DEMO-0010", name: "Dr. Nina Patel", specialty: "Neurology", location: "San Francisco, CA", audienceIds: ["neurology-list"] },
+  { id: "DEMO-0011", name: "Liam Foster", specialty: "Movement disorders", location: "Philadelphia, PA", audienceIds: ["neurology-list"] },
 ]
 
 const tabs = [
@@ -203,6 +226,47 @@ function AudiencePicker({ id, label, selectedIds, onChange, emptyText = "Select 
       </Popover>
     </div>
   )
+}
+
+interface IndividualHcpPickerProps {
+  selectedAudienceIds: readonly AudienceId[]
+}
+
+function IndividualHcpPicker({ selectedAudienceIds }: IndividualHcpPickerProps) {
+  const [open, setOpen] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
+  const availableProfiles = hcpProfiles.filter((profile) => profile.audienceIds.some((audienceId) => selectedAudienceIds.includes(audienceId)))
+  const selectedProfile = availableProfiles.find((profile) => profile.id === selectedHcpId)
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredProfiles = availableProfiles.filter((profile) => [profile.name, profile.id, profile.specialty, profile.location].some((value) => value.toLowerCase().includes(normalizedQuery)))
+
+  React.useEffect(() => {
+    if (selectedHcpId != null && !availableProfiles.some((profile) => profile.id === selectedHcpId)) setSelectedHcpId(null)
+  }, [availableProfiles, selectedHcpId])
+
+  const selectProfile = (id: string | null) => {
+    setSelectedHcpId(id)
+    setOpen(false)
+    setQuery("")
+  }
+
+  return <div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Individual HCP</span><Popover
+    align="start"
+    open={open}
+    onOpenChange={setOpen}
+    trigger={<span className="flex min-w-0 w-full items-center justify-between gap-2 text-left"><span className="min-w-0 truncate">{selectedProfile?.name ?? "All HCPs"}</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></span>}
+    triggerButtonProps={{ variant: "outline", "aria-label": "Individual HCP", className: "w-full min-w-0 justify-start" }}
+    className="w-80 gap-3 p-3"
+  >
+    <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or example ID" aria-label="Search HCPs" autoFocus />
+    <p className="text-xs text-muted-foreground">Fictional profiles in the selected audience and deciles.</p>
+    <div className="grid max-h-60 gap-1 overflow-y-auto">
+      <Button type={selectedHcpId == null ? "Secondary" : "Ghost"} aria-pressed={selectedHcpId == null} onClick={() => selectProfile(null)} className="h-auto w-full justify-start text-left">All HCPs · Audience summary</Button>
+      {filteredProfiles.map((profile) => <Button key={profile.id} type={selectedHcpId === profile.id ? "Secondary" : "Ghost"} aria-pressed={selectedHcpId === profile.id} onClick={() => selectProfile(profile.id)} className="h-auto w-full justify-start whitespace-normal text-left"><span className="grid min-w-0 text-left"><span className="font-medium text-foreground">{profile.name}</span><span className="text-xs font-normal text-muted-foreground">{profile.specialty} · {profile.location}</span><span className="text-xs font-normal text-muted-foreground">{profile.id}</span></span></Button>)}
+      {filteredProfiles.length === 0 ? <p className="px-2 py-1 text-xs text-muted-foreground">No HCPs match this search.</p> : null}
+    </div>
+  </Popover></div>
 }
 
 interface ReportCardProps {
@@ -556,7 +620,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         types="Filter applied"
         button2={false}
         slot3={false}
-        slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Button variant="outline" className="justify-between"><span>All deciles</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Individual HCP</span><Button variant="outline" className="justify-between"><span>All HCPs</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div></div>}
+        slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Button variant="outline" className="justify-between"><span>All deciles</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div><IndividualHcpPicker selectedAudienceIds={selectedIds} /></div>}
         className="w-full pt-4 [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
       <section className="grid gap-4">

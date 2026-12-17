@@ -70,3 +70,4 @@
 {"timestamp":"2026-12-17T18:51:55.282Z","prompt":"selected state color is wrong.","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-17T18:54:34.174Z","prompt":"Picked element: add a short one sentence summary for each sections like Audience at a glance, Prescribing behavior & trends, Media opportunities, and blue jean moments with a link to be able to jump to that section if user wants more info","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-17T18:57:07.475Z","prompt":"sentence and the link should be on the same line","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-17T19:00:21.830Z","prompt":"When Individual HCP selection is clicked, show dropdown menu with all the names of people in this Segment selection with search bar on top to be able search within the dropdown menu. Ref screenshot","engine":"codex","model":"gpt-5.6-terra"}
