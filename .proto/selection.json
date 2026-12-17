@@ -15,23 +15,21 @@
     "isolate",
     "w-full",
     "gap-0",
-    "p-0",
-    "h-full",
-    "[&>footer]:mt-auto"
+    "p-0"
   ],
-  "text": "Brand loyalty Illustrative, mutually exclusive sample classifications Prescribe more 885 89% Switched 58 6% Stopped 57 6% 885 HCPs prescribe Mounjaro more than ",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.items-stretch.gap-4:nth-of-type(4) > div.block.w-full.h-full:nth-of-type(2) > div.flex.flex-col.overflow-clip",
+  "text": "Channel breakouts 710 fictional HCPs match filters · simulated active channels · last 30 days HCP specialty All specialties Cardiology Oncology Rx writing volum",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(3) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip",
   "testId": null,
-  "path": "section#prescribing-behavior-trends > div > div > div",
-  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0 h-full [&amp;&gt;footer]:mt-auto\" style=\"--oc-pointer-x: 28.43359375px; --oc-pointer-y: 189.26953125px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-poi…",
+  "path": "section#blue-jean-moments > div > div",
+  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0\" style=\"--oc-pointer-x: 0.421875px; --oc-pointer-y: 249.34375px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-pointer-y, 50%), …",
   "rect": {
-    "x": 946,
-    "y": 616,
-    "width": 632,
-    "height": 361
+    "x": 298,
+    "y": 204,
+    "width": 1280,
+    "height": 495
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T16:49:18.111Z",
+  "pickedAt": "2026-12-17T17:08:55.943Z",
   "reactComponent": "Card",
   "reactComponentChain": [
     "Card",
@@ -39,7 +37,7 @@
     "ChartCard",
     "OlympusPackageBoundary",
     "PackageChartBoundary",
-    "MarketingInsights",
+    "BlueJeanMoments",
     "AllInsights",
     "HcpProfilePage",
     "SegmentViewNode",
@@ -97,7 +95,7 @@
       "sourceLine": null
     },
     {
-      "component": "MarketingInsights",
+      "component": "BlueJeanMoments",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -268,7 +266,7 @@
       "component": "ChartCard",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "MarketingInsights",
+      "callsiteOwner": "BlueJeanMoments",
       "isHostRoot": true
     },
     {
@@ -282,11 +280,11 @@
       "component": "PackageChartBoundary",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "MarketingInsights",
+      "callsiteOwner": "BlueJeanMoments",
       "isHostRoot": false
     },
     {
-      "component": "MarketingInsights",
+      "component": "BlueJeanMoments",
       "callsiteFile": null,
       "callsiteLine": null,
       "callsiteOwner": "AllInsights",
@@ -630,7 +628,7 @@
     }
   ],
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 50,
+  "sourceLine": 51,
   "dataAttributes": {
     "data-slot": "card"
   },
@@ -638,7 +636,7 @@
   "textEditPolicy": "freeform",
   "ownerComponent": "PackageChartBoundary",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 50,
+  "ownerSourceLine": 51,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [

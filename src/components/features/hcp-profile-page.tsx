@@ -85,11 +85,11 @@ const payerMix = [
 
 const blueJeanChannels = [
   { name: "Display", value: 568 },
-  { name: "OLV", value: 568 },
-  { name: "CTV", value: 568 },
-  { name: "Linear", value: 568 },
-  { name: "Email", value: 568 },
-  { name: "Social", value: 568 },
+  { name: "OLV", value: 492 },
+  { name: "CTV", value: 436 },
+  { name: "Linear", value: 381 },
+  { name: "Email", value: 318 },
+  { name: "Social", value: 264 },
 ] as const
 
 const blueJeanIndex = [
@@ -460,7 +460,7 @@ function BlueJeanMoments() {
 
   return <section id="blue-jean-moments" className="grid gap-4" aria-labelledby="blue-jean-moments-heading">
     <div><h2 id="blue-jean-moments-heading" className="text-lg font-semibold text-foreground">Blue Jean Moments</h2><p className="text-sm text-muted-foreground">Explore simulated channels and illustrative reference signals.</p></div>
-    <PackageChartBoundary><ChartCard title="Channel breakouts" subtitle="710 fictional HCPs match filters · simulated active channels · last 30 days" insight="Simulated channel activity; volume counts HCPs active in each channel, while index uses 100 as the example baseline."><div className="grid gap-4">{filterControls}<RankedBars data={[...channels]} valueLabel={measure === "volume" ? "HCPs" : "Index"} labels="beside" sort="none" share={false} axis={false} controls={measureControls} height={228} label="Channel breakout activity" /></div></ChartCard></PackageChartBoundary>
+    <PackageChartBoundary><ChartCard title="Channel breakouts" subtitle="710 fictional HCPs match filters · simulated active channels · last 30 days" insight="Simulated channel activity; volume counts HCPs active in each channel, while index uses 100 as the example baseline."><div className="grid gap-4">{filterControls}<RankedBars data={[...channels]} valueLabel={measure === "volume" ? "HCPs" : "Index"} labels="inside" share={false} controls={measureControls} height={248} label="Channel breakout activity" /></div></ChartCard></PackageChartBoundary>
     <Card role="note" className="border-info/20 bg-info/5 p-0"><CardBody className="flex flex-wrap items-center gap-2 px-4 py-3 text-xs text-muted-foreground"><strong className="font-semibold text-info">Workbook reference sample</strong><span>The cards below show fixed sample measures from the reference; audience and clinical filters do not change these values.</span></CardBody></Card>
     <div className="grid items-stretch gap-4 lg:grid-cols-2">
       <PackageChartBoundary className="h-full"><ChartCard className="h-full" title="News & magazine transactions" subtitle="Sample customer counts and index · transactions are not measures of reading" insight="The New York Times leads the sample transaction set at 4,274 customers."><RankedBars data={[...magazineTransactions]} valueLabel="Customers" labels="beside" sort="none" share={false} axis={false} height={184} label="News and magazine transactions" /></ChartCard></PackageChartBoundary>
