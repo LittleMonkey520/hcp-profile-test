@@ -526,6 +526,84 @@ function BlueJeanMoments() {
   </section>
 }
 
+interface IndividualHcpInsightsProps {
+  profile: HcpProfile
+}
+
+function IndividualHcpInsights({ profile }: IndividualHcpInsightsProps) {
+  const [clinicalView, setClinicalView] = React.useState<"rx" | "dx" | "px">("rx")
+  const initials = profile.name.replace("Dr. ", "").split(" ").map((name) => name[0]).join("")
+  const clinicalDetails = {
+    rx: {
+      title: "Prescribing by therapy",
+      description: "Example prescription events by therapy · simulated",
+      data: [
+        { name: "Metformin", value: 100 },
+        { name: "Semaglutide", value: 90 },
+        { name: "Tirzepatide", value: 156 },
+        { name: "Insulin", value: 66 },
+      ],
+      metrics: [["TRx", "412"], ["NRx", "118"], ["NBRx · 2 years", "62"], ["NRx / TRx", "29%"]],
+    },
+    dx: {
+      title: "Diagnosing activity",
+      description: "Example diagnosis events by condition · simulated",
+      data: [{ name: "Type 2 diabetes", value: 248 }, { name: "Obesity", value: 142 }, { name: "Hypertension", value: 96 }, { name: "Chronic kidney disease", value: 52 }],
+      metrics: [["Dx", "538"], ["New diagnoses", "184"], ["Follow-ups", "219"], ["Diabetes share", "46%"]],
+    },
+    px: {
+      title: "Procedures activity",
+      description: "Example procedure events by type · simulated",
+      data: [{ name: "HbA1c testing", value: 78 }, { name: "Lipid panel", value: 52 }, { name: "Kidney function", value: 34 }, { name: "Eye exam referral", value: 22 }],
+      metrics: [["Px", "186"], ["HbA1c tests", "78"], ["Referrals", "42"], ["Follow-ups", "66"]],
+    },
+  } as const
+  const detail = clinicalDetails[clinicalView]
+  const payerData = [{ name: "Commercial", value: 48 }, { name: "Medicare", value: 33 }, { name: "Medicaid", value: 12 }, { name: "Other / unknown", value: 7 }]
+
+  return <div className="grid gap-8">
+    <Card aria-labelledby="hcp-profile-heading">
+      <CardBody className="flex flex-wrap items-center gap-4">
+        <Avatar type="Fallback" size="Large" initials={initials} alt={profile.name} className="bg-primary/10 text-primary" />
+        <div className="grid min-w-0 gap-2">
+          <div><h1 id="hcp-profile-heading" className="text-xl font-semibold text-foreground">{profile.name}</h1><p className="text-sm text-muted-foreground">Fictional profile · Synthetic NPI {profile.id}</p></div>
+          <div className="flex flex-wrap gap-2"><Badge type="Secondary">{profile.specialty}</Badge><Badge type="Secondary">Diabetes &amp; metabolism</Badge><Badge type="Secondary">{profile.location}</Badge><Badge type="Secondary">Example specialty practice</Badge></div>
+        </div>
+      </CardBody>
+    </Card>
+    <Card aria-labelledby="hcp-athena-brief-heading" className="border-primary/40">
+      <CardBody className="grid gap-3">
+        <div className="flex items-center justify-between gap-3"><div><h2 id="hcp-athena-brief-heading" className="text-base font-semibold text-foreground">Athena Brief</h2><p className="text-sm text-muted-foreground">At-a-glance insights</p></div><Badge type="Secondary" signal="Purple">Simulated</Badge></div>
+        <p className="text-sm leading-6 text-foreground"><strong>{profile.name}</strong> is a fictional endocrinology HCP in {profile.location}. Over the simulated 12-month period, the example shows <strong>412 prescriptions</strong>, 538 diagnosis events, and 186 procedure events.</p>
+        <p className="text-sm leading-6 text-foreground">Leading recorded examples include Tirzepatide for prescribing, Type 2 diabetes for diagnoses, and HbA1c testing for procedures.</p>
+        <p className="text-xs text-muted-foreground">Fictional profile and illustrative clinical activity; not actual HCP data.</p>
+      </CardBody>
+    </Card>
+    <div className="grid gap-4 lg:grid-cols-4">
+      <MetricCard label="Specialty" value={profile.specialty} detail="Physician" />
+      <MetricCard label="Prescriptions" value="412" detail="Illustrative TRx · 12 months" />
+      <MetricCard label="Diagnosis events" value="538" detail="Illustrative Dx · 12 months" />
+      <MetricCard label="Procedure events" value="186" detail="Illustrative Px · 12 months" />
+    </div>
+    <section id="clinical-behavior" className="grid gap-4" aria-labelledby="clinical-behavior-heading">
+      <div><h2 id="clinical-behavior-heading" className="text-lg font-semibold text-foreground">Clinical behavior</h2><p className="text-sm text-muted-foreground">Example activity in a care setting · last 12 months</p></div>
+      <Card>
+        <CardBody className="grid gap-6">
+          <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-base font-semibold text-foreground">Clinical activity</h3><Tabs value={clinicalView} onValueChange={(value) => setClinicalView(value as "rx" | "dx" | "px")}><TabsList><TabsTrigger value="rx">Prescribing · Rx</TabsTrigger><TabsTrigger value="dx">Diagnosing · Dx</TabsTrigger><TabsTrigger value="px">Procedures · Px</TabsTrigger></TabsList></Tabs></div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-2"><div><h4 className="text-sm font-semibold text-foreground">{detail.title}</h4><p className="text-xs text-muted-foreground">{detail.description}</p></div><PackageChartBoundary><RankedBars data={[...detail.data]} valueLabel="Events" labels="beside" sort="none" share={false} axis={false} height={168} label={detail.title} /></PackageChartBoundary></div>
+            <div className="grid content-start gap-3"><div><h4 className="text-sm font-semibold text-foreground">{clinicalView === "rx" ? "Prescribing overview" : clinicalView === "dx" ? "Diagnosing overview" : "Procedures overview"}</h4><p className="text-xs text-muted-foreground">Illustrative all-therapy activity · 12 months</p></div><div className="grid gap-3 sm:grid-cols-2">{detail.metrics.map(([label, value]) => <div key={label} className="grid gap-1 rounded-[var(--radius-lg)] border border-border bg-muted/30 p-3"><span className="text-xs text-muted-foreground">{label}</span><span className="text-lg font-semibold text-foreground">{value}</span></div>)}</div></div>
+          </div>
+        </CardBody>
+      </Card>
+    </section>
+    <div className="grid gap-4 lg:grid-cols-2">
+      <PackageChartBoundary><ChartCard title="Payer mix" subtitle="Illustrative share of prescription activity" insight="Commercial coverage accounts for 48% of this fictional HCP's illustrative prescription activity."><RankedBars data={payerData} valueLabel="Share" labels="beside" sort="none" share={false} axis={false} height={180} label="Payer mix" /></ChartCard></PackageChartBoundary>
+      <Card><CardHeader title="Care context" description="Illustrative clinical signals" /><CardBody className="grid gap-5 px-4 pb-4"><div className="grid gap-2"><span className="text-sm font-medium text-foreground">Common comorbidities</span><div className="flex flex-wrap gap-2"><Badge type="Outline">Hypertension</Badge><Badge type="Outline">Obesity</Badge><Badge type="Outline">Chronic kidney disease</Badge></div></div><div className="grid gap-2"><span className="text-sm font-medium text-foreground">Example referral specialties</span><div className="flex flex-wrap gap-2"><Badge type="Outline">Primary care</Badge><Badge type="Outline">Nephrology</Badge></div></div></CardBody></Card>
+    </div>
+  </div>
+}
+
 function MediaOpportunities() {
   return <section id="media-opportunities" className="grid gap-4" aria-labelledby="media-opportunities-heading">
     <h2 id="media-opportunities-heading" className="text-lg font-semibold text-foreground">Media opportunities</h2>
@@ -574,9 +652,11 @@ export interface HcpProfilePageProps {}
 
 export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
+  const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
+  const selectedHcp = hcpProfiles.find((profile) => profile.id === selectedHcpId && profile.audienceIds.some((audienceId) => selectedIds.includes(audienceId)))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
   const specialtyCount = Math.min(10, selected.reduce((sum, audience) => sum + audience.specialties, 0))
   const subSpecialtyCount = Math.min(18, selected.reduce((sum, audience) => sum + audience.subSpecialties, 0))
@@ -592,6 +672,10 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     setPresentationMode("all-data")
     requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" })))
   }
+
+  React.useEffect(() => {
+    if (selectedHcpId !== null && selectedHcp == null) setSelectedHcpId(null)
+  }, [selectedHcp, selectedHcpId])
 
   if (selectedIds.length === 0) {
     return (
@@ -619,10 +703,10 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         types="Filter applied"
         button2={false}
         slot3={false}
-        slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Button variant="outline" className="justify-between"><span>All deciles</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div><IndividualHcpPicker selectedAudienceIds={selectedIds} /></div>}
+        slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Button variant="outline" className="justify-between"><span>All deciles</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" /></Button></div><IndividualHcpPicker selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full pt-4 [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
-      <section className="grid gap-4">
+      {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <><section className="grid gap-4">
         <Card aria-labelledby="athena-brief-heading" className="gap-0 p-0">
           <CardBody className="grid gap-4 p-6">
             <div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h1 id="athena-brief-heading" className="text-base font-semibold leading-6 text-foreground">Athena Brief</h1></div>
@@ -644,7 +728,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
           <Button type={presentationMode === "tabs" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "tabs"} onClick={() => setPresentationMode("tabs")}>Tabs</Button>
           <Button type={presentationMode === "all-data" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "all-data"} onClick={() => setPresentationMode("all-data")}>All data</Button>
         </div>
-      </section>
+      </section></>}
     </main>
   )
 }
