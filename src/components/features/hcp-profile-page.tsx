@@ -11,6 +11,7 @@ import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
 import { Input } from "@/components/zeta/forms/input"
+import { Toggle } from "@/components/zeta/forms/toggle"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/shadcn/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
@@ -25,6 +26,7 @@ import {
 
 type AudienceId = "cardiology-list" | "oncology-list" | "endocrinology-list" | "neurology-list"
 type TabId = "profile" | "marketing" | "content" | "location" | "crm"
+type PresentationMode = "tabs" | "all-data"
 
 interface Audience {
   id: AudienceId
@@ -606,6 +608,10 @@ function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: numb
   return null
 }
 
+function AllInsights({ hcpCount }: { hcpCount: number }) {
+  return <div className="grid gap-8"><ProfileInsights hcpCount={hcpCount} /><MarketingInsights /><MediaOpportunities /><BlueJeanMoments /></div>
+}
+
 interface ReportSectionProps {
   tab: Exclude<TabId, "profile" | "marketing">
   hcpCount: number
@@ -630,6 +636,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
   const [decile, setDecile] = React.useState("all")
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
+  const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("tabs")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const selectedHcp = hcpProfiles.find((profile) => profile.id === selectedHcpId && profile.audienceIds.some((audienceId) => selectedIds.includes(audienceId)))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
@@ -649,7 +656,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       "#media-opportunities": "content",
       "#blue-jean-moments": "location",
     }
-    setActiveTab(sectionTabs[href] ?? "profile")
+    if (presentationMode === "tabs") setActiveTab(sectionTabs[href] ?? "profile")
     requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" })))
   }
 
@@ -669,6 +676,10 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     <MetricCard label="HCP count" value={hcpCount.toLocaleString()} detail="Validated NPIs" />
     <MetricCard label="Specialties" value={specialtyCount.toString()} detail="Primary classifications" />
     <MetricCard label="Sub-specialties" value={subSpecialtyCount.toString()} detail="Specialist classifications" />
+  </div>
+  const presentationToggle = <div className="flex justify-end" role="group" aria-label="Report presentation">
+    <Toggle aria-label="Show tabbed reports" iconPlaceholder={null} pressed={presentationMode === "tabs"} onPressedChange={() => setPresentationMode("tabs")}>Tabs</Toggle>
+    <Toggle aria-label="Show all reports" iconPlaceholder={null} pressed={presentationMode === "all-data"} onPressedChange={() => setPresentationMode("all-data")}>All data</Toggle>
   </div>
 
   if (selectedIds.length === 0) {
@@ -700,14 +711,14 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Select value={decile} onValueChange={setDecile}><SelectTrigger aria-label="Decile selection" className="w-full"><SelectValue /></SelectTrigger><SelectContent position="popper"><SelectGroup><SelectItem value="all">All deciles</SelectItem><SelectItem value="top">Top decile</SelectItem><SelectItem value="second">Second decile</SelectItem><SelectItem value="third">Third decile</SelectItem></SelectGroup></SelectContent></Select></div><IndividualHcpPicker selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full pt-4 [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
-      {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}<Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
+      {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
           <TabsList variant="line" aria-label="HCP intelligence views">
             {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
           </TabsList>
           <section aria-label="Intelligence reports" className="grid gap-4">
             {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
           </section>
-        </Tabs></>}
+        </Tabs> : <section aria-label="All intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section>}{presentationToggle}</>}
     </main>
   )
 }
