@@ -664,6 +664,26 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     if (selectedHcpId !== null && selectedHcp == null) setSelectedHcpId(null)
   }, [selectedHcp, selectedHcpId])
 
+  const audienceOverview = <section className="grid gap-4">
+    <Card aria-labelledby="athena-brief-heading" className="gap-0 p-0">
+      <CardBody className="grid gap-4 p-6">
+        <div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h1 id="athena-brief-heading" className="text-base font-semibold leading-6 text-foreground">Athena Brief</h1></div>
+        <ul className="grid gap-3">
+          {briefSections.map((section) => <li key={section.href} className="text-sm leading-5 text-foreground"><span>{section.summary}</span>{" "}<Button asChild type="Link" size="Extra Small" className="inline-flex h-auto px-0 align-baseline"><a href={section.href} onClick={(event) => handleBriefLink(event, section.href)}>{section.label}</a></Button></li>)}
+        </ul>
+      </CardBody>
+    </Card>
+    <div className="grid gap-4 lg:grid-cols-3">
+      <MetricCard label="HCP count" value={hcpCount.toLocaleString()} detail="Validated NPIs" />
+      <MetricCard label="Specialties" value={specialtyCount.toString()} detail="Primary classifications" />
+      <MetricCard label="Sub-specialties" value={subSpecialtyCount.toString()} detail="Specialist classifications" />
+    </div>
+  </section>
+  const presentationControls = <div className="flex justify-start" role="group" aria-label="Report presentation">
+    <Button type={presentationMode === "tabs" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "tabs"} onClick={() => setPresentationMode("tabs")}>Tabs</Button>
+    <Button type={presentationMode === "all-data" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "all-data"} onClick={() => setPresentationMode("all-data")}>All data</Button>
+  </div>
+
   if (selectedIds.length === 0) {
     return (
       <main className="flex min-h-full w-full flex-1 flex-col">
@@ -693,33 +713,16 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Select value={decile} onValueChange={setDecile}><SelectTrigger aria-label="Decile selection" className="w-full"><SelectValue /></SelectTrigger><SelectContent position="popper"><SelectGroup><SelectItem value="all">All deciles</SelectItem><SelectItem value="top">Top decile</SelectItem><SelectItem value="second">Second decile</SelectItem><SelectItem value="third">Third decile</SelectItem></SelectGroup></SelectContent></Select></div><IndividualHcpPicker selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full pt-4 [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
       />
-      {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <><section className="grid gap-4">
-        <Card aria-labelledby="athena-brief-heading" className="gap-0 p-0">
-          <CardBody className="grid gap-4 p-6">
-            <div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h1 id="athena-brief-heading" className="text-base font-semibold leading-6 text-foreground">Athena Brief</h1></div>
-            <ul className="grid gap-3">
-              {briefSections.map((section) => <li key={section.href} className="text-sm leading-5 text-foreground"><span>{section.summary}</span>{" "}<Button asChild type="Link" size="Extra Small" className="inline-flex h-auto px-0 align-baseline"><a href={section.href} onClick={(event) => handleBriefLink(event, section.href)}>{section.label}</a></Button></li>)}
-            </ul>
-          </CardBody>
-        </Card>
-        <div className="grid gap-4 lg:grid-cols-3">
-          <MetricCard label="HCP count" value={hcpCount.toLocaleString()} detail="Validated NPIs" />
-          <MetricCard label="Specialties" value={specialtyCount.toString()} detail="Primary classifications" />
-          <MetricCard label="Sub-specialties" value={subSpecialtyCount.toString()} detail="Specialist classifications" />
-        </div>
-      </section>
-      <section aria-label="Intelligence reports" className="grid gap-4">
-        {presentationMode === "tabs" ? <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
-          <TabsList variant="line" aria-label="HCP intelligence views">
-            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
-          </TabsList>
+      {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : presentationMode === "tabs" ? <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
+        <TabsList variant="line" aria-label="HCP intelligence views">
+          {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
+        </TabsList>
+        {audienceOverview}
+        <section aria-label="Intelligence reports" className="grid gap-4">
           {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
-        </Tabs> : <AllInsights hcpCount={hcpCount} />}
-        <div className="flex justify-start" role="group" aria-label="Report presentation">
-          <Button type={presentationMode === "tabs" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "tabs"} onClick={() => setPresentationMode("tabs")}>Tabs</Button>
-          <Button type={presentationMode === "all-data" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "all-data"} onClick={() => setPresentationMode("all-data")}>All data</Button>
-        </div>
-      </section></>}
+          {presentationControls}
+        </section>
+      </Tabs> : <>{audienceOverview}<section aria-label="Intelligence reports" className="grid gap-4"><AllInsights hcpCount={hcpCount} />{presentationControls}</section></>}
     </main>
   )
 }
