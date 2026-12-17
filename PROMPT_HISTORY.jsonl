@@ -82,3 +82,6 @@
 {"timestamp":"2026-12-17T20:09:37.594Z","prompt":"revert","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-17T20:11:58.031Z","prompt":"Picked elements (3): apply the same background color as Specialty card","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-17T20:16:15.106Z","prompt":"Picked elements (3): use the Select component and update the downdown menu to match the Select component","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-17T20:25:29.305Z","prompt":"why can't i preview the prototype?","engine":"codex","model":"gpt-5.6-luna"}
+{"timestamp":"2026-12-17T20:26:59.954Z","prompt":"why there's error showing?","engine":"codex","model":"gpt-5.6-luna"}
+{"timestamp":"2026-12-17T20:28:31.807Z","prompt":"i keep seeing this as soon as i choose an option from the dropdown menu","engine":"codex","model":"gpt-5.6-terra"}
