@@ -280,7 +280,7 @@ function ProviderCompositionCard() {
         /></PackageChartBoundary>
         <p className="text-xs text-muted-foreground">Percentages are based on {total.toLocaleString()} HCPs in the selected audience.</p>
       </CardBody>
-      <footer className="flex items-start gap-2 border-t border-border bg-muted/40 px-5 py-3 text-xs leading-[18px] text-muted-foreground"><LucideSparklesFigma aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" /><p className="min-w-0 flex-1"><strong className="font-semibold text-foreground">{data[0]?.label}</strong> represents the largest share of this audience.</p></footer>
+      <footer className="flex h-11 items-start gap-2 border-t border-border bg-muted/40 px-5 py-3 text-xs leading-[18px] text-muted-foreground"><LucideSparklesFigma aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" /><p className="min-w-0 flex-1 truncate"><strong className="font-semibold text-foreground">{data[0]?.label}</strong> represents the largest share of this audience.</p></footer>
     </Card>
   )
 }
@@ -344,6 +344,7 @@ function StateMapCard() {
 
   return (
     <PackageChartBoundary><ChartCard
+        className="[&>footer]:h-11"
         title="Geographic footprint"
         subtitle={isStateView ? "HCP concentration by state" : "HCP concentration by city"}
         icon={<MapPinned aria-hidden="true" />}

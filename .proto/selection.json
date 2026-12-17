@@ -16,21 +16,22 @@
     "w-full",
     "gap-0",
     "p-0",
-    "h-full"
+    "h-full",
+    "[&>footer]:mt-auto"
   ],
   "text": "Brand loyalty Illustrative, mutually exclusive sample classifications Prescribe more 885 89% Switched 58 6% Stopped 57 6% 885 HCPs prescribe Mounjaro more than ",
   "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.items-stretch.gap-4:nth-of-type(4) > div.block.w-full.h-full:nth-of-type(2) > div.flex.flex-col.overflow-clip",
   "testId": null,
   "path": "section#prescribing-behavior-trends > div > div > div",
-  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0 h-full\" style=\"--oc-pointer-x: 631.44921875px; --oc-pointer-y: 127.3515625px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-poin…",
+  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0 h-full [&amp;&gt;footer]:mt-auto\" style=\"--oc-pointer-x: 28.43359375px; --oc-pointer-y: 189.26953125px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-poi…",
   "rect": {
     "x": 946,
-    "y": 613,
+    "y": 616,
     "width": 632,
     "height": 361
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T16:39:44.435Z",
+  "pickedAt": "2026-12-17T16:49:18.111Z",
   "reactComponent": "Card",
   "reactComponentChain": [
     "Card",
