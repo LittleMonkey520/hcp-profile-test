@@ -1,43 +1,30 @@
 {
-  "tag": "footer",
+  "tag": "div",
   "hasElementChildren": true,
   "id": null,
   "classes": [
-    "flex",
-    "items-start",
-    "gap-2",
-    "border-t",
-    "border-border",
-    "bg-muted/40",
-    "px-5",
-    "py-3",
-    "text-xs",
-    "leading-[18px]",
-    "text-muted-foreground"
+    "overflow-hidden",
+    "grid",
+    "gap-4",
+    "p-6"
   ],
-  "text": "The New York Times leads the sample transaction set at 4,274 customers.",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(4) > div.grid.items-stretch.gap-4:nth-of-type(3) > div.block.w-full.h-full:nth-of-type(1) > div.flex.flex-col.overflow-clip > footer.flex.items-start.gap-2",
+  "text": "Athena Brief Cardiology accounts for 35.2% of providers, California leads the state footprint with 5,960 HCPs, and Meridian Health represents 45% of payer mix.",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(1) > div.flex.flex-col.overflow-clip:nth-of-type(1) > div.overflow-hidden.grid.gap-4",
   "testId": null,
-  "path": "section#blue-jean-moments > div > div > div > footer",
-  "outerHtml": "<footer class=\"flex items-start gap-2 border-t border-border bg-muted/40 px-5 py-3 text-xs leading-[18px] text-muted-foreground\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"url(#oc-ai-_r_12_)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles lucide-stars shrink-0 mt-0.5 size-3.5\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5…",
+  "path": "body > div > div > main > div > div > main > section > div > div",
+  "outerHtml": "<div class=\"overflow-hidden grid gap-4 p-6\"><div class=\"flex items-center gap-2\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"size-5 shrink-0\" aria-hidden=\"true\" data-slot=\"lucide-sparkles-figma\"><defs><linearGradient id=\"_r_7_\" x1=\"8\" y1=\"1.333\" x2=\"8\" y2=\"14.667\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#EC4899\"></stop><stop offset=\"1\" stop-color=\"#1D4ED8\"></stop></linearGradient></defs><path d=\"M13.3333 2V4.66667M14.6667 3.33333H12…",
   "rect": {
     "x": 299,
-    "y": 601,
-    "width": 630,
-    "height": 43
+    "y": 154,
+    "width": 1278,
+    "height": 108
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T18:29:38.625Z",
-  "reactComponent": "CardNote",
+  "pickedAt": "2026-12-17T18:53:16.423Z",
+  "reactComponent": "CardBody",
   "reactComponentChain": [
-    "CardNote",
+    "CardBody",
     "Card",
-    "CardShell",
-    "ChartCard",
-    "OlympusPackageBoundary",
-    "PackageChartBoundary",
-    "BlueJeanMoments",
-    "AllInsights",
     "HcpProfilePage",
     "SegmentViewNode",
     "InnerLayoutRouter",
@@ -69,42 +56,12 @@
   ],
   "reactSourceChain": [
     {
-      "component": "CardNote",
+      "component": "CardBody",
       "sourceFile": null,
       "sourceLine": null
     },
     {
       "component": "Card",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "CardShell",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "ChartCard",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "OlympusPackageBoundary",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "PackageChartBoundary",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "BlueJeanMoments",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "AllInsights",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -250,59 +207,17 @@
     }
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "CardNote",
+  "exactNodeOwner": "CardBody",
   "exactComponentChain": [
     {
-      "component": "CardNote",
+      "component": "CardBody",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "ChartCard",
+      "callsiteOwner": "HcpProfilePage",
       "isHostRoot": true
     },
     {
       "component": "Card",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "CardShell",
-      "isHostRoot": false
-    },
-    {
-      "component": "CardShell",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "ChartCard",
-      "isHostRoot": false
-    },
-    {
-      "component": "ChartCard",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "BlueJeanMoments",
-      "isHostRoot": false
-    },
-    {
-      "component": "OlympusPackageBoundary",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "PackageChartBoundary",
-      "isHostRoot": false
-    },
-    {
-      "component": "PackageChartBoundary",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "BlueJeanMoments",
-      "isHostRoot": false
-    },
-    {
-      "component": "BlueJeanMoments",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "AllInsights",
-      "isHostRoot": false
-    },
-    {
-      "component": "AllInsights",
       "callsiteFile": null,
       "callsiteLine": null,
       "callsiteOwner": "HcpProfilePage",
@@ -639,15 +554,23 @@
     }
   ],
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 51,
+  "sourceLine": 512,
   "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
-  "ownerComponent": "PackageChartBoundary",
+  "ownerComponent": "HcpProfilePage",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 51,
+  "ownerSourceLine": 512,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [
+    {
+      "component": "CardBody",
+      "sourceFile": "src/components/zeta/cards/card.tsx",
+      "props": [
+        "children",
+        "className"
+      ]
+    },
     {
       "component": "Card",
       "sourceFile": "src/components/zeta/cards/card.tsx",
@@ -711,6 +634,123 @@
           ]
         }
       }
+    },
+    {
+      "component": "LayoutDefault",
+      "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+      "props": []
+    },
+    {
+      "component": "AppShell",
+      "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+      "props": [
+        "sidebar",
+        "sidebarProps",
+        "layout",
+        "layoutProps",
+        "navItems",
+        "activeNavId",
+        "onNavChange",
+        "collapsed",
+        "collaspse",
+        "onCollapsedChange",
+        "brand",
+        "header",
+        "headerTitle",
+        "headerProps",
+        "children",
+        "className"
+      ],
+      "propConstraints": {
+        "navItems": {
+          "allowedValues": [
+            "items"
+          ]
+        },
+        "activeNavId": {
+          "allowedValues": [
+            "active"
+          ]
+        },
+        "onNavChange": {
+          "allowedValues": [
+            "onActiveChange"
+          ]
+        },
+        "collapsed": {
+          "allowedValues": [
+            "collapsed"
+          ]
+        },
+        "collaspse": {
+          "allowedValues": [
+            "collaspse"
+          ]
+        },
+        "onCollapsedChange": {
+          "allowedValues": [
+            "onCollapsedChange"
+          ]
+        },
+        "brand": {
+          "allowedValues": [
+            "brand"
+          ]
+        },
+        "headerProps": {
+          "allowedValues": [
+            "pageHeaderProps"
+          ]
+        }
+      }
+    },
+    {
+      "component": "ZmpStarterShell",
+      "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
+      "props": [
+        "title",
+        "children",
+        "layoutProps",
+        "navItems",
+        "initialActiveNavId",
+        "onNavChange",
+        "collapsed",
+        "onCollapsedChange",
+        "account",
+        "onAccountSelect"
+      ],
+      "propConstraints": {
+        "layoutProps": {
+          "allowedValues": [
+            "layoutProps"
+          ]
+        },
+        "navItems": {
+          "allowedValues": [
+            "navItems"
+          ]
+        },
+        "initialActiveNavId": {
+          "allowedValues": [
+            "activeNavId"
+          ]
+        },
+        "onNavChange": {
+          "allowedValues": [
+            "onNavChange"
+          ]
+        },
+        "onCollapsedChange": {
+          "allowedValues": [
+            "onCollapsedChange"
+          ]
+        },
+        "onAccountSelect": {
+          "allowedValues": [
+            "onAccountSelect"
+          ]
+        }
+      }
     }
   ],
   "configurableProps": [
@@ -719,7 +759,5 @@
   ],
   "catalogFile": "src/components/zeta/cards/card.tsx",
   "catalogImport": "@/components/zeta/cards/card",
-  "textSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "textSourceLine": 465,
   "editPolicy": "editable"
 }

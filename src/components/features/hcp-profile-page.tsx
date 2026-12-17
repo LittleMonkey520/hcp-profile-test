@@ -11,6 +11,7 @@ import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
+import { Tabs, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
 import {
   Empty,
   EmptyContent,
@@ -310,7 +311,7 @@ function ProviderCompositionCard() {
         <div className="shrink-0 text-right"><div className="text-xs text-muted-foreground">Total HCPs</div><div className="text-2xl font-semibold leading-7 tabular-nums tracking-tight text-foreground">{total}</div></div>
       </header>
       <CardBody className="grid gap-3 px-5 pb-5 pt-3">
-        <div className="flex min-h-5 flex-wrap items-center justify-end gap-2"><div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <Button key={view} size="Extra Small" type={dimension === view ? "Outline" : "Ghost"} aria-pressed={dimension === view} onClick={() => setDimension(view)}>{view}</Button>)}</div></div>
+        <div className="flex min-h-5 flex-wrap items-center justify-end gap-2"><Tabs value={dimension} onValueChange={(value) => setDimension(value as CompositionView)} className="w-fit"><TabsList aria-label="Provider composition dimension">{(Object.keys(compositionViews) as CompositionView[]).map((view) => <TabsTrigger key={view} value={view} className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">{view}</TabsTrigger>)}</TabsList></Tabs></div>
         <PackageChartBoundary><PieChart
           data={data.map((item) => ({ name: item.label, value: item.count }))}
           type="donut"
@@ -375,14 +376,7 @@ function StateMapCard() {
   const [geoView, setGeoView] = React.useState<"state" | "city">("state")
   const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
   const isStateView = geoView === "state"
-  const geographicControls = (
-    <div className="flex min-h-5 flex-wrap items-center justify-end gap-2">
-      <div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Geographic view">
-        <Button size="Extra Small" type={isStateView ? "Outline" : "Ghost"} className={isStateView ? "border-border bg-background text-foreground shadow-xs" : undefined} aria-pressed={isStateView} onClick={() => setGeoView("state")}>State</Button>
-        <Button size="Extra Small" type={!isStateView ? "Outline" : "Ghost"} className={!isStateView ? "border-border bg-background text-foreground shadow-xs" : undefined} aria-pressed={!isStateView} onClick={() => setGeoView("city")}>City</Button>
-      </div>
-    </div>
-  )
+  const geographicControls = <Tabs value={geoView} onValueChange={(value) => setGeoView(value as "state" | "city")} className="w-fit"><TabsList aria-label="Geographic view"><TabsTrigger value="state" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">State</TabsTrigger><TabsTrigger value="city" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">City</TabsTrigger></TabsList></Tabs>
 
   return (
     <PackageChartBoundary><ChartCard
