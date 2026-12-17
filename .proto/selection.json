@@ -1,76 +1,46 @@
 {
   "elements": [
     {
-      "tag": "button",
-      "hasElementChildren": false,
+      "tag": "div",
+      "hasElementChildren": true,
       "id": null,
       "classes": [
-        "group/button",
-        "inline-flex",
-        "shrink-0",
-        "items-center",
-        "justify-center",
+        "flex",
+        "flex-col",
+        "overflow-clip",
+        "rounded-[var(--radius-xl)]",
         "border",
-        "border-transparent",
-        "bg-clip-padding",
-        "font-medium",
-        "whitespace-nowrap",
-        "transition-all",
-        "outline-none",
-        "select-none",
-        "focus-visible:border-ring",
-        "focus-visible:ring-3",
-        "focus-visible:ring-ring/50",
-        "active:not-aria-[haspopup]:translate-y-px",
-        "disabled:pointer-events-none",
-        "disabled:opacity-50",
-        "aria-invalid:border-destructive",
-        "aria-invalid:ring-3",
-        "aria-invalid:ring-destructive/20",
-        "dark:aria-invalid:border-destructive/50",
-        "dark:aria-invalid:ring-destructive/40",
-        "[&_svg]:pointer-events-none",
-        "[&_svg]:shrink-0",
-        "bg-secondary",
-        "text-secondary-foreground",
-        "hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
-        "aria-expanded:bg-secondary",
-        "aria-expanded:text-secondary-foreground",
-        "h-6",
-        "gap-1",
-        "rounded-[min(var(--radius-md),8px)]",
-        "px-2",
-        "text-xs",
-        "in-data-[slot=button-group]:rounded-md",
-        "has-data-[icon=inline-end]:pr-1.5",
-        "has-data-[icon=inline-start]:pl-1.5",
-        "[&_svg:not([class*='size-'])]:size-3"
+        "border-border",
+        "bg-[var(--color-opacity-70)]",
+        "group/card",
+        "relative",
+        "isolate",
+        "w-full",
+        "gap-0",
+        "p-0"
       ],
-      "text": "State",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(2) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip > div.px-5.pb-5.pt-3:nth-of-type(2) > div.flex.w-full.flex-col > div.flex.min-h-5.flex-wrap:nth-of-type(1) > div.flex.justify-end > button.group\\/button.inline-flex.shrink-0:nth-of-type(1)",
+      "text": "NRx · New to brand Example weekly trend · 12 months 0 10 20 30 40 50 W1 W3 W5 W7 W9 W11",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(3) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip",
       "testId": null,
-      "path": "section#audience-at-a-glance > div > div > div > div > div > div > div > button",
-      "outerHtml": "<button data-slot=\"button\" data-variant=\"secondary\" data-size=\"xs\" class=\"group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ri…",
+      "path": "section#prescribing-behavior-trends > div > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0\" style=\"--oc-pointer-x: 2.984375px; --oc-pointer-y: 86.37109375px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-pointer-y, 50%)…",
       "rect": {
-        "x": 1472,
-        "y": 546,
-        "width": 46,
-        "height": 24
+        "x": 946,
+        "y": 291,
+        "width": 632,
+        "height": 300
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T15:25:41.891Z",
-      "reactComponent": "Button",
+      "pickedAt": "2026-12-17T15:39:33.698Z",
+      "reactComponent": "Card",
       "reactComponentChain": [
-        "Button",
-        "ChartLegendLayout",
-        "GeoMap",
         "Card",
         "CardShell",
         "ChartCard",
         "OlympusPackageBoundary",
         "PackageChartBoundary",
-        "StateMapCard",
-        "ProfileInsights",
+        "TrendCard",
+        "MarketingInsights",
         "AllInsights",
         "HcpProfilePage",
         "SegmentViewNode",
@@ -103,21 +73,6 @@
       ],
       "reactSourceChain": [
         {
-          "component": "Button",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "ChartLegendLayout",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "GeoMap",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
           "component": "Card",
           "sourceFile": null,
           "sourceLine": null
@@ -143,12 +98,12 @@
           "sourceLine": null
         },
         {
-          "component": "StateMapCard",
+          "component": "TrendCard",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "ProfileInsights",
+          "component": "MarketingInsights",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -299,56 +254,28 @@
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Button",
+      "exactNodeOwner": "Card",
       "exactComponentChain": [
-        {
-          "component": "Button",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "Button",
-          "isHostRoot": true
-        },
-        {
-          "component": "Button",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
-          "isHostRoot": true
-        },
-        {
-          "component": "ChartLegendLayout",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "GeoMap",
-          "isHostRoot": false
-        },
-        {
-          "component": "GeoMap",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
-          "isHostRoot": false
-        },
         {
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "CardShell",
-          "isHostRoot": false
+          "isHostRoot": true
         },
         {
           "component": "CardShell",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "ChartCard",
-          "isHostRoot": false
+          "isHostRoot": true
         },
         {
           "component": "ChartCard",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
-          "isHostRoot": false
+          "callsiteOwner": "TrendCard",
+          "isHostRoot": true
         },
         {
           "component": "OlympusPackageBoundary",
@@ -361,18 +288,18 @@
           "component": "PackageChartBoundary",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
+          "callsiteOwner": "TrendCard",
           "isHostRoot": false
         },
         {
-          "component": "StateMapCard",
+          "component": "TrendCard",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "ProfileInsights",
+          "callsiteOwner": "MarketingInsights",
           "isHostRoot": false
         },
         {
-          "component": "ProfileInsights",
+          "component": "MarketingInsights",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "AllInsights",
@@ -718,10 +645,7 @@
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
       "sourceLine": 49,
       "dataAttributes": {
-        "data-slot": "button",
-        "data-variant": "secondary",
-        "data-size": "xs",
-        "data-figma-state": "enabled"
+        "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
@@ -732,101 +656,119 @@
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Button",
-          "sourceFile": "src/components/zeta/buttons/button.tsx",
-          "props": []
-        },
-        {
           "component": "Card",
           "sourceFile": "src/components/zeta/cards/card.tsx",
           "props": [
             "children",
             "className"
           ]
+        },
+        {
+          "component": "Layout",
+          "sourceFile": "src/components/zeta/layouts/layout.tsx",
+          "props": [
+            "layoutType",
+            "pageHeader",
+            "pageHeaderProps",
+            "header",
+            "alert",
+            "showHero",
+            "hero",
+            "heroProps",
+            "tabs",
+            "activeTabId",
+            "onTabChange",
+            "onTabClose",
+            "onAddTab",
+            "breadcrumb",
+            "contentHeader",
+            "showHeader",
+            "stepper",
+            "steps",
+            "footer",
+            "showMiniMap",
+            "miniMap",
+            "fab",
+            "starterIcon",
+            "starterTitle",
+            "starterDescription",
+            "starterPrimaryLabel",
+            "starterSecondaryLabel",
+            "onStarterPrimary",
+            "onStarterSecondary",
+            "illustration",
+            "canvasAssetSrc",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "layoutType": {
+              "allowedValues": [
+                "Default",
+                "Canvas",
+                "Stepper",
+                "Starter Page"
+              ],
+              "defaultValue": "Default"
+            },
+            "pageHeaderProps": {
+              "allowedValues": [
+                "className",
+                "actions"
+              ]
+            }
+          }
         }
       ],
       "configurableProps": [
         "children",
         "className"
       ],
-      "catalogFile": "src/components/zeta/buttons/button.tsx",
-      "catalogImport": "@/components/zeta/buttons/button",
-      "textSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "textSourceLine": 307,
-      "textSourceComponent": "Button",
+      "catalogFile": "src/components/zeta/cards/card.tsx",
+      "catalogImport": "@/components/zeta/cards/card",
       "editPolicy": "editable"
     },
     {
-      "tag": "button",
-      "hasElementChildren": false,
+      "tag": "div",
+      "hasElementChildren": true,
       "id": null,
       "classes": [
-        "group/button",
-        "inline-flex",
-        "shrink-0",
-        "items-center",
-        "justify-center",
+        "flex",
+        "flex-col",
+        "overflow-clip",
+        "rounded-[var(--radius-xl)]",
         "border",
-        "border-transparent",
-        "bg-clip-padding",
-        "font-medium",
-        "whitespace-nowrap",
-        "transition-all",
-        "outline-none",
-        "select-none",
-        "focus-visible:border-ring",
-        "focus-visible:ring-3",
-        "focus-visible:ring-ring/50",
-        "active:not-aria-[haspopup]:translate-y-px",
-        "disabled:pointer-events-none",
-        "disabled:opacity-50",
-        "aria-invalid:border-destructive",
-        "aria-invalid:ring-3",
-        "aria-invalid:ring-destructive/20",
-        "dark:aria-invalid:border-destructive/50",
-        "dark:aria-invalid:ring-destructive/40",
-        "[&_svg]:pointer-events-none",
-        "[&_svg]:shrink-0",
-        "hover:bg-muted",
-        "hover:text-foreground",
-        "aria-expanded:bg-muted",
-        "aria-expanded:text-foreground",
-        "dark:hover:bg-muted/50",
-        "h-6",
-        "gap-1",
-        "rounded-[min(var(--radius-md),8px)]",
-        "px-2",
-        "text-xs",
-        "in-data-[slot=button-group]:rounded-md",
-        "has-data-[icon=inline-end]:pr-1.5",
-        "has-data-[icon=inline-start]:pl-1.5",
-        "[&_svg:not([class*='size-'])]:size-3"
+        "border-border",
+        "bg-[var(--color-opacity-70)]",
+        "group/card",
+        "relative",
+        "isolate",
+        "w-full",
+        "gap-0",
+        "p-0"
       ],
-      "text": "City",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(2) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip > div.px-5.pb-5.pt-3:nth-of-type(2) > div.flex.w-full.flex-col > div.flex.min-h-5.flex-wrap:nth-of-type(1) > div.flex.justify-end > button.group\\/button.inline-flex.shrink-0:nth-of-type(2)",
+      "text": "Competitive TRx Example weekly trend · 12 months 0 20 40 60 80 100 W1 W3 W5 W7 W9 W11",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(3) > div.block.w-full:nth-of-type(1) > div.flex.flex-col.overflow-clip",
       "testId": null,
-      "path": "section#audience-at-a-glance > div > div > div > div > div > div > div > button",
-      "outerHtml": "<button data-slot=\"button\" data-variant=\"ghost\" data-size=\"xs\" class=\"group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-d…",
+      "path": "section#prescribing-behavior-trends > div > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0\" style=\"--oc-pointer-x: 630.9609375px; --oc-pointer-y: 53.51953125px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-pointer-y, 5…",
       "rect": {
-        "x": 1517,
-        "y": 546,
-        "width": 40,
-        "height": 24
+        "x": 298,
+        "y": 291,
+        "width": 632,
+        "height": 300
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T15:25:41.891Z",
-      "reactComponent": "Button",
+      "pickedAt": "2026-12-17T15:39:33.699Z",
+      "reactComponent": "Card",
       "reactComponentChain": [
-        "Button",
-        "ChartLegendLayout",
-        "GeoMap",
         "Card",
         "CardShell",
         "ChartCard",
         "OlympusPackageBoundary",
         "PackageChartBoundary",
-        "StateMapCard",
-        "ProfileInsights",
+        "TrendCard",
+        "MarketingInsights",
         "AllInsights",
         "HcpProfilePage",
         "SegmentViewNode",
@@ -859,21 +801,6 @@
       ],
       "reactSourceChain": [
         {
-          "component": "Button",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "ChartLegendLayout",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "GeoMap",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
           "component": "Card",
           "sourceFile": null,
           "sourceLine": null
@@ -899,12 +826,12 @@
           "sourceLine": null
         },
         {
-          "component": "StateMapCard",
+          "component": "TrendCard",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "ProfileInsights",
+          "component": "MarketingInsights",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -1055,56 +982,28 @@
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Button",
+      "exactNodeOwner": "Card",
       "exactComponentChain": [
-        {
-          "component": "Button",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "Button",
-          "isHostRoot": true
-        },
-        {
-          "component": "Button",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
-          "isHostRoot": true
-        },
-        {
-          "component": "ChartLegendLayout",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "GeoMap",
-          "isHostRoot": false
-        },
-        {
-          "component": "GeoMap",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
-          "isHostRoot": false
-        },
         {
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "CardShell",
-          "isHostRoot": false
+          "isHostRoot": true
         },
         {
           "component": "CardShell",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "ChartCard",
-          "isHostRoot": false
+          "isHostRoot": true
         },
         {
           "component": "ChartCard",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
-          "isHostRoot": false
+          "callsiteOwner": "TrendCard",
+          "isHostRoot": true
         },
         {
           "component": "OlympusPackageBoundary",
@@ -1117,18 +1016,18 @@
           "component": "PackageChartBoundary",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "StateMapCard",
+          "callsiteOwner": "TrendCard",
           "isHostRoot": false
         },
         {
-          "component": "StateMapCard",
+          "component": "TrendCard",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "ProfileInsights",
+          "callsiteOwner": "MarketingInsights",
           "isHostRoot": false
         },
         {
-          "component": "ProfileInsights",
+          "component": "MarketingInsights",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "AllInsights",
@@ -1474,10 +1373,7 @@
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
       "sourceLine": 49,
       "dataAttributes": {
-        "data-slot": "button",
-        "data-variant": "ghost",
-        "data-size": "xs",
-        "data-figma-state": "enabled"
+        "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
@@ -1488,30 +1384,78 @@
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Button",
-          "sourceFile": "src/components/zeta/buttons/button.tsx",
-          "props": []
-        },
-        {
           "component": "Card",
           "sourceFile": "src/components/zeta/cards/card.tsx",
           "props": [
             "children",
             "className"
           ]
+        },
+        {
+          "component": "Layout",
+          "sourceFile": "src/components/zeta/layouts/layout.tsx",
+          "props": [
+            "layoutType",
+            "pageHeader",
+            "pageHeaderProps",
+            "header",
+            "alert",
+            "showHero",
+            "hero",
+            "heroProps",
+            "tabs",
+            "activeTabId",
+            "onTabChange",
+            "onTabClose",
+            "onAddTab",
+            "breadcrumb",
+            "contentHeader",
+            "showHeader",
+            "stepper",
+            "steps",
+            "footer",
+            "showMiniMap",
+            "miniMap",
+            "fab",
+            "starterIcon",
+            "starterTitle",
+            "starterDescription",
+            "starterPrimaryLabel",
+            "starterSecondaryLabel",
+            "onStarterPrimary",
+            "onStarterSecondary",
+            "illustration",
+            "canvasAssetSrc",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "layoutType": {
+              "allowedValues": [
+                "Default",
+                "Canvas",
+                "Stepper",
+                "Starter Page"
+              ],
+              "defaultValue": "Default"
+            },
+            "pageHeaderProps": {
+              "allowedValues": [
+                "className",
+                "actions"
+              ]
+            }
+          }
         }
       ],
       "configurableProps": [
         "children",
         "className"
       ],
-      "catalogFile": "src/components/zeta/buttons/button.tsx",
-      "catalogImport": "@/components/zeta/buttons/button",
-      "textSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "textSourceLine": 308,
-      "textSourceComponent": "Button",
+      "catalogFile": "src/components/zeta/cards/card.tsx",
+      "catalogImport": "@/components/zeta/cards/card",
       "editPolicy": "editable"
     }
   ],
-  "pickedAt": "2026-12-17T15:25:41.891Z"
+  "pickedAt": "2026-12-17T15:39:33.699Z"
 }

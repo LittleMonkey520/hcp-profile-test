@@ -269,22 +269,22 @@ interface TrendCardProps {
 
 function TrendCard({ title, description, series }: TrendCardProps) {
   return (
-    <Card>
-      <CardHeader title={title} description={description} />
-      <CardBody className="px-4 pb-4">
-        <PackageChartBoundary><LineChart
+    <PackageChartBoundary><ChartCard
+      title={title}
+      subtitle={description}
+    >
+        <LineChart
           categories={trendData.map((item) => item.week)}
           series={[{ key: series, label: title, values: trendData.map((item) => item[series]) }]}
+          type="line"
           curve="smooth"
-          dots={false}
-          axis={false}
+          dots
+          axis
           legend={false}
           height={208}
           label={title}
-        /></PackageChartBoundary>
-        <div className="flex justify-between text-xs text-muted-foreground"><span>12 weeks ago</span><span>Latest week</span></div>
-      </CardBody>
-    </Card>
+        />
+    </ChartCard></PackageChartBoundary>
   )
 }
 
