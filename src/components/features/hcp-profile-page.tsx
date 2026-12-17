@@ -303,9 +303,11 @@ function StateMapCard() {
   const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
   const isStateView = geoView === "state"
   const geographicControls = (
-    <div className="flex justify-end" role="group" aria-label="Geographic view">
-      <Button size="Extra Small" type={isStateView ? "Secondary" : "Ghost"} aria-pressed={isStateView} onClick={() => setGeoView("state")}>State</Button>
-      <Button size="Extra Small" type={!isStateView ? "Secondary" : "Ghost"} aria-pressed={!isStateView} onClick={() => setGeoView("city")}>City</Button>
+    <div className="flex min-h-5 flex-wrap items-center justify-end gap-2">
+      <div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Geographic view">
+        <Button size="Extra Small" type={isStateView ? "Outline" : "Ghost"} className={isStateView ? "border-border bg-background text-foreground shadow-xs" : undefined} aria-pressed={isStateView} onClick={() => setGeoView("state")}>State</Button>
+        <Button size="Extra Small" type={!isStateView ? "Outline" : "Ghost"} className={!isStateView ? "border-border bg-background text-foreground shadow-xs" : undefined} aria-pressed={!isStateView} onClick={() => setGeoView("city")}>City</Button>
+      </div>
     </div>
   )
 
