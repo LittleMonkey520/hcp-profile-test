@@ -19,12 +19,12 @@
   "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-primary/40\" aria-labelledby=\"hcp-athena-brief-heading\"><div class=\"overflow-hidden grid gap-3\"><div class=\"flex items-center justify-between gap-3\"><div><h2 id=\"hcp-athena-brief-heading\" class=\"text-base font-semibold text-foreground\">Athena Brief</h2><p class=\"text-sm text-muted-foreground\">At-a-glance insights</p></div><span data-slot=\"badg…",
   "rect": {
     "x": 298,
-    "y": 295,
+    "y": 184,
     "width": 1280,
     "height": 178
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T19:19:13.121Z",
+  "pickedAt": "2026-12-17T19:34:34.561Z",
   "reactComponent": "Card",
   "reactComponentChain": [
     "Card",
