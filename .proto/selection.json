@@ -14,23 +14,25 @@
         "border",
         "border-border"
       ],
-      "text": "Prescriptions 412 Illustrative TRx · 12 months",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.flex.flex-col.p-4:nth-of-type(2)",
+      "text": "Prescriptions 412 +11.9% Synthetic TRx · 12 months",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.p-4",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-1\"><span class=\"text-sm font-medium text-muted-foreground\">Prescriptions</span><span class=\"text-2xl font-semibold text-foreground\">412</span><span class=\"text-xs text-muted-foreground\">Illustrative TRx · 12 months</span></div></div>",
+      "path": "body > div > div > main > div > div > main > div > div > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-2\"><div class=\"flex min-w-0 flex-col gap-2\"><div class=\"flex min-w-0 items-end justify-between gap-3\"><div class=\"min-w-0\"><div class=\"truncate text-xs leading-4 text-muted-foreground\">Prescriptions</div><div class=\"mt-1 flex items-baseline gap-1\"><span class=\"text-2xl font-semibold leading-7 tabul…",
       "rect": {
         "x": 622,
-        "y": 303,
+        "y": 331,
         "width": 308,
         "height": 110
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T19:45:58.515Z",
+      "pickedAt": "2026-12-17T20:11:45.439Z",
       "reactComponent": "Card",
       "reactComponentChain": [
         "Card",
-        "MetricCard",
+        "OlympusPackageBoundary",
+        "PackageChartBoundary",
+        "HcpStatisticCard",
         "IndividualHcpInsights",
         "HcpProfilePage",
         "SegmentViewNode",
@@ -69,7 +71,17 @@
           "sourceLine": null
         },
         {
-          "component": "MetricCard",
+          "component": "OlympusPackageBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "PackageChartBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HcpStatisticCard",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -231,15 +243,29 @@
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "MetricCard",
+          "callsiteOwner": "HcpStatisticCard",
           "isHostRoot": true
         },
         {
-          "component": "MetricCard",
+          "component": "OlympusPackageBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "PackageChartBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "PackageChartBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HcpStatisticCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "HcpStatisticCard",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "IndividualHcpInsights",
-          "isHostRoot": true
+          "isHostRoot": false
         },
         {
           "component": "IndividualHcpInsights",
@@ -579,15 +605,15 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 434,
+      "sourceLine": 63,
       "dataAttributes": {
         "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "MetricCard",
+      "ownerComponent": "PackageChartBoundary",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 434,
+      "ownerSourceLine": 63,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
@@ -795,23 +821,25 @@
         "border",
         "border-border"
       ],
-      "text": "Diagnosis events 538 Illustrative Dx · 12 months",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.flex.flex-col.p-4:nth-of-type(3)",
+      "text": "Diagnosis events 538 +8.4% Synthetic Dx · 12 months",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.block.w-full:nth-of-type(3) > div.flex.flex-col.p-4",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-1\"><span class=\"text-sm font-medium text-muted-foreground\">Diagnosis events</span><span class=\"text-2xl font-semibold text-foreground\">538</span><span class=\"text-xs text-muted-foreground\">Illustrative Dx · 12 months</span></div></div>",
+      "path": "body > div > div > main > div > div > main > div > div > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-2\"><div class=\"flex min-w-0 flex-col gap-2\"><div class=\"flex min-w-0 items-end justify-between gap-3\"><div class=\"min-w-0\"><div class=\"truncate text-xs leading-4 text-muted-foreground\">Diagnosis events</div><div class=\"mt-1 flex items-baseline gap-1\"><span class=\"text-2xl font-semibold leading-7 ta…",
       "rect": {
         "x": 946,
-        "y": 303,
+        "y": 331,
         "width": 308,
         "height": 110
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T19:45:58.515Z",
+      "pickedAt": "2026-12-17T20:11:45.439Z",
       "reactComponent": "Card",
       "reactComponentChain": [
         "Card",
-        "MetricCard",
+        "OlympusPackageBoundary",
+        "PackageChartBoundary",
+        "HcpStatisticCard",
         "IndividualHcpInsights",
         "HcpProfilePage",
         "SegmentViewNode",
@@ -850,7 +878,17 @@
           "sourceLine": null
         },
         {
-          "component": "MetricCard",
+          "component": "OlympusPackageBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "PackageChartBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HcpStatisticCard",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -1012,15 +1050,29 @@
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "MetricCard",
+          "callsiteOwner": "HcpStatisticCard",
           "isHostRoot": true
         },
         {
-          "component": "MetricCard",
+          "component": "OlympusPackageBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "PackageChartBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "PackageChartBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HcpStatisticCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "HcpStatisticCard",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "IndividualHcpInsights",
-          "isHostRoot": true
+          "isHostRoot": false
         },
         {
           "component": "IndividualHcpInsights",
@@ -1360,15 +1412,15 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 434,
+      "sourceLine": 63,
       "dataAttributes": {
         "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "MetricCard",
+      "ownerComponent": "PackageChartBoundary",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 434,
+      "ownerSourceLine": 63,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
@@ -1576,23 +1628,25 @@
         "border",
         "border-border"
       ],
-      "text": "Procedure events 186 Illustrative Px · 12 months",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.flex.flex-col.p-4:nth-of-type(4)",
+      "text": "Procedure events 186 +6.7% Synthetic Px · 12 months",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.block.w-full:nth-of-type(4) > div.flex.flex-col.p-4",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-1\"><span class=\"text-sm font-medium text-muted-foreground\">Procedure events</span><span class=\"text-2xl font-semibold text-foreground\">186</span><span class=\"text-xs text-muted-foreground\">Illustrative Px · 12 months</span></div></div>",
+      "path": "body > div > div > main > div > div > main > div > div > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-2\"><div class=\"flex min-w-0 flex-col gap-2\"><div class=\"flex min-w-0 items-end justify-between gap-3\"><div class=\"min-w-0\"><div class=\"truncate text-xs leading-4 text-muted-foreground\">Procedure events</div><div class=\"mt-1 flex items-baseline gap-1\"><span class=\"text-2xl font-semibold leading-7 ta…",
       "rect": {
         "x": 1270,
-        "y": 303,
+        "y": 331,
         "width": 308,
         "height": 110
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T19:45:58.515Z",
+      "pickedAt": "2026-12-17T20:11:45.440Z",
       "reactComponent": "Card",
       "reactComponentChain": [
         "Card",
-        "MetricCard",
+        "OlympusPackageBoundary",
+        "PackageChartBoundary",
+        "HcpStatisticCard",
         "IndividualHcpInsights",
         "HcpProfilePage",
         "SegmentViewNode",
@@ -1631,7 +1685,17 @@
           "sourceLine": null
         },
         {
-          "component": "MetricCard",
+          "component": "OlympusPackageBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "PackageChartBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HcpStatisticCard",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -1793,15 +1857,29 @@
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "MetricCard",
+          "callsiteOwner": "HcpStatisticCard",
           "isHostRoot": true
         },
         {
-          "component": "MetricCard",
+          "component": "OlympusPackageBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "PackageChartBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "PackageChartBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HcpStatisticCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "HcpStatisticCard",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "IndividualHcpInsights",
-          "isHostRoot": true
+          "isHostRoot": false
         },
         {
           "component": "IndividualHcpInsights",
@@ -2141,15 +2219,15 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 434,
+      "sourceLine": 63,
       "dataAttributes": {
         "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "MetricCard",
+      "ownerComponent": "PackageChartBoundary",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 434,
+      "ownerSourceLine": 63,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
@@ -2344,5 +2422,5 @@
       "editPolicy": "editable"
     }
   ],
-  "pickedAt": "2026-12-17T19:45:58.515Z"
+  "pickedAt": "2026-12-17T20:11:45.440Z"
 }

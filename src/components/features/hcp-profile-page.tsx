@@ -14,7 +14,7 @@ import { Input } from "@/components/zeta/forms/input"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
+import { Tabs, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
 import {
   Empty,
   EmptyContent,
@@ -441,7 +441,7 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
 }
 
 function HcpStatisticCard({ label, value, detail, sparkline, delta }: HcpStatisticCardProps) {
-  return <PackageChartBoundary><Card><CardBody className="grid gap-2"><Stat label={label} value={value} sparkline={[...sparkline]} delta={{ value: delta, direction: "up", tone: "positive", label: detail }} /></CardBody></Card></PackageChartBoundary>
+  return <Card><CardBody className="grid gap-2"><PackageChartBoundary><Stat label={label} value={value} sparkline={[...sparkline]} delta={{ value: delta, direction: "up", tone: "positive", label: detail }} /></PackageChartBoundary></CardBody></Card>
 }
 
 function StateMapCard() {
@@ -598,15 +598,11 @@ function IndividualHcpInsights({ profile }: IndividualHcpInsightsProps) {
       <div><h2 id="clinical-behavior-heading" className="text-lg font-semibold text-foreground">Clinical behavior</h2><p className="text-sm text-muted-foreground">Example activity in a care setting · last 12 months</p></div>
       <Card>
         <CardBody className="grid gap-6">
-          <Tabs value={clinicalView} onValueChange={(value) => setClinicalView(value as "rx" | "dx" | "px")}>
-            <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-base font-semibold text-foreground">Clinical activity</h3><TabsList aria-label="Clinical activity view"><TabsTrigger value="rx">Prescribing · Rx</TabsTrigger><TabsTrigger value="dx">Diagnosing · Dx</TabsTrigger><TabsTrigger value="px">Procedures · Px</TabsTrigger></TabsList></div>
-            <TabsContent value={clinicalView} className="mt-0">
-              <div className="grid gap-6 lg:grid-cols-2">
-                <div className="grid gap-2"><div><h4 className="text-sm font-semibold text-foreground">{detail.title}</h4><p className="text-xs text-muted-foreground">{detail.description}</p></div><PackageChartBoundary><RankedBars data={[...detail.data]} valueLabel="Events" labels="beside" sort="none" share={false} axis={false} height={168} label={detail.title} /></PackageChartBoundary></div>
-                <div className="grid content-start gap-3"><div><h4 className="text-sm font-semibold text-foreground">{clinicalView === "rx" ? "Prescribing overview" : clinicalView === "dx" ? "Diagnosing overview" : "Procedures overview"}</h4><p className="text-xs text-muted-foreground">Illustrative all-therapy activity · 12 months</p></div><div className="grid gap-3 sm:grid-cols-2">{detail.metrics.map(([label, value]) => <div key={label} className="grid gap-1 rounded-[var(--radius-lg)] border border-border bg-muted/30 p-3"><span className="text-xs text-muted-foreground">{label}</span><span className="text-lg font-semibold text-foreground">{value}</span></div>)}</div></div>
-              </div>
-            </TabsContent>
-          </Tabs>
+          <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-base font-semibold text-foreground">Clinical activity</h3><Tabs value={clinicalView} onValueChange={(value) => setClinicalView(value as "rx" | "dx" | "px")}><TabsList><TabsTrigger value="rx">Prescribing · Rx</TabsTrigger><TabsTrigger value="dx">Diagnosing · Dx</TabsTrigger><TabsTrigger value="px">Procedures · Px</TabsTrigger></TabsList></Tabs></div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-2"><div><h4 className="text-sm font-semibold text-foreground">{detail.title}</h4><p className="text-xs text-muted-foreground">{detail.description}</p></div><PackageChartBoundary><RankedBars data={[...detail.data]} valueLabel="Events" labels="beside" sort="none" share={false} axis={false} height={168} label={detail.title} /></PackageChartBoundary></div>
+            <div className="grid content-start gap-3"><div><h4 className="text-sm font-semibold text-foreground">{clinicalView === "rx" ? "Prescribing overview" : clinicalView === "dx" ? "Diagnosing overview" : "Procedures overview"}</h4><p className="text-xs text-muted-foreground">Illustrative all-therapy activity · 12 months</p></div><div className="grid gap-3 sm:grid-cols-2">{detail.metrics.map(([label, value]) => <div key={label} className="grid gap-1 rounded-[var(--radius-lg)] border border-border bg-muted/30 p-3"><span className="text-xs text-muted-foreground">{label}</span><span className="text-lg font-semibold text-foreground">{value}</span></div>)}</div></div>
+          </div>
         </CardBody>
       </Card>
     </section>
