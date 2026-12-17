@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { BadgePlus, ChevronDown, MapPinned, PieChart as PieChartIcon, TrendingUp, UsersRound } from "lucide-react"
+import { BadgePlus, BookOpen, ChevronDown, HeartHandshake, Landmark, MapPin, MapPinned, PieChart as PieChartIcon, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
-import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
+import { Card, CardBody, CardFooter, CardHeader, FeaturedIcon } from "@/components/zeta/cards/card"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import {
@@ -167,19 +167,39 @@ interface ReportCardProps {
   data: readonly DistributionDatum[]
 }
 
+const reportCardTreatments: Record<string, { icon: LucideIcon; insight: string }> = {
+  "Reading interests": { icon: BookOpen, insight: "Clinical news and cardiovascular topics lead content engagement." },
+  "TV interests": { icon: Tv, insight: "News and sports lead the audience's TV engagement signals." },
+  "Location categories": { icon: MapPin, insight: "Grocery and pharmacy are the largest observed visitation categories." },
+  "Commerce signals": { icon: ShoppingBag, insight: "Health and grocery lead the audience's purchase-propensity signals." },
+  "Audience comparison": { icon: UsersRound, insight: "Audience scale carries half of the comparison weighting, ahead of specialties." },
+}
+
 function ReportCard({ title, description, data }: ReportCardProps) {
+  const treatment = reportCardTreatments[title]
+  const chart = <BarChart
+    categories={data.map((item) => item.label)}
+    series={[{ key: "hcps", label: "HCPs", values: data.map((item) => item.value) }]}
+    axis={false}
+    legend={false}
+    height={192}
+    label={`${title} distribution`}
+  />
+
+  if (treatment) {
+    const Icon = treatment.icon
+    return (
+      <PackageChartBoundary><ChartCard title={title} subtitle={description} icon={<Icon aria-hidden="true" />} insight={treatment.insight}>
+        {chart}
+      </ChartCard></PackageChartBoundary>
+    )
+  }
+
   return (
     <Card>
       <CardHeader title={title} description={description} />
       <CardBody className="px-4 pb-4">
-        <PackageChartBoundary><BarChart
-          categories={data.map((item) => item.label)}
-          series={[{ key: "hcps", label: "HCPs", values: data.map((item) => item.value) }]}
-          axis={false}
-          legend={false}
-          height={192}
-          label={`${title} distribution`}
-        /></PackageChartBoundary>
+        <PackageChartBoundary>{chart}</PackageChartBoundary>
       </CardBody>
     </Card>
   )
@@ -195,10 +215,13 @@ interface DonutCardProps {
 
 function DonutCard({ title, description, data, centerValue, centerLabel }: DonutCardProps) {
   return (
-    <Card>
-      <CardHeader title={title} description={description} />
-      <CardBody className="px-4 pb-4">
-        <PackageChartBoundary><PieChart
+    <PackageChartBoundary><ChartCard
+      title={title}
+      subtitle={description}
+      icon={<Landmark aria-hidden="true" />}
+      insight="Meridian Health represents 45% of the illustrative claim mix, 15 points above Harbor Health."
+    >
+        <PieChart
           data={data.map((item) => ({ name: item.label, value: item.value }))}
           type="donut"
           centerValue={centerValue}
@@ -206,9 +229,8 @@ function DonutCard({ title, description, data, centerValue, centerLabel }: Donut
           legend="breakdown"
           height={224}
           label={title}
-        /></PackageChartBoundary>
-      </CardBody>
-    </Card>
+        />
+    </ChartCard></PackageChartBoundary>
   )
 }
 
@@ -364,7 +386,7 @@ function ProfileInsights({ hcpCount }: { hcpCount: number }) {
 }
 
 function MarketingInsights() {
-  return <section id="prescribing-behavior-trends" className="grid gap-4" aria-labelledby="prescribing-behavior-trends-heading"><div><h2 id="prescribing-behavior-trends-heading" className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><Card><CardHeader title="Brand loyalty" description="Illustrative, mutually exclusive sample classifications" /><CardBody className="grid gap-3 px-4 pb-4 lg:grid-cols-3"><MetricCard label="Prescribe more" value="885" detail="than other diabetes brands" /><MetricCard label="Switched" value="58" detail="to Mounjaro after another therapy" /><MetricCard label="Stopped" value="57" detail="Mounjaro and switched therapy" /></CardBody></Card></div></section>
+  return <section id="prescribing-behavior-trends" className="grid gap-4" aria-labelledby="prescribing-behavior-trends-heading"><div><h2 id="prescribing-behavior-trends-heading" className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><Card><CardHeader icon={<FeaturedIcon icon={<HeartHandshake aria-hidden="true" />} />} title="Brand loyalty" description="Illustrative, mutually exclusive sample classifications" /><CardBody className="grid gap-3 px-4 pb-4 lg:grid-cols-3"><MetricCard label="Prescribe more" value="885" detail="than other diabetes brands" /><MetricCard label="Switched" value="58" detail="to Mounjaro after another therapy" /><MetricCard label="Stopped" value="57" detail="Mounjaro and switched therapy" /></CardBody><CardFooter className="items-start bg-muted/40 text-xs leading-[18px] text-muted-foreground"><LucideSparklesFigma aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" /><p className="min-w-0 flex-1"><strong className="font-semibold text-foreground">885 HCPs</strong> prescribe Mounjaro more than other diabetes brands, while 58 switched after another therapy.</p></CardFooter></Card></div></section>
 }
 
 function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: number }) {
