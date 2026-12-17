@@ -6,31 +6,31 @@
       "id": null,
       "classes": [
         "flex",
-        "items-start",
-        "gap-3.5",
-        "py-[18px]",
-        "px-5",
-        "w-full",
-        "min-w-0",
-        "h-[100px]"
+        "rounded-[var(--radius-lg)]",
+        "bg-muted",
+        "p-1"
       ],
-      "text": "HCP count 24,680 Validated NPIs",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-3:nth-of-type(2) > div.flex.flex-col.overflow-clip:nth-of-type(1) > div.flex.items-start.gap-3\\.5",
+      "text": "Specialty Subspecialty Profession",
+      "ariaLabel": "Provider composition dimension",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(2) > div.flex.flex-col.overflow-clip:nth-of-type(1) > div.overflow-hidden.grid.gap-3 > div.flex.min-h-5.flex-wrap:nth-of-type(1) > div.flex.rounded-\\[var\\(--radius-lg\\)\\].bg-muted",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > section > div > div > div",
-      "outerHtml": "<div data-slot=\"header\" class=\"flex items-start gap-3.5 py-[18px] px-5 w-full min-w-0 h-[100px]\"><div data-figma-wrapper=\"owned-column:107333:32744:0\" class=\"flex flex-col items-start gap-[1px] w-full min-w-0\"><p data-figma-text=\"owned-text:107333:32744:0\" class=\"text-xs leading-3 font-semibold text-muted-foreground\">HCP count</p><p data-figma-text=\"owned-text:107333:32744:1\" class=\"text-3xl leading-[30px] font-semibold text-foreground\">24,680</p><p data-figma-text=\"owned-tex…",
+      "path": "section#audience-at-a-glance > div > div > div > div > div",
+      "outerHtml": "<div class=\"flex rounded-[var(--radius-lg)] bg-muted p-1\" role=\"group\" aria-label=\"Provider composition dimension\"><button data-slot=\"button\" data-variant=\"outline\" data-size=\"xs\" class=\"group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-event…",
       "rect": {
-        "x": 299,
-        "y": 89,
-        "width": 414,
-        "height": 100
+        "x": 677,
+        "y": 325,
+        "width": 232,
+        "height": 32
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-16T21:58:09.857Z",
-      "reactComponent": "Header",
+      "pickedAt": "2026-12-17T15:24:06.476Z",
+      "reactComponent": "CardBody",
       "reactComponentChain": [
-        "Header",
-        "CardLibraryStats",
+        "CardBody",
+        "Card",
+        "ProviderCompositionCard",
+        "ProfileInsights",
+        "AllInsights",
         "HcpProfilePage",
         "SegmentViewNode",
         "InnerLayoutRouter",
@@ -58,16 +58,32 @@
         "RootErrorBoundary",
         "AppRouter",
         "ServerRoot",
-        "Root"
+        "Root",
+        "Button"
       ],
       "reactSourceChain": [
         {
-          "component": "Header",
+          "component": "CardBody",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "CardLibraryStats",
+          "component": "Card",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ProviderCompositionCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ProfileInsights",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AllInsights",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -210,20 +226,46 @@
           "component": "Root",
           "sourceFile": null,
           "sourceLine": null
+        },
+        {
+          "component": "Button",
+          "sourceFile": null,
+          "sourceLine": null
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Header",
+      "exactNodeOwner": "ProviderCompositionCard",
       "exactComponentChain": [
         {
-          "component": "Header",
+          "component": "CardBody",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "CardLibraryStats",
-          "isHostRoot": true
+          "callsiteOwner": "ProviderCompositionCard",
+          "isHostRoot": false
         },
         {
-          "component": "CardLibraryStats",
+          "component": "Card",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ProviderCompositionCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "ProviderCompositionCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ProfileInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "ProfileInsights",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AllInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "AllInsights",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "HcpProfilePage",
@@ -560,35 +602,27 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 405,
-      "dataAttributes": {
-        "data-slot": "header"
-      },
+      "sourceLine": 234,
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "HcpProfilePage",
+      "ownerComponent": "ProviderCompositionCard",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 405,
+      "ownerSourceLine": 234,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Header",
-          "sourceFile": "src/components/zeta/headers/header.tsx",
+          "component": "CardBody",
+          "sourceFile": "src/components/zeta/cards/card.tsx",
           "props": [
-            "metric",
-            "eyebrow",
-            "title",
             "children",
             "className"
           ]
         },
         {
-          "component": "CardLibraryStats",
-          "sourceFile": "src/components/zeta/cards/card-library-stats.tsx",
+          "component": "Card",
+          "sourceFile": "src/components/zeta/cards/card.tsx",
           "props": [
-            "header",
-            "headerProps",
             "children",
             "className"
           ]
@@ -768,47 +802,85 @@
         }
       ],
       "configurableProps": [
-        "metric",
-        "eyebrow",
-        "title",
         "children",
         "className"
       ],
-      "catalogFile": "src/components/zeta/headers/header.tsx",
-      "catalogImport": "@/components/zeta/headers/header",
+      "catalogFile": "src/components/zeta/cards/card.tsx",
+      "catalogImport": "@/components/zeta/cards/card",
       "editPolicy": "editable"
     },
     {
-      "tag": "div",
-      "hasElementChildren": true,
+      "tag": "button",
+      "hasElementChildren": false,
       "id": null,
       "classes": [
-        "flex",
-        "items-start",
-        "gap-3.5",
-        "py-[18px]",
-        "px-5",
-        "w-full",
-        "min-w-0",
-        "h-[100px]"
+        "group/button",
+        "inline-flex",
+        "shrink-0",
+        "items-center",
+        "justify-center",
+        "border",
+        "border-transparent",
+        "bg-clip-padding",
+        "font-medium",
+        "whitespace-nowrap",
+        "transition-all",
+        "outline-none",
+        "select-none",
+        "focus-visible:border-ring",
+        "focus-visible:ring-3",
+        "focus-visible:ring-ring/50",
+        "active:not-aria-[haspopup]:translate-y-px",
+        "disabled:pointer-events-none",
+        "disabled:opacity-50",
+        "aria-invalid:border-destructive",
+        "aria-invalid:ring-3",
+        "aria-invalid:ring-destructive/20",
+        "dark:aria-invalid:border-destructive/50",
+        "dark:aria-invalid:ring-destructive/40",
+        "[&_svg]:pointer-events-none",
+        "[&_svg]:shrink-0",
+        "bg-secondary",
+        "text-secondary-foreground",
+        "hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
+        "aria-expanded:bg-secondary",
+        "aria-expanded:text-secondary-foreground",
+        "h-6",
+        "gap-1",
+        "rounded-[min(var(--radius-md),8px)]",
+        "px-2",
+        "text-xs",
+        "in-data-[slot=button-group]:rounded-md",
+        "has-data-[icon=inline-end]:pr-1.5",
+        "has-data-[icon=inline-start]:pl-1.5",
+        "[&_svg:not([class*='size-'])]:size-3"
       ],
-      "text": "Specialties 8 Primary classifications",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-3:nth-of-type(2) > div.flex.flex-col.overflow-clip:nth-of-type(2) > div.flex.items-start.gap-3\\.5",
+      "text": "State",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(2) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip > div.px-5.pb-5.pt-3:nth-of-type(2) > div.flex.w-full.flex-col > div.flex.min-h-5.flex-wrap:nth-of-type(1) > div.flex.justify-end > button.group\\/button.inline-flex.shrink-0:nth-of-type(1)",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > section > div > div > div",
-      "outerHtml": "<div data-slot=\"header\" class=\"flex items-start gap-3.5 py-[18px] px-5 w-full min-w-0 h-[100px]\"><div data-figma-wrapper=\"owned-column:107333:32744:0\" class=\"flex flex-col items-start gap-[1px] w-full min-w-0\"><p data-figma-text=\"owned-text:107333:32744:0\" class=\"text-xs leading-3 font-semibold text-muted-foreground\">Specialties</p><p data-figma-text=\"owned-text:107333:32744:1\" class=\"text-3xl leading-[30px] font-semibold text-foreground\">8</p><p data-figma-text=\"owned-text:1…",
+      "path": "section#audience-at-a-glance > div > div > div > div > div > div > div > button",
+      "outerHtml": "<button data-slot=\"button\" data-variant=\"secondary\" data-size=\"xs\" class=\"group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ri…",
       "rect": {
-        "x": 731,
-        "y": 89,
-        "width": 414,
-        "height": 100
+        "x": 1472,
+        "y": 325,
+        "width": 46,
+        "height": 24
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-16T21:58:09.858Z",
-      "reactComponent": "Header",
+      "pickedAt": "2026-12-17T15:24:06.477Z",
+      "reactComponent": "Button",
       "reactComponentChain": [
-        "Header",
-        "CardLibraryStats",
+        "Button",
+        "ChartLegendLayout",
+        "GeoMap",
+        "Card",
+        "CardShell",
+        "ChartCard",
+        "OlympusPackageBoundary",
+        "PackageChartBoundary",
+        "StateMapCard",
+        "ProfileInsights",
+        "AllInsights",
         "HcpProfilePage",
         "SegmentViewNode",
         "InnerLayoutRouter",
@@ -840,12 +912,57 @@
       ],
       "reactSourceChain": [
         {
-          "component": "Header",
+          "component": "Button",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "CardLibraryStats",
+          "component": "ChartLegendLayout",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "GeoMap",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Card",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "CardShell",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ChartCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "OlympusPackageBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "PackageChartBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "StateMapCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ProfileInsights",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AllInsights",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -991,17 +1108,87 @@
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Header",
+      "exactNodeOwner": "Button",
       "exactComponentChain": [
         {
-          "component": "Header",
+          "component": "Button",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "CardLibraryStats",
+          "callsiteOwner": "Button",
           "isHostRoot": true
         },
         {
-          "component": "CardLibraryStats",
+          "component": "Button",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": true
+        },
+        {
+          "component": "ChartLegendLayout",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "GeoMap",
+          "isHostRoot": false
+        },
+        {
+          "component": "GeoMap",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "Card",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "CardShell",
+          "isHostRoot": false
+        },
+        {
+          "component": "CardShell",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ChartCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "ChartCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "OlympusPackageBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "PackageChartBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "PackageChartBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "StateMapCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ProfileInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "ProfileInsights",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AllInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "AllInsights",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "HcpProfilePage",
@@ -1338,255 +1525,118 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 405,
+      "sourceLine": 49,
       "dataAttributes": {
-        "data-slot": "header"
+        "data-slot": "button",
+        "data-variant": "secondary",
+        "data-size": "xs",
+        "data-figma-state": "enabled"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "HcpProfilePage",
+      "ownerComponent": "PackageChartBoundary",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 405,
+      "ownerSourceLine": 49,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Header",
-          "sourceFile": "src/components/zeta/headers/header.tsx",
-          "props": [
-            "metric",
-            "eyebrow",
-            "title",
-            "children",
-            "className"
-          ]
-        },
-        {
-          "component": "CardLibraryStats",
-          "sourceFile": "src/components/zeta/cards/card-library-stats.tsx",
-          "props": [
-            "header",
-            "headerProps",
-            "children",
-            "className"
-          ]
-        },
-        {
-          "component": "Layout",
-          "sourceFile": "src/components/zeta/layouts/layout.tsx",
-          "props": [
-            "layoutType",
-            "pageHeader",
-            "pageHeaderProps",
-            "header",
-            "alert",
-            "showHero",
-            "hero",
-            "heroProps",
-            "tabs",
-            "activeTabId",
-            "onTabChange",
-            "onTabClose",
-            "onAddTab",
-            "breadcrumb",
-            "contentHeader",
-            "showHeader",
-            "stepper",
-            "steps",
-            "footer",
-            "showMiniMap",
-            "miniMap",
-            "fab",
-            "starterIcon",
-            "starterTitle",
-            "starterDescription",
-            "starterPrimaryLabel",
-            "starterSecondaryLabel",
-            "onStarterPrimary",
-            "onStarterSecondary",
-            "illustration",
-            "canvasAssetSrc",
-            "children",
-            "className"
-          ],
-          "propConstraints": {
-            "layoutType": {
-              "allowedValues": [
-                "Default",
-                "Canvas",
-                "Stepper",
-                "Starter Page"
-              ],
-              "defaultValue": "Default"
-            },
-            "pageHeaderProps": {
-              "allowedValues": [
-                "className",
-                "actions"
-              ]
-            }
-          }
-        },
-        {
-          "component": "LayoutDefault",
-          "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+          "component": "Button",
+          "sourceFile": "src/components/zeta/buttons/button.tsx",
           "props": []
         },
         {
-          "component": "AppShell",
-          "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+          "component": "Card",
+          "sourceFile": "src/components/zeta/cards/card.tsx",
           "props": [
-            "sidebar",
-            "sidebarProps",
-            "layout",
-            "layoutProps",
-            "navItems",
-            "activeNavId",
-            "onNavChange",
-            "collapsed",
-            "collaspse",
-            "onCollapsedChange",
-            "brand",
-            "header",
-            "headerTitle",
-            "headerProps",
             "children",
             "className"
-          ],
-          "propConstraints": {
-            "navItems": {
-              "allowedValues": [
-                "items"
-              ]
-            },
-            "activeNavId": {
-              "allowedValues": [
-                "active"
-              ]
-            },
-            "onNavChange": {
-              "allowedValues": [
-                "onActiveChange"
-              ]
-            },
-            "collapsed": {
-              "allowedValues": [
-                "collapsed"
-              ]
-            },
-            "collaspse": {
-              "allowedValues": [
-                "collaspse"
-              ]
-            },
-            "onCollapsedChange": {
-              "allowedValues": [
-                "onCollapsedChange"
-              ]
-            },
-            "brand": {
-              "allowedValues": [
-                "brand"
-              ]
-            },
-            "headerProps": {
-              "allowedValues": [
-                "pageHeaderProps"
-              ]
-            }
-          }
-        },
-        {
-          "component": "ZmpStarterShell",
-          "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
-          "props": [
-            "title",
-            "children",
-            "layoutProps",
-            "navItems",
-            "initialActiveNavId",
-            "onNavChange",
-            "collapsed",
-            "onCollapsedChange",
-            "account",
-            "onAccountSelect"
-          ],
-          "propConstraints": {
-            "layoutProps": {
-              "allowedValues": [
-                "layoutProps"
-              ]
-            },
-            "navItems": {
-              "allowedValues": [
-                "navItems"
-              ]
-            },
-            "initialActiveNavId": {
-              "allowedValues": [
-                "activeNavId"
-              ]
-            },
-            "onNavChange": {
-              "allowedValues": [
-                "onNavChange"
-              ]
-            },
-            "onCollapsedChange": {
-              "allowedValues": [
-                "onCollapsedChange"
-              ]
-            },
-            "onAccountSelect": {
-              "allowedValues": [
-                "onAccountSelect"
-              ]
-            }
-          }
+          ]
         }
       ],
       "configurableProps": [
-        "metric",
-        "eyebrow",
-        "title",
         "children",
         "className"
       ],
-      "catalogFile": "src/components/zeta/headers/header.tsx",
-      "catalogImport": "@/components/zeta/headers/header",
+      "catalogFile": "src/components/zeta/buttons/button.tsx",
+      "catalogImport": "@/components/zeta/buttons/button",
+      "textSourceFile": "src/components/features/hcp-profile-page.tsx",
+      "textSourceLine": 307,
+      "textSourceComponent": "Button",
       "editPolicy": "editable"
     },
     {
-      "tag": "div",
-      "hasElementChildren": true,
+      "tag": "button",
+      "hasElementChildren": false,
       "id": null,
       "classes": [
-        "flex",
-        "items-start",
-        "gap-3.5",
-        "py-[18px]",
-        "px-5",
-        "w-full",
-        "min-w-0",
-        "h-[100px]"
+        "group/button",
+        "inline-flex",
+        "shrink-0",
+        "items-center",
+        "justify-center",
+        "border",
+        "border-transparent",
+        "bg-clip-padding",
+        "font-medium",
+        "whitespace-nowrap",
+        "transition-all",
+        "outline-none",
+        "select-none",
+        "focus-visible:border-ring",
+        "focus-visible:ring-3",
+        "focus-visible:ring-ring/50",
+        "active:not-aria-[haspopup]:translate-y-px",
+        "disabled:pointer-events-none",
+        "disabled:opacity-50",
+        "aria-invalid:border-destructive",
+        "aria-invalid:ring-3",
+        "aria-invalid:ring-destructive/20",
+        "dark:aria-invalid:border-destructive/50",
+        "dark:aria-invalid:ring-destructive/40",
+        "[&_svg]:pointer-events-none",
+        "[&_svg]:shrink-0",
+        "hover:bg-muted",
+        "hover:text-foreground",
+        "aria-expanded:bg-muted",
+        "aria-expanded:text-foreground",
+        "dark:hover:bg-muted/50",
+        "h-6",
+        "gap-1",
+        "rounded-[min(var(--radius-md),8px)]",
+        "px-2",
+        "text-xs",
+        "in-data-[slot=button-group]:rounded-md",
+        "has-data-[icon=inline-end]:pr-1.5",
+        "has-data-[icon=inline-start]:pl-1.5",
+        "[&_svg:not([class*='size-'])]:size-3"
       ],
-      "text": "Sub-specialties 15 Specialist classifications",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-3:nth-of-type(2) > div.flex.flex-col.overflow-clip:nth-of-type(3) > div.flex.items-start.gap-3\\.5",
+      "text": "City",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(2) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip > div.px-5.pb-5.pt-3:nth-of-type(2) > div.flex.w-full.flex-col > div.flex.min-h-5.flex-wrap:nth-of-type(1) > div.flex.justify-end > button.group\\/button.inline-flex.shrink-0:nth-of-type(2)",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > section > div > div > div",
-      "outerHtml": "<div data-slot=\"header\" class=\"flex items-start gap-3.5 py-[18px] px-5 w-full min-w-0 h-[100px]\"><div data-figma-wrapper=\"owned-column:107333:32744:0\" class=\"flex flex-col items-start gap-[1px] w-full min-w-0\"><p data-figma-text=\"owned-text:107333:32744:0\" class=\"text-xs leading-3 font-semibold text-muted-foreground\">Sub-specialties</p><p data-figma-text=\"owned-text:107333:32744:1\" class=\"text-3xl leading-[30px] font-semibold text-foreground\">15</p><p data-figma-text=\"owned-t…",
+      "path": "section#audience-at-a-glance > div > div > div > div > div > div > div > button",
+      "outerHtml": "<button data-slot=\"button\" data-variant=\"ghost\" data-size=\"xs\" class=\"group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-d…",
       "rect": {
-        "x": 1163,
-        "y": 89,
-        "width": 414,
-        "height": 100
+        "x": 1517,
+        "y": 325,
+        "width": 40,
+        "height": 24
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-16T21:58:09.858Z",
-      "reactComponent": "Header",
+      "pickedAt": "2026-12-17T15:24:06.478Z",
+      "reactComponent": "Button",
       "reactComponentChain": [
-        "Header",
-        "CardLibraryStats",
+        "Button",
+        "ChartLegendLayout",
+        "GeoMap",
+        "Card",
+        "CardShell",
+        "ChartCard",
+        "OlympusPackageBoundary",
+        "PackageChartBoundary",
+        "StateMapCard",
+        "ProfileInsights",
+        "AllInsights",
         "HcpProfilePage",
         "SegmentViewNode",
         "InnerLayoutRouter",
@@ -1618,12 +1668,57 @@
       ],
       "reactSourceChain": [
         {
-          "component": "Header",
+          "component": "Button",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "CardLibraryStats",
+          "component": "ChartLegendLayout",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "GeoMap",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Card",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "CardShell",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ChartCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "OlympusPackageBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "PackageChartBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "StateMapCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ProfileInsights",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AllInsights",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -1769,17 +1864,87 @@
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Header",
+      "exactNodeOwner": "Button",
       "exactComponentChain": [
         {
-          "component": "Header",
+          "component": "Button",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "CardLibraryStats",
+          "callsiteOwner": "Button",
           "isHostRoot": true
         },
         {
-          "component": "CardLibraryStats",
+          "component": "Button",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": true
+        },
+        {
+          "component": "ChartLegendLayout",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "GeoMap",
+          "isHostRoot": false
+        },
+        {
+          "component": "GeoMap",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "Card",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "CardShell",
+          "isHostRoot": false
+        },
+        {
+          "component": "CardShell",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ChartCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "ChartCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "OlympusPackageBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "PackageChartBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "PackageChartBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "StateMapCard",
+          "isHostRoot": false
+        },
+        {
+          "component": "StateMapCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ProfileInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "ProfileInsights",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AllInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "AllInsights",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "HcpProfilePage",
@@ -2116,224 +2281,46 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 405,
+      "sourceLine": 49,
       "dataAttributes": {
-        "data-slot": "header"
+        "data-slot": "button",
+        "data-variant": "ghost",
+        "data-size": "xs",
+        "data-figma-state": "enabled"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "HcpProfilePage",
+      "ownerComponent": "PackageChartBoundary",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 405,
+      "ownerSourceLine": 49,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Header",
-          "sourceFile": "src/components/zeta/headers/header.tsx",
-          "props": [
-            "metric",
-            "eyebrow",
-            "title",
-            "children",
-            "className"
-          ]
-        },
-        {
-          "component": "CardLibraryStats",
-          "sourceFile": "src/components/zeta/cards/card-library-stats.tsx",
-          "props": [
-            "header",
-            "headerProps",
-            "children",
-            "className"
-          ]
-        },
-        {
-          "component": "Layout",
-          "sourceFile": "src/components/zeta/layouts/layout.tsx",
-          "props": [
-            "layoutType",
-            "pageHeader",
-            "pageHeaderProps",
-            "header",
-            "alert",
-            "showHero",
-            "hero",
-            "heroProps",
-            "tabs",
-            "activeTabId",
-            "onTabChange",
-            "onTabClose",
-            "onAddTab",
-            "breadcrumb",
-            "contentHeader",
-            "showHeader",
-            "stepper",
-            "steps",
-            "footer",
-            "showMiniMap",
-            "miniMap",
-            "fab",
-            "starterIcon",
-            "starterTitle",
-            "starterDescription",
-            "starterPrimaryLabel",
-            "starterSecondaryLabel",
-            "onStarterPrimary",
-            "onStarterSecondary",
-            "illustration",
-            "canvasAssetSrc",
-            "children",
-            "className"
-          ],
-          "propConstraints": {
-            "layoutType": {
-              "allowedValues": [
-                "Default",
-                "Canvas",
-                "Stepper",
-                "Starter Page"
-              ],
-              "defaultValue": "Default"
-            },
-            "pageHeaderProps": {
-              "allowedValues": [
-                "className",
-                "actions"
-              ]
-            }
-          }
-        },
-        {
-          "component": "LayoutDefault",
-          "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+          "component": "Button",
+          "sourceFile": "src/components/zeta/buttons/button.tsx",
           "props": []
         },
         {
-          "component": "AppShell",
-          "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+          "component": "Card",
+          "sourceFile": "src/components/zeta/cards/card.tsx",
           "props": [
-            "sidebar",
-            "sidebarProps",
-            "layout",
-            "layoutProps",
-            "navItems",
-            "activeNavId",
-            "onNavChange",
-            "collapsed",
-            "collaspse",
-            "onCollapsedChange",
-            "brand",
-            "header",
-            "headerTitle",
-            "headerProps",
             "children",
             "className"
-          ],
-          "propConstraints": {
-            "navItems": {
-              "allowedValues": [
-                "items"
-              ]
-            },
-            "activeNavId": {
-              "allowedValues": [
-                "active"
-              ]
-            },
-            "onNavChange": {
-              "allowedValues": [
-                "onActiveChange"
-              ]
-            },
-            "collapsed": {
-              "allowedValues": [
-                "collapsed"
-              ]
-            },
-            "collaspse": {
-              "allowedValues": [
-                "collaspse"
-              ]
-            },
-            "onCollapsedChange": {
-              "allowedValues": [
-                "onCollapsedChange"
-              ]
-            },
-            "brand": {
-              "allowedValues": [
-                "brand"
-              ]
-            },
-            "headerProps": {
-              "allowedValues": [
-                "pageHeaderProps"
-              ]
-            }
-          }
-        },
-        {
-          "component": "ZmpStarterShell",
-          "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
-          "props": [
-            "title",
-            "children",
-            "layoutProps",
-            "navItems",
-            "initialActiveNavId",
-            "onNavChange",
-            "collapsed",
-            "onCollapsedChange",
-            "account",
-            "onAccountSelect"
-          ],
-          "propConstraints": {
-            "layoutProps": {
-              "allowedValues": [
-                "layoutProps"
-              ]
-            },
-            "navItems": {
-              "allowedValues": [
-                "navItems"
-              ]
-            },
-            "initialActiveNavId": {
-              "allowedValues": [
-                "activeNavId"
-              ]
-            },
-            "onNavChange": {
-              "allowedValues": [
-                "onNavChange"
-              ]
-            },
-            "onCollapsedChange": {
-              "allowedValues": [
-                "onCollapsedChange"
-              ]
-            },
-            "onAccountSelect": {
-              "allowedValues": [
-                "onAccountSelect"
-              ]
-            }
-          }
+          ]
         }
       ],
       "configurableProps": [
-        "metric",
-        "eyebrow",
-        "title",
         "children",
         "className"
       ],
-      "catalogFile": "src/components/zeta/headers/header.tsx",
-      "catalogImport": "@/components/zeta/headers/header",
+      "catalogFile": "src/components/zeta/buttons/button.tsx",
+      "catalogImport": "@/components/zeta/buttons/button",
+      "textSourceFile": "src/components/features/hcp-profile-page.tsx",
+      "textSourceLine": 308,
+      "textSourceComponent": "Button",
       "editPolicy": "editable"
     }
   ],
-  "pickedAt": "2026-12-16T21:58:09.858Z"
+  "pickedAt": "2026-12-17T15:24:06.478Z"
 }
