@@ -3,33 +3,34 @@
   "hasElementChildren": true,
   "id": null,
   "classes": [
+    "overflow-hidden",
     "flex",
-    "flex-col",
-    "p-4",
-    "overflow-clip",
-    "rounded-[var(--radius-xl)]",
-    "bg-[hsl(var(--color-opacity-70))]",
-    "border",
-    "border-border"
+    "flex-wrap",
+    "items-center",
+    "gap-2",
+    "px-4",
+    "py-3",
+    "text-xs",
+    "text-muted-foreground"
   ],
-  "text": "Colleagues outside target list 12,994 Simulated; may double count",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(3) > div.grid.gap-4.sm\\:grid-cols-2 > div.flex.flex-col.p-4:nth-of-type(1)",
+  "text": "Workbook reference sample The cards below show fixed sample measures from the reference; audience and clinical filters do not change these values.",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(4) > div.flex.flex-col.overflow-clip:nth-of-type(3) > div.overflow-hidden.flex.flex-wrap",
   "testId": null,
-  "path": "section#media-opportunities > div > div",
-  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-1\"><span class=\"text-sm font-medium text-muted-foreground\">Colleagues outside target list</span><span class=\"text-2xl font-semibold text-foreground\">12,994</span><span class=\"text-xs text-muted-foreground\">Simulated; may double count</span></div></div>",
+  "path": "section#blue-jean-moments > div > div",
+  "outerHtml": "<div class=\"overflow-hidden flex flex-wrap items-center gap-2 px-4 py-3 text-xs text-muted-foreground\"><strong class=\"font-semibold text-info\">Workbook reference sample</strong><span>The cards below show fixed sample measures from the reference; audience and clinical filters do not change these values.</span></div>",
   "rect": {
-    "x": 298,
-    "y": 564,
-    "width": 632,
-    "height": 110
+    "x": 299,
+    "y": 611,
+    "width": 1278,
+    "height": 40
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T17:42:25.535Z",
-  "reactComponent": "Card",
+  "pickedAt": "2026-12-17T17:45:19.496Z",
+  "reactComponent": "CardBody",
   "reactComponentChain": [
+    "CardBody",
     "Card",
-    "MetricCard",
-    "MediaOpportunities",
+    "BlueJeanMoments",
     "AllInsights",
     "HcpProfilePage",
     "SegmentViewNode",
@@ -58,22 +59,21 @@
     "RootErrorBoundary",
     "AppRouter",
     "ServerRoot",
-    "Root",
-    "CardBody"
+    "Root"
   ],
   "reactSourceChain": [
+    {
+      "component": "CardBody",
+      "sourceFile": null,
+      "sourceLine": null
+    },
     {
       "component": "Card",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "MetricCard",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "MediaOpportunities",
+      "component": "BlueJeanMoments",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -221,32 +221,27 @@
       "component": "Root",
       "sourceFile": null,
       "sourceLine": null
-    },
-    {
-      "component": "CardBody",
-      "sourceFile": null,
-      "sourceLine": null
     }
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "Card",
+  "exactNodeOwner": "CardBody",
   "exactComponentChain": [
+    {
+      "component": "CardBody",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "BlueJeanMoments",
+      "isHostRoot": true
+    },
     {
       "component": "Card",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "MetricCard",
-      "isHostRoot": true
+      "callsiteOwner": "BlueJeanMoments",
+      "isHostRoot": false
     },
     {
-      "component": "MetricCard",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "MediaOpportunities",
-      "isHostRoot": true
-    },
-    {
-      "component": "MediaOpportunities",
+      "component": "BlueJeanMoments",
       "callsiteFile": null,
       "callsiteLine": null,
       "callsiteOwner": "AllInsights",
@@ -590,18 +585,23 @@
     }
   ],
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 370,
-  "dataAttributes": {
-    "data-slot": "card"
-  },
+  "sourceLine": 448,
   "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
-  "ownerComponent": "MetricCard",
+  "ownerComponent": "BlueJeanMoments",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 370,
+  "ownerSourceLine": 448,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [
+    {
+      "component": "CardBody",
+      "sourceFile": "src/components/zeta/cards/card.tsx",
+      "props": [
+        "children",
+        "className"
+      ]
+    },
     {
       "component": "Card",
       "sourceFile": "src/components/zeta/cards/card.tsx",
