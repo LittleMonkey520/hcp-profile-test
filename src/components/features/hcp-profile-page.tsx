@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { BadgePlus, BookOpen, ChevronDown, HeartHandshake, Landmark, MapPin, MapPinned, PieChart as PieChartIcon, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
-import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars } from "@olympus/charts"
+import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars, SegmentedBar } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
@@ -44,10 +44,11 @@ interface CompositionDatum extends DistributionDatum {
 
 interface PackageChartBoundaryProps {
   children: React.ReactNode
+  className?: string
 }
 
-function PackageChartBoundary({ children }: PackageChartBoundaryProps) {
-  return <OlympusPackageBoundary brand="zeta" theme="light" className="block w-full">{children}</OlympusPackageBoundary>
+function PackageChartBoundary({ children, className }: PackageChartBoundaryProps) {
+  return <OlympusPackageBoundary brand="zeta" theme="light" className={["block w-full", className].filter(Boolean).join(" ")}>{children}</OlympusPackageBoundary>
 }
 
 const audiences: readonly Audience[] = [
@@ -215,7 +216,8 @@ interface DonutCardProps {
 
 function DonutCard({ title, description, data, centerValue, centerLabel }: DonutCardProps) {
   return (
-    <PackageChartBoundary><ChartCard
+    <PackageChartBoundary className="h-full"><ChartCard
+      className="h-full"
       title={title}
       subtitle={description}
       icon={<Landmark aria-hidden="true" />}
@@ -386,7 +388,7 @@ function ProfileInsights({ hcpCount }: { hcpCount: number }) {
 }
 
 function MarketingInsights() {
-  return <section id="prescribing-behavior-trends" className="grid gap-4" aria-labelledby="prescribing-behavior-trends-heading"><div><h2 id="prescribing-behavior-trends-heading" className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><PackageChartBoundary><ChartCard title="Brand loyalty" subtitle="Illustrative, mutually exclusive sample classifications" icon={<HeartHandshake aria-hidden="true" />} insight="885 HCPs prescribe Mounjaro more than other diabetes brands, while 58 switched after another therapy."><RankedBars data={[{ name: "Prescribe more", value: 885 }, { name: "Switched", value: 58 }, { name: "Stopped", value: 57 }]} valueLabel="HCPs" labels="beside" share={false} height={144} label="Brand loyalty classifications" /></ChartCard></PackageChartBoundary></div></section>
+  return <section id="prescribing-behavior-trends" className="grid gap-4" aria-labelledby="prescribing-behavior-trends-heading"><div><h2 id="prescribing-behavior-trends-heading" className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid items-stretch gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><PackageChartBoundary className="h-full"><ChartCard className="h-full" title="Brand loyalty" subtitle="Illustrative, mutually exclusive sample classifications" icon={<HeartHandshake aria-hidden="true" />} insight="885 HCPs prescribe Mounjaro more than other diabetes brands, while 58 switched after another therapy."><SegmentedBar data={[{ name: "Prescribe more", value: 885 }, { name: "Switched", value: 58 }, { name: "Stopped", value: 57 }]} legend="breakdown" ranked height={16} label="Brand loyalty classifications" /></ChartCard></PackageChartBoundary></div></section>
 }
 
 function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: number }) {

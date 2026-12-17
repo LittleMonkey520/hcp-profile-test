@@ -5,18 +5,24 @@
   "classes": [
     "flex",
     "flex-col",
-    "p-4",
     "overflow-clip",
     "rounded-[var(--radius-xl)]",
-    "bg-[hsl(var(--color-opacity-70))]",
     "border",
-    "border-border"
+    "border-border",
+    "bg-[var(--color-opacity-70)]",
+    "group/card",
+    "relative",
+    "isolate",
+    "w-full",
+    "gap-0",
+    "p-0",
+    "h-full"
   ],
-  "text": "Brand loyalty Illustrative, mutually exclusive sample classifications Prescribe more 885 than other diabetes brands Switched 58 to Mounjaro after another therap",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(4) > div.flex.flex-col.p-4:nth-of-type(2)",
+  "text": "Brand loyalty Illustrative, mutually exclusive sample classifications Prescribe more 885 89% Switched 58 6% Stopped 57 6% 885 HCPs prescribe Mounjaro more than ",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.items-stretch.gap-4:nth-of-type(4) > div.block.w-full.h-full:nth-of-type(2) > div.flex.flex-col.overflow-clip",
   "testId": null,
-  "path": "section#prescribing-behavior-trends > div > div",
-  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"flex items-start gap-3 px-4 py-3\"><div class=\"flex size-11 shrink-0 items-center justify-center rounded-lg bg-[hsl(var(--custom-bg-primary-10))] text-primary\"><div class=\"size-4 [&amp;_svg]:size-4\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-wi…",
+  "path": "section#prescribing-behavior-trends > div > div > div",
+  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0 h-full\" style=\"--oc-pointer-x: 631.44921875px; --oc-pointer-y: 127.3515625px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-poin…",
   "rect": {
     "x": 946,
     "y": 613,
@@ -24,10 +30,14 @@
     "height": 361
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T16:10:39.459Z",
+  "pickedAt": "2026-12-17T16:39:44.435Z",
   "reactComponent": "Card",
   "reactComponentChain": [
     "Card",
+    "CardShell",
+    "ChartCard",
+    "OlympusPackageBoundary",
+    "PackageChartBoundary",
     "MarketingInsights",
     "AllInsights",
     "HcpProfilePage",
@@ -57,12 +67,31 @@
     "RootErrorBoundary",
     "AppRouter",
     "ServerRoot",
-    "Root",
-    "CardHeader"
+    "Root"
   ],
   "reactSourceChain": [
     {
       "component": "Card",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "CardShell",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "ChartCard",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "OlympusPackageBoundary",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "PackageChartBoundary",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -215,11 +244,6 @@
       "component": "Root",
       "sourceFile": null,
       "sourceLine": null
-    },
-    {
-      "component": "CardHeader",
-      "sourceFile": null,
-      "sourceLine": null
     }
   ],
   "exactNodeSourceFile": null,
@@ -229,8 +253,36 @@
       "component": "Card",
       "callsiteFile": null,
       "callsiteLine": null,
+      "callsiteOwner": "CardShell",
+      "isHostRoot": true
+    },
+    {
+      "component": "CardShell",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "ChartCard",
+      "isHostRoot": true
+    },
+    {
+      "component": "ChartCard",
+      "callsiteFile": null,
+      "callsiteLine": null,
       "callsiteOwner": "MarketingInsights",
       "isHostRoot": true
+    },
+    {
+      "component": "OlympusPackageBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "PackageChartBoundary",
+      "isHostRoot": false
+    },
+    {
+      "component": "PackageChartBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "MarketingInsights",
+      "isHostRoot": false
     },
     {
       "component": "MarketingInsights",
@@ -577,15 +629,15 @@
     }
   ],
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 388,
+  "sourceLine": 50,
   "dataAttributes": {
     "data-slot": "card"
   },
   "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
-  "ownerComponent": "MarketingInsights",
+  "ownerComponent": "PackageChartBoundary",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 388,
+  "ownerSourceLine": 50,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [
@@ -657,118 +709,6 @@
       "component": "LayoutDefault",
       "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
       "props": []
-    },
-    {
-      "component": "AppShell",
-      "sourceFile": "src/components/zeta/layouts/appshell.tsx",
-      "props": [
-        "sidebar",
-        "sidebarProps",
-        "layout",
-        "layoutProps",
-        "navItems",
-        "activeNavId",
-        "onNavChange",
-        "collapsed",
-        "collaspse",
-        "onCollapsedChange",
-        "brand",
-        "header",
-        "headerTitle",
-        "headerProps",
-        "children",
-        "className"
-      ],
-      "propConstraints": {
-        "navItems": {
-          "allowedValues": [
-            "items"
-          ]
-        },
-        "activeNavId": {
-          "allowedValues": [
-            "active"
-          ]
-        },
-        "onNavChange": {
-          "allowedValues": [
-            "onActiveChange"
-          ]
-        },
-        "collapsed": {
-          "allowedValues": [
-            "collapsed"
-          ]
-        },
-        "collaspse": {
-          "allowedValues": [
-            "collaspse"
-          ]
-        },
-        "onCollapsedChange": {
-          "allowedValues": [
-            "onCollapsedChange"
-          ]
-        },
-        "brand": {
-          "allowedValues": [
-            "brand"
-          ]
-        },
-        "headerProps": {
-          "allowedValues": [
-            "pageHeaderProps"
-          ]
-        }
-      }
-    },
-    {
-      "component": "ZmpStarterShell",
-      "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
-      "props": [
-        "title",
-        "children",
-        "layoutProps",
-        "navItems",
-        "initialActiveNavId",
-        "onNavChange",
-        "collapsed",
-        "onCollapsedChange",
-        "account",
-        "onAccountSelect"
-      ],
-      "propConstraints": {
-        "layoutProps": {
-          "allowedValues": [
-            "layoutProps"
-          ]
-        },
-        "navItems": {
-          "allowedValues": [
-            "navItems"
-          ]
-        },
-        "initialActiveNavId": {
-          "allowedValues": [
-            "activeNavId"
-          ]
-        },
-        "onNavChange": {
-          "allowedValues": [
-            "onNavChange"
-          ]
-        },
-        "onCollapsedChange": {
-          "allowedValues": [
-            "onCollapsedChange"
-          ]
-        },
-        "onAccountSelect": {
-          "allowedValues": [
-            "onAccountSelect"
-          ]
-        }
-      }
     }
   ],
   "configurableProps": [
