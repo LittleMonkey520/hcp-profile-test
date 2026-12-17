@@ -470,6 +470,16 @@ function BlueJeanMoments() {
   </section>
 }
 
+function MediaOpportunities() {
+  return <section id="media-opportunities" className="grid gap-4" aria-labelledby="media-opportunities-heading">
+    <h2 id="media-opportunities-heading" className="text-lg font-semibold text-foreground">Media opportunities</h2>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <MetricCard label="Colleagues outside target list" value="12,994" detail="Simulated; may double count" />
+      <MetricCard label="Promotional sensitivity" value="67 / 100" detail="Average simulated score" />
+    </div>
+  </section>
+}
+
 function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: number }) {
   if (activeTab === "profile") return <ProfileInsights hcpCount={hcpCount} />
   if (activeTab === "marketing") return <MarketingInsights />
@@ -498,6 +508,7 @@ function AllInsights({ hcpCount }: { hcpCount: number }) {
     <div className="grid gap-8">
       <ProfileInsights hcpCount={hcpCount} />
       <MarketingInsights />
+      <MediaOpportunities />
       <BlueJeanMoments />
     </div>
   )
