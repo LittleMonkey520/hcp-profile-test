@@ -5,39 +5,31 @@
   "classes": [
     "flex",
     "flex-col",
+    "p-4",
     "overflow-clip",
     "rounded-[var(--radius-xl)]",
+    "bg-[hsl(var(--color-opacity-70))]",
     "border",
-    "border-border",
-    "bg-[var(--color-opacity-70)]",
-    "group/card",
-    "relative",
-    "isolate",
-    "w-full",
-    "gap-0",
-    "p-0"
+    "border-border"
   ],
-  "text": "Channel breakouts 710 fictional HCPs match filters · simulated active channels · last 30 days HCP specialty All specialties Cardiology Oncology Rx writing volum",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(3) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip",
+  "text": "Colleagues outside target list 12,994 Simulated; may double count",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(3) > div.grid.gap-4.sm\\:grid-cols-2 > div.flex.flex-col.p-4:nth-of-type(1)",
   "testId": null,
-  "path": "section#blue-jean-moments > div > div",
-  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0\" style=\"--oc-pointer-x: 0.421875px; --oc-pointer-y: 249.34375px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-pointer-y, 50%), …",
+  "path": "section#media-opportunities > div > div",
+  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-1\"><span class=\"text-sm font-medium text-muted-foreground\">Colleagues outside target list</span><span class=\"text-2xl font-semibold text-foreground\">12,994</span><span class=\"text-xs text-muted-foreground\">Simulated; may double count</span></div></div>",
   "rect": {
     "x": 298,
-    "y": 204,
-    "width": 1280,
-    "height": 495
+    "y": 564,
+    "width": 632,
+    "height": 110
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T17:08:55.943Z",
+  "pickedAt": "2026-12-17T17:42:25.535Z",
   "reactComponent": "Card",
   "reactComponentChain": [
     "Card",
-    "CardShell",
-    "ChartCard",
-    "OlympusPackageBoundary",
-    "PackageChartBoundary",
-    "BlueJeanMoments",
+    "MetricCard",
+    "MediaOpportunities",
     "AllInsights",
     "HcpProfilePage",
     "SegmentViewNode",
@@ -66,7 +58,8 @@
     "RootErrorBoundary",
     "AppRouter",
     "ServerRoot",
-    "Root"
+    "Root",
+    "CardBody"
   ],
   "reactSourceChain": [
     {
@@ -75,27 +68,12 @@
       "sourceLine": null
     },
     {
-      "component": "CardShell",
+      "component": "MetricCard",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "ChartCard",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "OlympusPackageBoundary",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "PackageChartBoundary",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "BlueJeanMoments",
+      "component": "MediaOpportunities",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -243,6 +221,11 @@
       "component": "Root",
       "sourceFile": null,
       "sourceLine": null
+    },
+    {
+      "component": "CardBody",
+      "sourceFile": null,
+      "sourceLine": null
     }
   ],
   "exactNodeSourceFile": null,
@@ -252,39 +235,18 @@
       "component": "Card",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "CardShell",
+      "callsiteOwner": "MetricCard",
       "isHostRoot": true
     },
     {
-      "component": "CardShell",
+      "component": "MetricCard",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "ChartCard",
+      "callsiteOwner": "MediaOpportunities",
       "isHostRoot": true
     },
     {
-      "component": "ChartCard",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "BlueJeanMoments",
-      "isHostRoot": true
-    },
-    {
-      "component": "OlympusPackageBoundary",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "PackageChartBoundary",
-      "isHostRoot": false
-    },
-    {
-      "component": "PackageChartBoundary",
-      "callsiteFile": null,
-      "callsiteLine": null,
-      "callsiteOwner": "BlueJeanMoments",
-      "isHostRoot": false
-    },
-    {
-      "component": "BlueJeanMoments",
+      "component": "MediaOpportunities",
       "callsiteFile": null,
       "callsiteLine": null,
       "callsiteOwner": "AllInsights",
@@ -628,15 +590,15 @@
     }
   ],
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 51,
+  "sourceLine": 370,
   "dataAttributes": {
     "data-slot": "card"
   },
   "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
-  "ownerComponent": "PackageChartBoundary",
+  "ownerComponent": "MetricCard",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 51,
+  "ownerSourceLine": 370,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [
@@ -708,6 +670,118 @@
       "component": "LayoutDefault",
       "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
       "props": []
+    },
+    {
+      "component": "AppShell",
+      "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+      "props": [
+        "sidebar",
+        "sidebarProps",
+        "layout",
+        "layoutProps",
+        "navItems",
+        "activeNavId",
+        "onNavChange",
+        "collapsed",
+        "collaspse",
+        "onCollapsedChange",
+        "brand",
+        "header",
+        "headerTitle",
+        "headerProps",
+        "children",
+        "className"
+      ],
+      "propConstraints": {
+        "navItems": {
+          "allowedValues": [
+            "items"
+          ]
+        },
+        "activeNavId": {
+          "allowedValues": [
+            "active"
+          ]
+        },
+        "onNavChange": {
+          "allowedValues": [
+            "onActiveChange"
+          ]
+        },
+        "collapsed": {
+          "allowedValues": [
+            "collapsed"
+          ]
+        },
+        "collaspse": {
+          "allowedValues": [
+            "collaspse"
+          ]
+        },
+        "onCollapsedChange": {
+          "allowedValues": [
+            "onCollapsedChange"
+          ]
+        },
+        "brand": {
+          "allowedValues": [
+            "brand"
+          ]
+        },
+        "headerProps": {
+          "allowedValues": [
+            "pageHeaderProps"
+          ]
+        }
+      }
+    },
+    {
+      "component": "ZmpStarterShell",
+      "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
+      "props": [
+        "title",
+        "children",
+        "layoutProps",
+        "navItems",
+        "initialActiveNavId",
+        "onNavChange",
+        "collapsed",
+        "onCollapsedChange",
+        "account",
+        "onAccountSelect"
+      ],
+      "propConstraints": {
+        "layoutProps": {
+          "allowedValues": [
+            "layoutProps"
+          ]
+        },
+        "navItems": {
+          "allowedValues": [
+            "navItems"
+          ]
+        },
+        "initialActiveNavId": {
+          "allowedValues": [
+            "activeNavId"
+          ]
+        },
+        "onNavChange": {
+          "allowedValues": [
+            "onNavChange"
+          ]
+        },
+        "onCollapsedChange": {
+          "allowedValues": [
+            "onCollapsedChange"
+          ]
+        },
+        "onAccountSelect": {
+          "allowedValues": [
+            "onAccountSelect"
+          ]
+        }
+      }
     }
   ],
   "configurableProps": [
