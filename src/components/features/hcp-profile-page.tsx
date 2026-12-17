@@ -8,6 +8,8 @@ import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-fi
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
 import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
+import { Avatar } from "@/components/zeta/avatars/avatar"
+import { Badge } from "@/components/zeta/content/badge"
 import { Input } from "@/components/zeta/forms/input"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
@@ -230,23 +232,20 @@ function AudiencePicker({ id, label, selectedIds, onChange, emptyText = "Select 
 
 interface IndividualHcpPickerProps {
   selectedAudienceIds: readonly AudienceId[]
+  selectedHcpId: string | null
+  onSelectHcp: (id: string | null) => void
 }
 
-function IndividualHcpPicker({ selectedAudienceIds }: IndividualHcpPickerProps) {
+function IndividualHcpPicker({ selectedAudienceIds, selectedHcpId, onSelectHcp }: IndividualHcpPickerProps) {
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
-  const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
   const availableProfiles = hcpProfiles.filter((profile) => profile.audienceIds.some((audienceId) => selectedAudienceIds.includes(audienceId)))
   const selectedProfile = availableProfiles.find((profile) => profile.id === selectedHcpId)
   const normalizedQuery = query.trim().toLowerCase()
   const filteredProfiles = availableProfiles.filter((profile) => [profile.name, profile.id, profile.specialty, profile.location].some((value) => value.toLowerCase().includes(normalizedQuery)))
 
-  React.useEffect(() => {
-    if (selectedHcpId != null && !availableProfiles.some((profile) => profile.id === selectedHcpId)) setSelectedHcpId(null)
-  }, [availableProfiles, selectedHcpId])
-
   const selectProfile = (id: string | null) => {
-    setSelectedHcpId(id)
+    onSelectHcp(id)
     setOpen(false)
     setQuery("")
   }
