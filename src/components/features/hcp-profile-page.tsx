@@ -180,7 +180,7 @@ function ReportCard({ title, description, data }: ReportCardProps) {
   const chart = <BarChart
     categories={data.map((item) => item.label)}
     series={[{ key: "hcps", label: "HCPs", values: data.map((item) => item.value) }]}
-    axis={false}
+    axis={Boolean(treatment)}
     legend={false}
     height={192}
     label={`${title} distribution`}
