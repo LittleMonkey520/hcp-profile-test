@@ -11,10 +11,9 @@ import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
 import { Input } from "@/components/zeta/forms/input"
-import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/shadcn/select"
-import { Tabs, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
 import {
   Empty,
   EmptyContent,
@@ -230,6 +229,7 @@ function IndividualHcpPicker({ selectedAudienceIds, selectedHcpId, onSelectHcp }
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const availableProfiles = hcpProfiles.filter((profile) => profile.audienceIds.some((audienceId) => selectedAudienceIds.includes(audienceId)))
+  const selectedProfile = availableProfiles.find((profile) => profile.id === selectedHcpId)
   const normalizedQuery = query.trim().toLowerCase()
   const filteredProfiles = availableProfiles.filter((profile) => [profile.name, profile.id, profile.specialty, profile.location].some((value) => value.toLowerCase().includes(normalizedQuery)))
 
@@ -240,7 +240,7 @@ function IndividualHcpPicker({ selectedAudienceIds, selectedHcpId, onSelectHcp }
   }
 
   return <div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Individual HCP</span><Select value={selectedHcpId ?? "all"} open={open} onOpenChange={setOpen} onValueChange={(value) => selectProfile(value === "all" ? null : value)}>
-    <SelectTrigger aria-label="Individual HCP" className="w-full"><SelectValue placeholder="All HCPs" /></SelectTrigger>
+    <SelectTrigger aria-label="Individual HCP" className="w-full"><SelectValue placeholder="All HCPs">{selectedProfile?.name ?? "All HCPs"}</SelectValue></SelectTrigger>
     <SelectContent position="popper" className="max-h-80"><div className="p-2" onKeyDown={(event) => event.stopPropagation()}><Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or example ID" aria-label="Search HCPs" autoFocus /></div><SelectGroup><SelectLabel>Fictional profiles in the selected audience and deciles.</SelectLabel><SelectItem value="all">All HCPs · Audience summary</SelectItem>{filteredProfiles.map((profile) => <SelectItem key={profile.id} value={profile.id}><span className="grid min-w-0 text-left"><span className="font-medium text-foreground">{profile.name}</span><span className="text-xs font-normal text-muted-foreground">{profile.specialty} · {profile.location}</span><span className="text-xs font-normal text-muted-foreground">{profile.id}</span></span></SelectItem>)}</SelectGroup>{filteredProfiles.length === 0 ? <p className="px-2 py-1 text-xs text-muted-foreground">No HCPs match this search.</p> : null}</SelectContent>
   </Select></div>
 }
@@ -709,8 +709,12 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         </div>
       </section>
       <section aria-label="Intelligence reports" className="grid gap-4">
-        {presentationMode === "tabs" ? <><TabsBar tabs={tabs} activeTabId={activeTab} onTabChange={(id) => setActiveTab(id as TabId)} tabListLabel="HCP intelligence views" button={false} button2={false} button3={false} button4={false} button5={false} />
-          <div role="tabpanel" aria-label={tabs.find((tab) => tab.id === activeTab)?.label}><TabInsights activeTab={activeTab} hcpCount={hcpCount} /></div></> : <AllInsights hcpCount={hcpCount} />}
+        {presentationMode === "tabs" ? <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
+          <TabsList variant="line" aria-label="HCP intelligence views" className="w-full justify-start border-b border-border">
+            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
+          </TabsList>
+          <TabsContent value={activeTab} className="mt-0"><TabInsights activeTab={activeTab} hcpCount={hcpCount} /></TabsContent>
+        </Tabs> : <AllInsights hcpCount={hcpCount} />}
         <div className="flex justify-start" role="group" aria-label="Report presentation">
           <Button type={presentationMode === "tabs" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "tabs"} onClick={() => setPresentationMode("tabs")}>Tabs</Button>
           <Button type={presentationMode === "all-data" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "all-data"} onClick={() => setPresentationMode("all-data")}>All data</Button>
