@@ -573,7 +573,7 @@ function IndividualHcpInsights({ profile }: IndividualHcpInsightsProps) {
     </Card>
     <Card aria-labelledby="hcp-athena-brief-heading" className="border-primary/40">
       <CardBody className="grid gap-3">
-        <div className="flex items-center justify-between gap-3"><div><h2 id="hcp-athena-brief-heading" className="text-base font-semibold text-foreground">Athena Brief</h2><p className="text-sm text-muted-foreground">At-a-glance insights</p></div><Badge type="Secondary" signal="Purple">Simulated</Badge></div>
+        <div className="flex items-center justify-between gap-3"><div><div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h2 id="hcp-athena-brief-heading" className="text-base font-semibold text-foreground">Athena Brief</h2></div><p className="text-sm text-muted-foreground">At-a-glance insights</p></div><Badge type="Secondary" signal="Purple">Simulated</Badge></div>
         <p className="text-sm leading-6 text-foreground"><strong>{profile.name}</strong> is a fictional endocrinology HCP in {profile.location}. Over the simulated 12-month period, the example shows <strong>412 prescriptions</strong>, 538 diagnosis events, and 186 procedure events.</p>
         <p className="text-sm leading-6 text-foreground">Leading recorded examples include Tirzepatide for prescribing, Type 2 diabetes for diagnoses, and HbA1c testing for procedures.</p>
         <p className="text-xs text-muted-foreground">Fictional profile and illustrative clinical activity; not actual HCP data.</p>
