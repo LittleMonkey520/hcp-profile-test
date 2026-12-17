@@ -3,28 +3,32 @@
   "hasElementChildren": true,
   "id": null,
   "classes": [
-    "overflow-hidden",
-    "grid",
-    "gap-4",
-    "p-6"
+    "flex",
+    "flex-col",
+    "p-4",
+    "overflow-clip",
+    "rounded-[var(--radius-xl)]",
+    "bg-[hsl(var(--color-opacity-70))]",
+    "border",
+    "border-primary/40"
   ],
-  "text": "Athena Brief Cardiology accounts for 35.2% of providers, California leads the state footprint with 5,960 HCPs, and Meridian Health represents 45% of payer mix.",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(1) > div.flex.flex-col.overflow-clip:nth-of-type(1) > div.overflow-hidden.grid.gap-4",
+  "text": "Athena Brief At-a-glance insights Simulated Dr. Maya Chen is a fictional endocrinology HCP in Chicago, IL. Over the simulated 12-month period, the example shows",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.flex.flex-col.p-4:nth-of-type(2)",
   "testId": null,
-  "path": "body > div > div > main > div > div > main > section > div > div",
-  "outerHtml": "<div class=\"overflow-hidden grid gap-4 p-6\"><div class=\"flex items-center gap-2\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"none\" class=\"size-5 shrink-0\" aria-hidden=\"true\" data-slot=\"lucide-sparkles-figma\"><defs><linearGradient id=\"_r_7_\" x1=\"8\" y1=\"1.333\" x2=\"8\" y2=\"14.667\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#EC4899\"></stop><stop offset=\"1\" stop-color=\"#1D4ED8\"></stop></linearGradient></defs><path d=\"M13.3333 2V4.66667M14.6667 3.33333H12…",
+  "path": "body > div > div > main > div > div > main > div > div",
+  "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-primary/40\" aria-labelledby=\"hcp-athena-brief-heading\"><div class=\"overflow-hidden grid gap-3\"><div class=\"flex items-center justify-between gap-3\"><div><h2 id=\"hcp-athena-brief-heading\" class=\"text-base font-semibold text-foreground\">Athena Brief</h2><p class=\"text-sm text-muted-foreground\">At-a-glance insights</p></div><span data-slot=\"badg…",
   "rect": {
-    "x": 299,
-    "y": 154,
-    "width": 1278,
-    "height": 108
+    "x": 298,
+    "y": 295,
+    "width": 1280,
+    "height": 178
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T18:53:16.423Z",
-  "reactComponent": "CardBody",
+  "pickedAt": "2026-12-17T19:19:13.121Z",
+  "reactComponent": "Card",
   "reactComponentChain": [
-    "CardBody",
     "Card",
+    "IndividualHcpInsights",
     "HcpProfilePage",
     "SegmentViewNode",
     "InnerLayoutRouter",
@@ -52,16 +56,17 @@
     "RootErrorBoundary",
     "AppRouter",
     "ServerRoot",
-    "Root"
+    "Root",
+    "CardBody"
   ],
   "reactSourceChain": [
     {
-      "component": "CardBody",
+      "component": "Card",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "Card",
+      "component": "IndividualHcpInsights",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -204,20 +209,25 @@
       "component": "Root",
       "sourceFile": null,
       "sourceLine": null
+    },
+    {
+      "component": "CardBody",
+      "sourceFile": null,
+      "sourceLine": null
     }
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "CardBody",
+  "exactNodeOwner": "Card",
   "exactComponentChain": [
     {
-      "component": "CardBody",
+      "component": "Card",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "HcpProfilePage",
+      "callsiteOwner": "IndividualHcpInsights",
       "isHostRoot": true
     },
     {
-      "component": "Card",
+      "component": "IndividualHcpInsights",
       "callsiteFile": null,
       "callsiteLine": null,
       "callsiteOwner": "HcpProfilePage",
@@ -554,23 +564,18 @@
     }
   ],
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 512,
+  "sourceLine": 533,
+  "dataAttributes": {
+    "data-slot": "card"
+  },
   "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
-  "ownerComponent": "HcpProfilePage",
+  "ownerComponent": "IndividualHcpInsights",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 512,
+  "ownerSourceLine": 533,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [
-    {
-      "component": "CardBody",
-      "sourceFile": "src/components/zeta/cards/card.tsx",
-      "props": [
-        "children",
-        "className"
-      ]
-    },
     {
       "component": "Card",
       "sourceFile": "src/components/zeta/cards/card.tsx",
