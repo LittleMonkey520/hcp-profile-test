@@ -5,35 +5,27 @@
       "hasElementChildren": true,
       "id": null,
       "classes": [
-        "flex",
-        "flex-col",
-        "p-4",
-        "overflow-clip",
-        "rounded-[var(--radius-xl)]",
-        "bg-[hsl(var(--color-opacity-70))]",
-        "border",
-        "border-border"
+        "grid",
+        "min-w-0",
+        "gap-1"
       ],
-      "text": "Prescriptions 412 +11.9% Synthetic TRx · 12 months",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.p-4",
+      "text": "Segment selection Cardiology Priority HCPs",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.flex.max-w-full.flex-col:nth-of-type(1) > div.grid.w-full.gap-3:nth-of-type(3) > div.grid.min-w-0.gap-1:nth-of-type(1)",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > div > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-2\"><div class=\"flex min-w-0 flex-col gap-2\"><div class=\"flex min-w-0 items-end justify-between gap-3\"><div class=\"min-w-0\"><div class=\"truncate text-xs leading-4 text-muted-foreground\">Prescriptions</div><div class=\"mt-1 flex items-baseline gap-1\"><span class=\"text-2xl font-semibold leading-7 tabul…",
+      "path": "body > div > div > main > div > div > main > div > div > div",
+      "outerHtml": "<div class=\"grid min-w-0 gap-1\"><span class=\"text-xs font-medium text-muted-foreground\">Segment selection</span><button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" data-slot=\"button\" data-variant=\"outline\" data-size=\"default\" class=\"group/button inline-flex shrink-0 items-center rounded-md border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-vis…",
       "rect": {
-        "x": 622,
-        "y": 331,
-        "width": 308,
-        "height": 110
+        "x": 298,
+        "y": 81,
+        "width": 419,
+        "height": 56
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T20:11:45.439Z",
-      "reactComponent": "Card",
+      "pickedAt": "2026-12-17T20:15:35.441Z",
+      "reactComponent": "AudiencePicker",
       "reactComponentChain": [
-        "Card",
-        "OlympusPackageBoundary",
-        "PackageChartBoundary",
-        "HcpStatisticCard",
-        "IndividualHcpInsights",
+        "AudiencePicker",
+        "ActionBar",
         "HcpProfilePage",
         "SegmentViewNode",
         "InnerLayoutRouter",
@@ -61,32 +53,16 @@
         "RootErrorBoundary",
         "AppRouter",
         "ServerRoot",
-        "Root",
-        "CardBody"
+        "Root"
       ],
       "reactSourceChain": [
         {
-          "component": "Card",
+          "component": "AudiencePicker",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "OlympusPackageBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "PackageChartBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "HcpStatisticCard",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "IndividualHcpInsights",
+          "component": "ActionBar",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -229,46 +205,20 @@
           "component": "Root",
           "sourceFile": null,
           "sourceLine": null
-        },
-        {
-          "component": "CardBody",
-          "sourceFile": null,
-          "sourceLine": null
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Card",
+      "exactNodeOwner": "AudiencePicker",
       "exactComponentChain": [
         {
-          "component": "Card",
+          "component": "AudiencePicker",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "HcpStatisticCard",
+          "callsiteOwner": "HcpProfilePage",
           "isHostRoot": true
         },
         {
-          "component": "OlympusPackageBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "PackageChartBoundary",
-          "isHostRoot": false
-        },
-        {
-          "component": "PackageChartBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "HcpStatisticCard",
-          "isHostRoot": false
-        },
-        {
-          "component": "HcpStatisticCard",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "IndividualHcpInsights",
-          "isHostRoot": false
-        },
-        {
-          "component": "IndividualHcpInsights",
+          "component": "ActionBar",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "HcpProfilePage",
@@ -605,25 +555,88 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 63,
-      "dataAttributes": {
-        "data-slot": "card"
-      },
+      "sourceLine": 211,
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "PackageChartBoundary",
+      "ownerComponent": "AudiencePicker",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 63,
+      "ownerSourceLine": 211,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Card",
-          "sourceFile": "src/components/zeta/cards/card.tsx",
+          "component": "ActionBar",
+          "sourceFile": "src/components/zeta/buttons/action-bar.tsx",
           "props": [
-            "children",
-            "className"
-          ]
+            "types",
+            "defaultTypes",
+            "variant",
+            "onTypesChange",
+            "view",
+            "defaultView",
+            "onViewChange",
+            "filters",
+            "defaultFilters",
+            "onFiltersChange",
+            "onAddFilter",
+            "onRemoveFilter",
+            "onClearFilters",
+            "searchValue",
+            "defaultSearchValue",
+            "onSearchValueChange",
+            "searchPlaceholder",
+            "onCreate",
+            "tabs",
+            "tabsProps",
+            "separator",
+            "separatorProps",
+            "button",
+            "buttonProps",
+            "buttonGroup",
+            "buttonGroupProps",
+            "button2",
+            "button2Props",
+            "actions",
+            "slot",
+            "slot2",
+            "slot3",
+            "children"
+          ],
+          "propConstraints": {
+            "types": {
+              "allowedValues": [
+                "Default",
+                "Filter applied",
+                "Search"
+              ]
+            },
+            "defaultTypes": {
+              "allowedValues": [
+                "Default",
+                "Filter applied",
+                "Search"
+              ],
+              "defaultValue": "Default"
+            },
+            "variant": {
+              "allowedValues": [
+                "Action Bar"
+              ]
+            },
+            "view": {
+              "allowedValues": [
+                "table",
+                "grid"
+              ]
+            },
+            "defaultView": {
+              "allowedValues": [
+                "table",
+                "grid"
+              ],
+              "defaultValue": "table"
+            }
+          }
         },
         {
           "component": "Layout",
@@ -800,11 +813,42 @@
         }
       ],
       "configurableProps": [
-        "children",
-        "className"
+        "types",
+        "defaultTypes",
+        "variant",
+        "onTypesChange",
+        "view",
+        "defaultView",
+        "onViewChange",
+        "filters",
+        "defaultFilters",
+        "onFiltersChange",
+        "onAddFilter",
+        "onRemoveFilter",
+        "onClearFilters",
+        "searchValue",
+        "defaultSearchValue",
+        "onSearchValueChange",
+        "searchPlaceholder",
+        "onCreate",
+        "tabs",
+        "tabsProps",
+        "separator",
+        "separatorProps",
+        "button",
+        "buttonProps",
+        "buttonGroup",
+        "buttonGroupProps",
+        "button2",
+        "button2Props",
+        "actions",
+        "slot",
+        "slot2",
+        "slot3",
+        "children"
       ],
-      "catalogFile": "src/components/zeta/cards/card.tsx",
-      "catalogImport": "@/components/zeta/cards/card",
+      "catalogFile": "src/components/zeta/buttons/action-bar.tsx",
+      "catalogImport": "@/components/zeta/buttons/action-bar",
       "editPolicy": "editable"
     },
     {
@@ -812,35 +856,25 @@
       "hasElementChildren": true,
       "id": null,
       "classes": [
-        "flex",
-        "flex-col",
-        "p-4",
-        "overflow-clip",
-        "rounded-[var(--radius-xl)]",
-        "bg-[hsl(var(--color-opacity-70))]",
-        "border",
-        "border-border"
+        "grid",
+        "gap-1"
       ],
-      "text": "Diagnosis events 538 +8.4% Synthetic Dx · 12 months",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.block.w-full:nth-of-type(3) > div.flex.flex-col.p-4",
+      "text": "Decile selection All deciles",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.flex.max-w-full.flex-col:nth-of-type(1) > div.grid.w-full.gap-3:nth-of-type(3) > div.grid.gap-1:nth-of-type(2)",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > div > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-2\"><div class=\"flex min-w-0 flex-col gap-2\"><div class=\"flex min-w-0 items-end justify-between gap-3\"><div class=\"min-w-0\"><div class=\"truncate text-xs leading-4 text-muted-foreground\">Diagnosis events</div><div class=\"mt-1 flex items-baseline gap-1\"><span class=\"text-2xl font-semibold leading-7 ta…",
+      "path": "body > div > div > main > div > div > main > div > div > div",
+      "outerHtml": "<div class=\"grid gap-1\"><span class=\"text-xs font-medium text-muted-foreground\">Decile selection</span><button data-slot=\"button\" data-variant=\"outline\" data-size=\"default\" class=\"group/button inline-flex shrink-0 items-center rounded-md border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-n…",
       "rect": {
-        "x": 946,
-        "y": 331,
-        "width": 308,
-        "height": 110
+        "x": 729,
+        "y": 81,
+        "width": 419,
+        "height": 56
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T20:11:45.439Z",
-      "reactComponent": "Card",
+      "pickedAt": "2026-12-17T20:15:35.442Z",
+      "reactComponent": "ActionBar",
       "reactComponentChain": [
-        "Card",
-        "OlympusPackageBoundary",
-        "PackageChartBoundary",
-        "HcpStatisticCard",
-        "IndividualHcpInsights",
+        "ActionBar",
         "HcpProfilePage",
         "SegmentViewNode",
         "InnerLayoutRouter",
@@ -868,32 +902,11 @@
         "RootErrorBoundary",
         "AppRouter",
         "ServerRoot",
-        "Root",
-        "CardBody"
+        "Root"
       ],
       "reactSourceChain": [
         {
-          "component": "Card",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "OlympusPackageBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "PackageChartBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "HcpStatisticCard",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "IndividualHcpInsights",
+          "component": "ActionBar",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -1036,46 +1049,13 @@
           "component": "Root",
           "sourceFile": null,
           "sourceLine": null
-        },
-        {
-          "component": "CardBody",
-          "sourceFile": null,
-          "sourceLine": null
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Card",
+      "exactNodeOwner": "HcpProfilePage",
       "exactComponentChain": [
         {
-          "component": "Card",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "HcpStatisticCard",
-          "isHostRoot": true
-        },
-        {
-          "component": "OlympusPackageBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "PackageChartBoundary",
-          "isHostRoot": false
-        },
-        {
-          "component": "PackageChartBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "HcpStatisticCard",
-          "isHostRoot": false
-        },
-        {
-          "component": "HcpStatisticCard",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "IndividualHcpInsights",
-          "isHostRoot": false
-        },
-        {
-          "component": "IndividualHcpInsights",
+          "component": "ActionBar",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "HcpProfilePage",
@@ -1412,25 +1392,88 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 63,
-      "dataAttributes": {
-        "data-slot": "card"
-      },
+      "sourceLine": 662,
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "PackageChartBoundary",
+      "ownerComponent": "HcpProfilePage",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 63,
+      "ownerSourceLine": 662,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Card",
-          "sourceFile": "src/components/zeta/cards/card.tsx",
+          "component": "ActionBar",
+          "sourceFile": "src/components/zeta/buttons/action-bar.tsx",
           "props": [
-            "children",
-            "className"
-          ]
+            "types",
+            "defaultTypes",
+            "variant",
+            "onTypesChange",
+            "view",
+            "defaultView",
+            "onViewChange",
+            "filters",
+            "defaultFilters",
+            "onFiltersChange",
+            "onAddFilter",
+            "onRemoveFilter",
+            "onClearFilters",
+            "searchValue",
+            "defaultSearchValue",
+            "onSearchValueChange",
+            "searchPlaceholder",
+            "onCreate",
+            "tabs",
+            "tabsProps",
+            "separator",
+            "separatorProps",
+            "button",
+            "buttonProps",
+            "buttonGroup",
+            "buttonGroupProps",
+            "button2",
+            "button2Props",
+            "actions",
+            "slot",
+            "slot2",
+            "slot3",
+            "children"
+          ],
+          "propConstraints": {
+            "types": {
+              "allowedValues": [
+                "Default",
+                "Filter applied",
+                "Search"
+              ]
+            },
+            "defaultTypes": {
+              "allowedValues": [
+                "Default",
+                "Filter applied",
+                "Search"
+              ],
+              "defaultValue": "Default"
+            },
+            "variant": {
+              "allowedValues": [
+                "Action Bar"
+              ]
+            },
+            "view": {
+              "allowedValues": [
+                "table",
+                "grid"
+              ]
+            },
+            "defaultView": {
+              "allowedValues": [
+                "table",
+                "grid"
+              ],
+              "defaultValue": "table"
+            }
+          }
         },
         {
           "component": "Layout",
@@ -1607,11 +1650,42 @@
         }
       ],
       "configurableProps": [
-        "children",
-        "className"
+        "types",
+        "defaultTypes",
+        "variant",
+        "onTypesChange",
+        "view",
+        "defaultView",
+        "onViewChange",
+        "filters",
+        "defaultFilters",
+        "onFiltersChange",
+        "onAddFilter",
+        "onRemoveFilter",
+        "onClearFilters",
+        "searchValue",
+        "defaultSearchValue",
+        "onSearchValueChange",
+        "searchPlaceholder",
+        "onCreate",
+        "tabs",
+        "tabsProps",
+        "separator",
+        "separatorProps",
+        "button",
+        "buttonProps",
+        "buttonGroup",
+        "buttonGroupProps",
+        "button2",
+        "button2Props",
+        "actions",
+        "slot",
+        "slot2",
+        "slot3",
+        "children"
       ],
-      "catalogFile": "src/components/zeta/cards/card.tsx",
-      "catalogImport": "@/components/zeta/cards/card",
+      "catalogFile": "src/components/zeta/buttons/action-bar.tsx",
+      "catalogImport": "@/components/zeta/buttons/action-bar",
       "editPolicy": "editable"
     },
     {
@@ -1619,35 +1693,26 @@
       "hasElementChildren": true,
       "id": null,
       "classes": [
-        "flex",
-        "flex-col",
-        "p-4",
-        "overflow-clip",
-        "rounded-[var(--radius-xl)]",
-        "bg-[hsl(var(--color-opacity-70))]",
-        "border",
-        "border-border"
+        "grid",
+        "gap-1"
       ],
-      "text": "Procedure events 186 +6.7% Synthetic Px · 12 months",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.grid.gap-8:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-4:nth-of-type(3) > div.block.w-full:nth-of-type(4) > div.flex.flex-col.p-4",
+      "text": "Individual HCP Dr. Maya Chen",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.flex.max-w-full.flex-col:nth-of-type(1) > div.grid.w-full.gap-3:nth-of-type(3) > div.grid.gap-1:nth-of-type(3)",
       "testId": null,
-      "path": "body > div > div > main > div > div > main > div > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"overflow-hidden grid gap-2\"><div class=\"flex min-w-0 flex-col gap-2\"><div class=\"flex min-w-0 items-end justify-between gap-3\"><div class=\"min-w-0\"><div class=\"truncate text-xs leading-4 text-muted-foreground\">Procedure events</div><div class=\"mt-1 flex items-baseline gap-1\"><span class=\"text-2xl font-semibold leading-7 ta…",
+      "path": "body > div > div > main > div > div > main > div > div > div",
+      "outerHtml": "<div class=\"grid gap-1\"><span class=\"text-xs font-medium text-muted-foreground\">Individual HCP</span><button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" data-slot=\"button\" data-variant=\"outline\" data-size=\"default\" class=\"group/button inline-flex shrink-0 items-center rounded-md border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:rin…",
       "rect": {
-        "x": 1270,
-        "y": 331,
-        "width": 308,
-        "height": 110
+        "x": 1160,
+        "y": 81,
+        "width": 419,
+        "height": 56
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T20:11:45.440Z",
-      "reactComponent": "Card",
+      "pickedAt": "2026-12-17T20:15:35.442Z",
+      "reactComponent": "IndividualHcpPicker",
       "reactComponentChain": [
-        "Card",
-        "OlympusPackageBoundary",
-        "PackageChartBoundary",
-        "HcpStatisticCard",
-        "IndividualHcpInsights",
+        "IndividualHcpPicker",
+        "ActionBar",
         "HcpProfilePage",
         "SegmentViewNode",
         "InnerLayoutRouter",
@@ -1675,32 +1740,16 @@
         "RootErrorBoundary",
         "AppRouter",
         "ServerRoot",
-        "Root",
-        "CardBody"
+        "Root"
       ],
       "reactSourceChain": [
         {
-          "component": "Card",
+          "component": "IndividualHcpPicker",
           "sourceFile": null,
           "sourceLine": null
         },
         {
-          "component": "OlympusPackageBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "PackageChartBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "HcpStatisticCard",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "IndividualHcpInsights",
+          "component": "ActionBar",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -1843,46 +1892,20 @@
           "component": "Root",
           "sourceFile": null,
           "sourceLine": null
-        },
-        {
-          "component": "CardBody",
-          "sourceFile": null,
-          "sourceLine": null
         }
       ],
       "exactNodeSourceFile": null,
-      "exactNodeOwner": "Card",
+      "exactNodeOwner": "IndividualHcpPicker",
       "exactComponentChain": [
         {
-          "component": "Card",
+          "component": "IndividualHcpPicker",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "HcpStatisticCard",
+          "callsiteOwner": "HcpProfilePage",
           "isHostRoot": true
         },
         {
-          "component": "OlympusPackageBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "PackageChartBoundary",
-          "isHostRoot": false
-        },
-        {
-          "component": "PackageChartBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "HcpStatisticCard",
-          "isHostRoot": false
-        },
-        {
-          "component": "HcpStatisticCard",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "IndividualHcpInsights",
-          "isHostRoot": false
-        },
-        {
-          "component": "IndividualHcpInsights",
+          "component": "ActionBar",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "HcpProfilePage",
@@ -2219,25 +2242,88 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 63,
-      "dataAttributes": {
-        "data-slot": "card"
-      },
+      "sourceLine": 239,
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "PackageChartBoundary",
+      "ownerComponent": "IndividualHcpPicker",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 63,
+      "ownerSourceLine": 239,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
         {
-          "component": "Card",
-          "sourceFile": "src/components/zeta/cards/card.tsx",
+          "component": "ActionBar",
+          "sourceFile": "src/components/zeta/buttons/action-bar.tsx",
           "props": [
-            "children",
-            "className"
-          ]
+            "types",
+            "defaultTypes",
+            "variant",
+            "onTypesChange",
+            "view",
+            "defaultView",
+            "onViewChange",
+            "filters",
+            "defaultFilters",
+            "onFiltersChange",
+            "onAddFilter",
+            "onRemoveFilter",
+            "onClearFilters",
+            "searchValue",
+            "defaultSearchValue",
+            "onSearchValueChange",
+            "searchPlaceholder",
+            "onCreate",
+            "tabs",
+            "tabsProps",
+            "separator",
+            "separatorProps",
+            "button",
+            "buttonProps",
+            "buttonGroup",
+            "buttonGroupProps",
+            "button2",
+            "button2Props",
+            "actions",
+            "slot",
+            "slot2",
+            "slot3",
+            "children"
+          ],
+          "propConstraints": {
+            "types": {
+              "allowedValues": [
+                "Default",
+                "Filter applied",
+                "Search"
+              ]
+            },
+            "defaultTypes": {
+              "allowedValues": [
+                "Default",
+                "Filter applied",
+                "Search"
+              ],
+              "defaultValue": "Default"
+            },
+            "variant": {
+              "allowedValues": [
+                "Action Bar"
+              ]
+            },
+            "view": {
+              "allowedValues": [
+                "table",
+                "grid"
+              ]
+            },
+            "defaultView": {
+              "allowedValues": [
+                "table",
+                "grid"
+              ],
+              "defaultValue": "table"
+            }
+          }
         },
         {
           "component": "Layout",
@@ -2414,13 +2500,44 @@
         }
       ],
       "configurableProps": [
-        "children",
-        "className"
+        "types",
+        "defaultTypes",
+        "variant",
+        "onTypesChange",
+        "view",
+        "defaultView",
+        "onViewChange",
+        "filters",
+        "defaultFilters",
+        "onFiltersChange",
+        "onAddFilter",
+        "onRemoveFilter",
+        "onClearFilters",
+        "searchValue",
+        "defaultSearchValue",
+        "onSearchValueChange",
+        "searchPlaceholder",
+        "onCreate",
+        "tabs",
+        "tabsProps",
+        "separator",
+        "separatorProps",
+        "button",
+        "buttonProps",
+        "buttonGroup",
+        "buttonGroupProps",
+        "button2",
+        "button2Props",
+        "actions",
+        "slot",
+        "slot2",
+        "slot3",
+        "children"
       ],
-      "catalogFile": "src/components/zeta/cards/card.tsx",
-      "catalogImport": "@/components/zeta/cards/card",
+      "catalogFile": "src/components/zeta/buttons/action-bar.tsx",
+      "catalogImport": "@/components/zeta/buttons/action-bar",
       "editPolicy": "editable"
     }
   ],
-  "pickedAt": "2026-12-17T20:11:45.440Z"
+  "pickedAt": "2026-12-17T20:15:35.442Z"
 }
