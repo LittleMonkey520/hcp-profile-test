@@ -1,35 +1,41 @@
 {
-  "tag": "div",
+  "tag": "footer",
   "hasElementChildren": true,
   "id": null,
   "classes": [
-    "overflow-hidden",
     "flex",
-    "flex-wrap",
-    "items-center",
+    "items-start",
     "gap-2",
-    "px-4",
+    "border-t",
+    "border-border",
+    "bg-muted/40",
+    "px-5",
     "py-3",
     "text-xs",
+    "leading-[18px]",
     "text-muted-foreground"
   ],
-  "text": "Workbook reference sample The cards below show fixed sample measures from the reference; audience and clinical filters do not change these values.",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(4) > div.flex.flex-col.overflow-clip:nth-of-type(3) > div.overflow-hidden.flex.flex-wrap",
+  "text": "The New York Times leads the sample transaction set at 4,274 customers.",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(4) > div.grid.items-stretch.gap-4:nth-of-type(3) > div.block.w-full.h-full:nth-of-type(1) > div.flex.flex-col.overflow-clip > footer.flex.items-start.gap-2",
   "testId": null,
-  "path": "section#blue-jean-moments > div > div",
-  "outerHtml": "<div class=\"overflow-hidden flex flex-wrap items-center gap-2 px-4 py-3 text-xs text-muted-foreground\"><strong class=\"font-semibold text-info\">Workbook reference sample</strong><span>The cards below show fixed sample measures from the reference; audience and clinical filters do not change these values.</span></div>",
+  "path": "section#blue-jean-moments > div > div > div > footer",
+  "outerHtml": "<footer class=\"flex items-start gap-2 border-t border-border bg-muted/40 px-5 py-3 text-xs leading-[18px] text-muted-foreground\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"url(#oc-ai-_r_12_)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sparkles lucide-stars shrink-0 mt-0.5 size-3.5\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5…",
   "rect": {
     "x": 299,
-    "y": 611,
-    "width": 1278,
-    "height": 40
+    "y": 601,
+    "width": 630,
+    "height": 43
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-17T17:45:19.496Z",
-  "reactComponent": "CardBody",
+  "pickedAt": "2026-12-17T18:29:38.625Z",
+  "reactComponent": "CardNote",
   "reactComponentChain": [
-    "CardBody",
+    "CardNote",
     "Card",
+    "CardShell",
+    "ChartCard",
+    "OlympusPackageBoundary",
+    "PackageChartBoundary",
     "BlueJeanMoments",
     "AllInsights",
     "HcpProfilePage",
@@ -63,12 +69,32 @@
   ],
   "reactSourceChain": [
     {
-      "component": "CardBody",
+      "component": "CardNote",
       "sourceFile": null,
       "sourceLine": null
     },
     {
       "component": "Card",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "CardShell",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "ChartCard",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "OlympusPackageBoundary",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "PackageChartBoundary",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -224,17 +250,45 @@
     }
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "CardBody",
+  "exactNodeOwner": "CardNote",
   "exactComponentChain": [
     {
-      "component": "CardBody",
+      "component": "CardNote",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "BlueJeanMoments",
+      "callsiteOwner": "ChartCard",
       "isHostRoot": true
     },
     {
       "component": "Card",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "CardShell",
+      "isHostRoot": false
+    },
+    {
+      "component": "CardShell",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "ChartCard",
+      "isHostRoot": false
+    },
+    {
+      "component": "ChartCard",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "BlueJeanMoments",
+      "isHostRoot": false
+    },
+    {
+      "component": "OlympusPackageBoundary",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "PackageChartBoundary",
+      "isHostRoot": false
+    },
+    {
+      "component": "PackageChartBoundary",
       "callsiteFile": null,
       "callsiteLine": null,
       "callsiteOwner": "BlueJeanMoments",
@@ -585,23 +639,15 @@
     }
   ],
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 448,
+  "sourceLine": 51,
   "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
-  "ownerComponent": "BlueJeanMoments",
+  "ownerComponent": "PackageChartBoundary",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 448,
+  "ownerSourceLine": 51,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "unknown",
   "componentApiChain": [
-    {
-      "component": "CardBody",
-      "sourceFile": "src/components/zeta/cards/card.tsx",
-      "props": [
-        "children",
-        "className"
-      ]
-    },
     {
       "component": "Card",
       "sourceFile": "src/components/zeta/cards/card.tsx",
@@ -665,123 +711,6 @@
           ]
         }
       }
-    },
-    {
-      "component": "LayoutDefault",
-      "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
-      "props": []
-    },
-    {
-      "component": "AppShell",
-      "sourceFile": "src/components/zeta/layouts/appshell.tsx",
-      "props": [
-        "sidebar",
-        "sidebarProps",
-        "layout",
-        "layoutProps",
-        "navItems",
-        "activeNavId",
-        "onNavChange",
-        "collapsed",
-        "collaspse",
-        "onCollapsedChange",
-        "brand",
-        "header",
-        "headerTitle",
-        "headerProps",
-        "children",
-        "className"
-      ],
-      "propConstraints": {
-        "navItems": {
-          "allowedValues": [
-            "items"
-          ]
-        },
-        "activeNavId": {
-          "allowedValues": [
-            "active"
-          ]
-        },
-        "onNavChange": {
-          "allowedValues": [
-            "onActiveChange"
-          ]
-        },
-        "collapsed": {
-          "allowedValues": [
-            "collapsed"
-          ]
-        },
-        "collaspse": {
-          "allowedValues": [
-            "collaspse"
-          ]
-        },
-        "onCollapsedChange": {
-          "allowedValues": [
-            "onCollapsedChange"
-          ]
-        },
-        "brand": {
-          "allowedValues": [
-            "brand"
-          ]
-        },
-        "headerProps": {
-          "allowedValues": [
-            "pageHeaderProps"
-          ]
-        }
-      }
-    },
-    {
-      "component": "ZmpStarterShell",
-      "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
-      "props": [
-        "title",
-        "children",
-        "layoutProps",
-        "navItems",
-        "initialActiveNavId",
-        "onNavChange",
-        "collapsed",
-        "onCollapsedChange",
-        "account",
-        "onAccountSelect"
-      ],
-      "propConstraints": {
-        "layoutProps": {
-          "allowedValues": [
-            "layoutProps"
-          ]
-        },
-        "navItems": {
-          "allowedValues": [
-            "navItems"
-          ]
-        },
-        "initialActiveNavId": {
-          "allowedValues": [
-            "activeNavId"
-          ]
-        },
-        "onNavChange": {
-          "allowedValues": [
-            "onNavChange"
-          ]
-        },
-        "onCollapsedChange": {
-          "allowedValues": [
-            "onCollapsedChange"
-          ]
-        },
-        "onAccountSelect": {
-          "allowedValues": [
-            "onAccountSelect"
-          ]
-        }
-      }
     }
   ],
   "configurableProps": [
@@ -790,5 +719,7 @@
   ],
   "catalogFile": "src/components/zeta/cards/card.tsx",
   "catalogImport": "@/components/zeta/cards/card",
+  "textSourceFile": "src/components/features/hcp-profile-page.tsx",
+  "textSourceLine": 465,
   "editPolicy": "editable"
 }
