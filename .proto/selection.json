@@ -7,39 +7,30 @@
       "classes": [
         "flex",
         "flex-col",
+        "p-4",
         "overflow-clip",
         "rounded-[var(--radius-xl)]",
+        "bg-[hsl(var(--color-opacity-70))]",
         "border",
-        "border-border",
-        "bg-[var(--color-opacity-70)]",
-        "group/card",
-        "relative",
-        "isolate",
-        "w-full",
-        "gap-0",
-        "p-0"
+        "border-border"
       ],
-      "text": "NRx · New to brand Example weekly trend · 12 months 0 10 20 30 40 50 W1 W3 W5 W7 W9 W11",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(3) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip",
+      "text": "Payer mix Illustrative claim share by insurance company 100 percent Meridian Health 45 45% Harbor Health 30 30% Summit Health 15 15% Other / unknown 10 10%",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(4) > div.flex.flex-col.p-4:nth-of-type(1)",
       "testId": null,
-      "path": "section#prescribing-behavior-trends > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0\" style=\"--oc-pointer-x: 2.984375px; --oc-pointer-y: 86.37109375px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-pointer-y, 50%)…",
+      "path": "section#prescribing-behavior-trends > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"flex items-start gap-3 px-4 py-3\"><div class=\"min-w-0 flex-1\"><p class=\"text-base font-medium leading-6 text-foreground\">Payer mix</p><p class=\"text-sm leading-5 text-muted-foreground\">Illustrative claim share by insurance company</p></div></div><div class=\"overflow-hidden px-4 pb-4\"><div data-olympus-package=\"\" data-brand…",
       "rect": {
-        "x": 946,
-        "y": 291,
+        "x": 298,
+        "y": 16,
         "width": 632,
-        "height": 300
+        "height": 342
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T15:39:33.698Z",
+      "pickedAt": "2026-12-17T15:44:48.413Z",
       "reactComponent": "Card",
       "reactComponentChain": [
         "Card",
-        "CardShell",
-        "ChartCard",
-        "OlympusPackageBoundary",
-        "PackageChartBoundary",
-        "TrendCard",
+        "DonutCard",
         "MarketingInsights",
         "AllInsights",
         "HcpProfilePage",
@@ -69,7 +60,8 @@
         "RootErrorBoundary",
         "AppRouter",
         "ServerRoot",
-        "Root"
+        "Root",
+        "CardHeader"
       ],
       "reactSourceChain": [
         {
@@ -78,27 +70,7 @@
           "sourceLine": null
         },
         {
-          "component": "CardShell",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "ChartCard",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "OlympusPackageBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "PackageChartBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "TrendCard",
+          "component": "DonutCard",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -251,6 +223,11 @@
           "component": "Root",
           "sourceFile": null,
           "sourceLine": null
+        },
+        {
+          "component": "CardHeader",
+          "sourceFile": null,
+          "sourceLine": null
         }
       ],
       "exactNodeSourceFile": null,
@@ -260,43 +237,15 @@
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "CardShell",
+          "callsiteOwner": "DonutCard",
           "isHostRoot": true
         },
         {
-          "component": "CardShell",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "ChartCard",
-          "isHostRoot": true
-        },
-        {
-          "component": "ChartCard",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "TrendCard",
-          "isHostRoot": true
-        },
-        {
-          "component": "OlympusPackageBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "PackageChartBoundary",
-          "isHostRoot": false
-        },
-        {
-          "component": "PackageChartBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "TrendCard",
-          "isHostRoot": false
-        },
-        {
-          "component": "TrendCard",
+          "component": "DonutCard",
           "callsiteFile": null,
           "callsiteLine": null,
           "callsiteOwner": "MarketingInsights",
-          "isHostRoot": false
+          "isHostRoot": true
         },
         {
           "component": "MarketingInsights",
@@ -643,15 +592,15 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 49,
+      "sourceLine": 196,
       "dataAttributes": {
         "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "PackageChartBoundary",
+      "ownerComponent": "DonutCard",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 49,
+      "ownerSourceLine": 196,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
@@ -715,6 +664,123 @@
               "allowedValues": [
                 "className",
                 "actions"
+              ]
+            }
+          }
+        },
+        {
+          "component": "LayoutDefault",
+          "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+          "props": []
+        },
+        {
+          "component": "AppShell",
+          "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+          "props": [
+            "sidebar",
+            "sidebarProps",
+            "layout",
+            "layoutProps",
+            "navItems",
+            "activeNavId",
+            "onNavChange",
+            "collapsed",
+            "collaspse",
+            "onCollapsedChange",
+            "brand",
+            "header",
+            "headerTitle",
+            "headerProps",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "navItems": {
+              "allowedValues": [
+                "items"
+              ]
+            },
+            "activeNavId": {
+              "allowedValues": [
+                "active"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onActiveChange"
+              ]
+            },
+            "collapsed": {
+              "allowedValues": [
+                "collapsed"
+              ]
+            },
+            "collaspse": {
+              "allowedValues": [
+                "collaspse"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "brand": {
+              "allowedValues": [
+                "brand"
+              ]
+            },
+            "headerProps": {
+              "allowedValues": [
+                "pageHeaderProps"
+              ]
+            }
+          }
+        },
+        {
+          "component": "ZmpStarterShell",
+          "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
+          "props": [
+            "title",
+            "children",
+            "layoutProps",
+            "navItems",
+            "initialActiveNavId",
+            "onNavChange",
+            "collapsed",
+            "onCollapsedChange",
+            "account",
+            "onAccountSelect"
+          ],
+          "propConstraints": {
+            "layoutProps": {
+              "allowedValues": [
+                "layoutProps"
+              ]
+            },
+            "navItems": {
+              "allowedValues": [
+                "navItems"
+              ]
+            },
+            "initialActiveNavId": {
+              "allowedValues": [
+                "activeNavId"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onNavChange"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "onAccountSelect": {
+              "allowedValues": [
+                "onAccountSelect"
               ]
             }
           }
@@ -735,39 +801,29 @@
       "classes": [
         "flex",
         "flex-col",
+        "p-4",
         "overflow-clip",
         "rounded-[var(--radius-xl)]",
+        "bg-[hsl(var(--color-opacity-70))]",
         "border",
-        "border-border",
-        "bg-[var(--color-opacity-70)]",
-        "group/card",
-        "relative",
-        "isolate",
-        "w-full",
-        "gap-0",
-        "p-0"
+        "border-border"
       ],
-      "text": "Competitive TRx Example weekly trend · 12 months 0 20 40 60 80 100 W1 W3 W5 W7 W9 W11",
-      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(3) > div.block.w-full:nth-of-type(1) > div.flex.flex-col.overflow-clip",
+      "text": "Brand loyalty Illustrative, mutually exclusive sample classifications Prescribe more 885 than other diabetes brands Switched 58 to Mounjaro after another therap",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(2) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(4) > div.flex.flex-col.p-4:nth-of-type(2)",
       "testId": null,
-      "path": "section#prescribing-behavior-trends > div > div > div",
-      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col overflow-clip rounded-[var(--radius-xl)] border border-border bg-[var(--color-opacity-70)] group/card relative isolate w-full gap-0 p-0\" style=\"--oc-pointer-x: 630.9609375px; --oc-pointer-y: 53.51953125px;\"><div aria-hidden=\"true\" class=\"pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity group-hover/card:opacity-100\" style=\"background: radial-gradient(280px circle at var(--oc-pointer-x, 50%) var(--oc-pointer-y, 5…",
+      "path": "section#prescribing-behavior-trends > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"flex items-start gap-3 px-4 py-3\"><div class=\"min-w-0 flex-1\"><p class=\"text-base font-medium leading-6 text-foreground\">Brand loyalty</p><p class=\"text-sm leading-5 text-muted-foreground\">Illustrative, mutually exclusive sample classifications</p></div></div><div class=\"overflow-hidden grid gap-3 px-4 pb-4 lg:grid-cols-3\"…",
       "rect": {
-        "x": 298,
-        "y": 291,
+        "x": 946,
+        "y": 16,
         "width": 632,
-        "height": 300
+        "height": 342
       },
       "url": "http://127.0.0.1:3000/",
-      "pickedAt": "2026-12-17T15:39:33.699Z",
+      "pickedAt": "2026-12-17T15:44:48.414Z",
       "reactComponent": "Card",
       "reactComponentChain": [
         "Card",
-        "CardShell",
-        "ChartCard",
-        "OlympusPackageBoundary",
-        "PackageChartBoundary",
-        "TrendCard",
         "MarketingInsights",
         "AllInsights",
         "HcpProfilePage",
@@ -797,36 +853,12 @@
         "RootErrorBoundary",
         "AppRouter",
         "ServerRoot",
-        "Root"
+        "Root",
+        "CardHeader"
       ],
       "reactSourceChain": [
         {
           "component": "Card",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "CardShell",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "ChartCard",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "OlympusPackageBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "PackageChartBoundary",
-          "sourceFile": null,
-          "sourceLine": null
-        },
-        {
-          "component": "TrendCard",
           "sourceFile": null,
           "sourceLine": null
         },
@@ -979,6 +1011,11 @@
           "component": "Root",
           "sourceFile": null,
           "sourceLine": null
+        },
+        {
+          "component": "CardHeader",
+          "sourceFile": null,
+          "sourceLine": null
         }
       ],
       "exactNodeSourceFile": null,
@@ -988,43 +1025,8 @@
           "component": "Card",
           "callsiteFile": null,
           "callsiteLine": null,
-          "callsiteOwner": "CardShell",
-          "isHostRoot": true
-        },
-        {
-          "component": "CardShell",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "ChartCard",
-          "isHostRoot": true
-        },
-        {
-          "component": "ChartCard",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "TrendCard",
-          "isHostRoot": true
-        },
-        {
-          "component": "OlympusPackageBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "PackageChartBoundary",
-          "isHostRoot": false
-        },
-        {
-          "component": "PackageChartBoundary",
-          "callsiteFile": null,
-          "callsiteLine": null,
-          "callsiteOwner": "TrendCard",
-          "isHostRoot": false
-        },
-        {
-          "component": "TrendCard",
-          "callsiteFile": null,
-          "callsiteLine": null,
           "callsiteOwner": "MarketingInsights",
-          "isHostRoot": false
+          "isHostRoot": true
         },
         {
           "component": "MarketingInsights",
@@ -1371,15 +1373,15 @@
         }
       ],
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 49,
+      "sourceLine": 366,
       "dataAttributes": {
         "data-slot": "card"
       },
       "isDesignSystemSource": false,
       "textEditPolicy": "freeform",
-      "ownerComponent": "PackageChartBoundary",
+      "ownerComponent": "MarketingInsights",
       "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-      "ownerSourceLine": 49,
+      "ownerSourceLine": 366,
       "componentBoundaryHasDesignSystem": true,
       "componentBoundary": "unknown",
       "componentApiChain": [
@@ -1446,6 +1448,1711 @@
               ]
             }
           }
+        },
+        {
+          "component": "LayoutDefault",
+          "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+          "props": []
+        },
+        {
+          "component": "AppShell",
+          "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+          "props": [
+            "sidebar",
+            "sidebarProps",
+            "layout",
+            "layoutProps",
+            "navItems",
+            "activeNavId",
+            "onNavChange",
+            "collapsed",
+            "collaspse",
+            "onCollapsedChange",
+            "brand",
+            "header",
+            "headerTitle",
+            "headerProps",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "navItems": {
+              "allowedValues": [
+                "items"
+              ]
+            },
+            "activeNavId": {
+              "allowedValues": [
+                "active"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onActiveChange"
+              ]
+            },
+            "collapsed": {
+              "allowedValues": [
+                "collapsed"
+              ]
+            },
+            "collaspse": {
+              "allowedValues": [
+                "collaspse"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "brand": {
+              "allowedValues": [
+                "brand"
+              ]
+            },
+            "headerProps": {
+              "allowedValues": [
+                "pageHeaderProps"
+              ]
+            }
+          }
+        },
+        {
+          "component": "ZmpStarterShell",
+          "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
+          "props": [
+            "title",
+            "children",
+            "layoutProps",
+            "navItems",
+            "initialActiveNavId",
+            "onNavChange",
+            "collapsed",
+            "onCollapsedChange",
+            "account",
+            "onAccountSelect"
+          ],
+          "propConstraints": {
+            "layoutProps": {
+              "allowedValues": [
+                "layoutProps"
+              ]
+            },
+            "navItems": {
+              "allowedValues": [
+                "navItems"
+              ]
+            },
+            "initialActiveNavId": {
+              "allowedValues": [
+                "activeNavId"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onNavChange"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "onAccountSelect": {
+              "allowedValues": [
+                "onAccountSelect"
+              ]
+            }
+          }
+        }
+      ],
+      "configurableProps": [
+        "children",
+        "className"
+      ],
+      "catalogFile": "src/components/zeta/cards/card.tsx",
+      "catalogImport": "@/components/zeta/cards/card",
+      "editPolicy": "editable"
+    },
+    {
+      "tag": "div",
+      "hasElementChildren": true,
+      "id": null,
+      "classes": [
+        "flex",
+        "flex-col",
+        "p-4",
+        "overflow-clip",
+        "rounded-[var(--radius-xl)]",
+        "bg-[hsl(var(--color-opacity-70))]",
+        "border",
+        "border-border"
+      ],
+      "text": "Reading interests Content engagement Clinical news Cardiovascular Oncology Health policy Research Technology",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(3) > div.grid.gap-4.lg\\:grid-cols-2 > div.flex.flex-col.p-4:nth-of-type(1)",
+      "testId": null,
+      "path": "section#content-section > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"flex items-start gap-3 px-4 py-3\"><div class=\"min-w-0 flex-1\"><p class=\"text-base font-medium leading-6 text-foreground\">Reading interests</p><p class=\"text-sm leading-5 text-muted-foreground\">Content engagement</p></div></div><div class=\"overflow-hidden px-4 pb-4\"><div data-olympus-package=\"\" data-brand=\"zeta\" class=\"bloc…",
+      "rect": {
+        "x": 298,
+        "y": 434,
+        "width": 632,
+        "height": 310
+      },
+      "url": "http://127.0.0.1:3000/",
+      "pickedAt": "2026-12-17T15:44:48.414Z",
+      "reactComponent": "Card",
+      "reactComponentChain": [
+        "Card",
+        "ReportCard",
+        "ReportSection",
+        "AllInsights",
+        "HcpProfilePage",
+        "SegmentViewNode",
+        "InnerLayoutRouter",
+        "RedirectErrorBoundary",
+        "RedirectBoundary",
+        "HTTPAccessFallbackErrorBoundary",
+        "HTTPAccessFallbackBoundary",
+        "LoadingBoundary",
+        "ErrorBoundary",
+        "InnerScrollAndFocusHandler",
+        "ScrollAndFocusHandler",
+        "RenderFromTemplateContext",
+        "SegmentStateProvider",
+        "OuterLayoutRouter",
+        "Layout",
+        "LayoutDefault",
+        "AppShell",
+        "ZmpStarterShell",
+        "__next_root_layout_boundary__",
+        "DevRootHTTPAccessFallbackBoundary",
+        "AppDevOverlayErrorBoundary",
+        "HotReload",
+        "Router",
+        "ErrorBoundaryHandler",
+        "RootErrorBoundary",
+        "AppRouter",
+        "ServerRoot",
+        "Root",
+        "CardHeader"
+      ],
+      "reactSourceChain": [
+        {
+          "component": "Card",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ReportCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ReportSection",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AllInsights",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HcpProfilePage",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "SegmentViewNode",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "InnerLayoutRouter",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RedirectBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "LoadingBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "InnerScrollAndFocusHandler",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ScrollAndFocusHandler",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RenderFromTemplateContext",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "SegmentStateProvider",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "OuterLayoutRouter",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Layout",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "LayoutDefault",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AppShell",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ZmpStarterShell",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "__next_root_layout_boundary__",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "DevRootHTTPAccessFallbackBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AppDevOverlayErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HotReload",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Router",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ErrorBoundaryHandler",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RootErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AppRouter",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ServerRoot",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Root",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "CardHeader",
+          "sourceFile": null,
+          "sourceLine": null
+        }
+      ],
+      "exactNodeSourceFile": null,
+      "exactNodeOwner": "Card",
+      "exactComponentChain": [
+        {
+          "component": "Card",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ReportCard",
+          "isHostRoot": true
+        },
+        {
+          "component": "ReportCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ReportSection",
+          "isHostRoot": true
+        },
+        {
+          "component": "ReportSection",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AllInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "AllInsights",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HcpProfilePage",
+          "isHostRoot": false
+        },
+        {
+          "component": "HcpProfilePage",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentViewNode",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RedirectBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "LoadingBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ScrollAndFocusHandler",
+          "isHostRoot": false
+        },
+        {
+          "component": "ScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RenderFromTemplateContext",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentStateProvider",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "OuterLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "Layout",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "LayoutDefault",
+          "isHostRoot": false
+        },
+        {
+          "component": "LayoutDefault",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AppShell",
+          "isHostRoot": false
+        },
+        {
+          "component": "AppShell",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ZmpStarterShell",
+          "isHostRoot": false
+        },
+        {
+          "component": "ZmpStarterShell",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentViewNode",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RedirectBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "LoadingBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ScrollAndFocusHandler",
+          "isHostRoot": false
+        },
+        {
+          "component": "ScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RenderFromTemplateContext",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentStateProvider",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "OuterLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentViewNode",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "__next_root_layout_boundary__",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RedirectBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "DevRootHTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "DevRootHTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "AppDevOverlayErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HotReload",
+          "isHostRoot": false
+        },
+        {
+          "component": "HotReload",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "Router",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AppRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundaryHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ErrorBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RootErrorBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RootErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AppRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "AppRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ServerRoot",
+          "isHostRoot": false
+        },
+        {
+          "component": "ServerRoot",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "Root",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        }
+      ],
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 170,
+      "dataAttributes": {
+        "data-slot": "card"
+      },
+      "isDesignSystemSource": false,
+      "textEditPolicy": "freeform",
+      "ownerComponent": "ReportCard",
+      "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
+      "ownerSourceLine": 170,
+      "componentBoundaryHasDesignSystem": true,
+      "componentBoundary": "unknown",
+      "componentApiChain": [
+        {
+          "component": "Card",
+          "sourceFile": "src/components/zeta/cards/card.tsx",
+          "props": [
+            "children",
+            "className"
+          ]
+        },
+        {
+          "component": "Layout",
+          "sourceFile": "src/components/zeta/layouts/layout.tsx",
+          "props": [
+            "layoutType",
+            "pageHeader",
+            "pageHeaderProps",
+            "header",
+            "alert",
+            "showHero",
+            "hero",
+            "heroProps",
+            "tabs",
+            "activeTabId",
+            "onTabChange",
+            "onTabClose",
+            "onAddTab",
+            "breadcrumb",
+            "contentHeader",
+            "showHeader",
+            "stepper",
+            "steps",
+            "footer",
+            "showMiniMap",
+            "miniMap",
+            "fab",
+            "starterIcon",
+            "starterTitle",
+            "starterDescription",
+            "starterPrimaryLabel",
+            "starterSecondaryLabel",
+            "onStarterPrimary",
+            "onStarterSecondary",
+            "illustration",
+            "canvasAssetSrc",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "layoutType": {
+              "allowedValues": [
+                "Default",
+                "Canvas",
+                "Stepper",
+                "Starter Page"
+              ],
+              "defaultValue": "Default"
+            },
+            "pageHeaderProps": {
+              "allowedValues": [
+                "className",
+                "actions"
+              ]
+            }
+          }
+        },
+        {
+          "component": "LayoutDefault",
+          "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+          "props": []
+        },
+        {
+          "component": "AppShell",
+          "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+          "props": [
+            "sidebar",
+            "sidebarProps",
+            "layout",
+            "layoutProps",
+            "navItems",
+            "activeNavId",
+            "onNavChange",
+            "collapsed",
+            "collaspse",
+            "onCollapsedChange",
+            "brand",
+            "header",
+            "headerTitle",
+            "headerProps",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "navItems": {
+              "allowedValues": [
+                "items"
+              ]
+            },
+            "activeNavId": {
+              "allowedValues": [
+                "active"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onActiveChange"
+              ]
+            },
+            "collapsed": {
+              "allowedValues": [
+                "collapsed"
+              ]
+            },
+            "collaspse": {
+              "allowedValues": [
+                "collaspse"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "brand": {
+              "allowedValues": [
+                "brand"
+              ]
+            },
+            "headerProps": {
+              "allowedValues": [
+                "pageHeaderProps"
+              ]
+            }
+          }
+        },
+        {
+          "component": "ZmpStarterShell",
+          "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
+          "props": [
+            "title",
+            "children",
+            "layoutProps",
+            "navItems",
+            "initialActiveNavId",
+            "onNavChange",
+            "collapsed",
+            "onCollapsedChange",
+            "account",
+            "onAccountSelect"
+          ],
+          "propConstraints": {
+            "layoutProps": {
+              "allowedValues": [
+                "layoutProps"
+              ]
+            },
+            "navItems": {
+              "allowedValues": [
+                "navItems"
+              ]
+            },
+            "initialActiveNavId": {
+              "allowedValues": [
+                "activeNavId"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onNavChange"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "onAccountSelect": {
+              "allowedValues": [
+                "onAccountSelect"
+              ]
+            }
+          }
+        }
+      ],
+      "configurableProps": [
+        "children",
+        "className"
+      ],
+      "catalogFile": "src/components/zeta/cards/card.tsx",
+      "catalogImport": "@/components/zeta/cards/card",
+      "editPolicy": "editable"
+    },
+    {
+      "tag": "div",
+      "hasElementChildren": true,
+      "id": null,
+      "classes": [
+        "flex",
+        "flex-col",
+        "p-4",
+        "overflow-clip",
+        "rounded-[var(--radius-xl)]",
+        "bg-[hsl(var(--color-opacity-70))]",
+        "border",
+        "border-border"
+      ],
+      "text": "TV interests Viewing signals News Sports Drama Documentary Business Comedy",
+      "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.grid.gap-8:nth-of-type(1) > section.grid.gap-4:nth-of-type(3) > div.grid.gap-4.lg\\:grid-cols-2 > div.flex.flex-col.p-4:nth-of-type(2)",
+      "testId": null,
+      "path": "section#content-section > div > div",
+      "outerHtml": "<div data-slot=\"card\" class=\"flex flex-col p-4 overflow-clip rounded-[var(--radius-xl)] bg-[hsl(var(--color-opacity-70))] border border-border\"><div class=\"flex items-start gap-3 px-4 py-3\"><div class=\"min-w-0 flex-1\"><p class=\"text-base font-medium leading-6 text-foreground\">TV interests</p><p class=\"text-sm leading-5 text-muted-foreground\">Viewing signals</p></div></div><div class=\"overflow-hidden px-4 pb-4\"><div data-olympus-package=\"\" data-brand=\"zeta\" class=\"block w-full…",
+      "rect": {
+        "x": 946,
+        "y": 434,
+        "width": 632,
+        "height": 310
+      },
+      "url": "http://127.0.0.1:3000/",
+      "pickedAt": "2026-12-17T15:44:48.414Z",
+      "reactComponent": "Card",
+      "reactComponentChain": [
+        "Card",
+        "ReportCard",
+        "ReportSection",
+        "AllInsights",
+        "HcpProfilePage",
+        "SegmentViewNode",
+        "InnerLayoutRouter",
+        "RedirectErrorBoundary",
+        "RedirectBoundary",
+        "HTTPAccessFallbackErrorBoundary",
+        "HTTPAccessFallbackBoundary",
+        "LoadingBoundary",
+        "ErrorBoundary",
+        "InnerScrollAndFocusHandler",
+        "ScrollAndFocusHandler",
+        "RenderFromTemplateContext",
+        "SegmentStateProvider",
+        "OuterLayoutRouter",
+        "Layout",
+        "LayoutDefault",
+        "AppShell",
+        "ZmpStarterShell",
+        "__next_root_layout_boundary__",
+        "DevRootHTTPAccessFallbackBoundary",
+        "AppDevOverlayErrorBoundary",
+        "HotReload",
+        "Router",
+        "ErrorBoundaryHandler",
+        "RootErrorBoundary",
+        "AppRouter",
+        "ServerRoot",
+        "Root",
+        "CardHeader"
+      ],
+      "reactSourceChain": [
+        {
+          "component": "Card",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ReportCard",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ReportSection",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AllInsights",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HcpProfilePage",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "SegmentViewNode",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "InnerLayoutRouter",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RedirectBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "LoadingBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "InnerScrollAndFocusHandler",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ScrollAndFocusHandler",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RenderFromTemplateContext",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "SegmentStateProvider",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "OuterLayoutRouter",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Layout",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "LayoutDefault",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AppShell",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ZmpStarterShell",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "__next_root_layout_boundary__",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "DevRootHTTPAccessFallbackBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AppDevOverlayErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "HotReload",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Router",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ErrorBoundaryHandler",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "RootErrorBoundary",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "AppRouter",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "ServerRoot",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "Root",
+          "sourceFile": null,
+          "sourceLine": null
+        },
+        {
+          "component": "CardHeader",
+          "sourceFile": null,
+          "sourceLine": null
+        }
+      ],
+      "exactNodeSourceFile": null,
+      "exactNodeOwner": "Card",
+      "exactComponentChain": [
+        {
+          "component": "Card",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ReportCard",
+          "isHostRoot": true
+        },
+        {
+          "component": "ReportCard",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ReportSection",
+          "isHostRoot": true
+        },
+        {
+          "component": "ReportSection",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AllInsights",
+          "isHostRoot": false
+        },
+        {
+          "component": "AllInsights",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HcpProfilePage",
+          "isHostRoot": false
+        },
+        {
+          "component": "HcpProfilePage",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentViewNode",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RedirectBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "LoadingBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ScrollAndFocusHandler",
+          "isHostRoot": false
+        },
+        {
+          "component": "ScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RenderFromTemplateContext",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentStateProvider",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "OuterLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "Layout",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "LayoutDefault",
+          "isHostRoot": false
+        },
+        {
+          "component": "LayoutDefault",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AppShell",
+          "isHostRoot": false
+        },
+        {
+          "component": "AppShell",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ZmpStarterShell",
+          "isHostRoot": false
+        },
+        {
+          "component": "ZmpStarterShell",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentViewNode",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RedirectBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "LoadingBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "InnerScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ScrollAndFocusHandler",
+          "isHostRoot": false
+        },
+        {
+          "component": "ScrollAndFocusHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "RenderFromTemplateContext",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentStateProvider",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "OuterLayoutRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "OuterLayoutRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "SegmentViewNode",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "__next_root_layout_boundary__",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RedirectBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RedirectBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "HTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "DevRootHTTPAccessFallbackBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "DevRootHTTPAccessFallbackBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "AppDevOverlayErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "HotReload",
+          "isHostRoot": false
+        },
+        {
+          "component": "HotReload",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "Router",
+          "isHostRoot": false
+        },
+        {
+          "component": "Router",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AppRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundaryHandler",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ErrorBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "ErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "RootErrorBoundary",
+          "isHostRoot": false
+        },
+        {
+          "component": "RootErrorBoundary",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "AppRouter",
+          "isHostRoot": false
+        },
+        {
+          "component": "AppRouter",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": "ServerRoot",
+          "isHostRoot": false
+        },
+        {
+          "component": "ServerRoot",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        },
+        {
+          "component": "Root",
+          "callsiteFile": null,
+          "callsiteLine": null,
+          "callsiteOwner": null,
+          "isHostRoot": false
+        }
+      ],
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 170,
+      "dataAttributes": {
+        "data-slot": "card"
+      },
+      "isDesignSystemSource": false,
+      "textEditPolicy": "freeform",
+      "ownerComponent": "ReportCard",
+      "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
+      "ownerSourceLine": 170,
+      "componentBoundaryHasDesignSystem": true,
+      "componentBoundary": "unknown",
+      "componentApiChain": [
+        {
+          "component": "Card",
+          "sourceFile": "src/components/zeta/cards/card.tsx",
+          "props": [
+            "children",
+            "className"
+          ]
+        },
+        {
+          "component": "Layout",
+          "sourceFile": "src/components/zeta/layouts/layout.tsx",
+          "props": [
+            "layoutType",
+            "pageHeader",
+            "pageHeaderProps",
+            "header",
+            "alert",
+            "showHero",
+            "hero",
+            "heroProps",
+            "tabs",
+            "activeTabId",
+            "onTabChange",
+            "onTabClose",
+            "onAddTab",
+            "breadcrumb",
+            "contentHeader",
+            "showHeader",
+            "stepper",
+            "steps",
+            "footer",
+            "showMiniMap",
+            "miniMap",
+            "fab",
+            "starterIcon",
+            "starterTitle",
+            "starterDescription",
+            "starterPrimaryLabel",
+            "starterSecondaryLabel",
+            "onStarterPrimary",
+            "onStarterSecondary",
+            "illustration",
+            "canvasAssetSrc",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "layoutType": {
+              "allowedValues": [
+                "Default",
+                "Canvas",
+                "Stepper",
+                "Starter Page"
+              ],
+              "defaultValue": "Default"
+            },
+            "pageHeaderProps": {
+              "allowedValues": [
+                "className",
+                "actions"
+              ]
+            }
+          }
+        },
+        {
+          "component": "LayoutDefault",
+          "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+          "props": []
+        },
+        {
+          "component": "AppShell",
+          "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+          "props": [
+            "sidebar",
+            "sidebarProps",
+            "layout",
+            "layoutProps",
+            "navItems",
+            "activeNavId",
+            "onNavChange",
+            "collapsed",
+            "collaspse",
+            "onCollapsedChange",
+            "brand",
+            "header",
+            "headerTitle",
+            "headerProps",
+            "children",
+            "className"
+          ],
+          "propConstraints": {
+            "navItems": {
+              "allowedValues": [
+                "items"
+              ]
+            },
+            "activeNavId": {
+              "allowedValues": [
+                "active"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onActiveChange"
+              ]
+            },
+            "collapsed": {
+              "allowedValues": [
+                "collapsed"
+              ]
+            },
+            "collaspse": {
+              "allowedValues": [
+                "collaspse"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "brand": {
+              "allowedValues": [
+                "brand"
+              ]
+            },
+            "headerProps": {
+              "allowedValues": [
+                "pageHeaderProps"
+              ]
+            }
+          }
+        },
+        {
+          "component": "ZmpStarterShell",
+          "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
+          "props": [
+            "title",
+            "children",
+            "layoutProps",
+            "navItems",
+            "initialActiveNavId",
+            "onNavChange",
+            "collapsed",
+            "onCollapsedChange",
+            "account",
+            "onAccountSelect"
+          ],
+          "propConstraints": {
+            "layoutProps": {
+              "allowedValues": [
+                "layoutProps"
+              ]
+            },
+            "navItems": {
+              "allowedValues": [
+                "navItems"
+              ]
+            },
+            "initialActiveNavId": {
+              "allowedValues": [
+                "activeNavId"
+              ]
+            },
+            "onNavChange": {
+              "allowedValues": [
+                "onNavChange"
+              ]
+            },
+            "onCollapsedChange": {
+              "allowedValues": [
+                "onCollapsedChange"
+              ]
+            },
+            "onAccountSelect": {
+              "allowedValues": [
+                "onAccountSelect"
+              ]
+            }
+          }
         }
       ],
       "configurableProps": [
@@ -1457,5 +3164,5 @@
       "editPolicy": "editable"
     }
   ],
-  "pickedAt": "2026-12-17T15:39:33.699Z"
+  "pickedAt": "2026-12-17T15:44:48.414Z"
 }

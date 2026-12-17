@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown, MapPinned, PieChart as PieChartIcon, UsersRound } from "lucide-react"
+import { BadgePlus, ChevronDown, MapPinned, PieChart as PieChartIcon, TrendingUp, UsersRound } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -268,10 +268,17 @@ interface TrendCardProps {
 }
 
 function TrendCard({ title, description, series }: TrendCardProps) {
+  const Icon = series === "competitive" ? TrendingUp : BadgePlus
+  const insight = series === "competitive"
+    ? "Competitive TRx finished at 78, up 18% from 66 at the start of the 12-week period."
+    : "New-to-brand Rx finished at 42, up 35% from 31 at the start of the 12-week period."
+
   return (
     <PackageChartBoundary><ChartCard
       title={title}
       subtitle={description}
+      icon={<Icon aria-hidden="true" />}
+      insight={insight}
     >
         <LineChart
           categories={trendData.map((item) => item.week)}
