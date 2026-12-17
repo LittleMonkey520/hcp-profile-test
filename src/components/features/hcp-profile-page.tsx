@@ -431,12 +431,17 @@ interface MetricCardProps {
   detail: string
 }
 
+interface HcpStatisticCardProps extends MetricCardProps {
+  sparkline: readonly number[]
+  delta: string
+}
+
 function MetricCard({ label, value, detail }: MetricCardProps) {
   return <Card><CardBody className="grid gap-1"><span className="text-sm font-medium text-muted-foreground">{label}</span><span className="text-2xl font-semibold text-foreground">{value}</span><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
 }
 
-function HcpStatisticCard({ label, value, detail }: MetricCardProps) {
-  return <Card><CardBody className="grid gap-2"><Stat label={label} value={value} /><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
+function HcpStatisticCard({ label, value, detail, sparkline, delta }: HcpStatisticCardProps) {
+  return <Card><CardBody className="grid gap-2"><Stat label={label} value={value} sparkline={[...sparkline]} delta={{ value: delta, direction: "up", tone: "positive", label: detail }} /></CardBody></Card>
 }
 
 function StateMapCard() {
@@ -585,9 +590,9 @@ function IndividualHcpInsights({ profile }: IndividualHcpInsightsProps) {
     </Card>
     <div className="grid gap-4 lg:grid-cols-4">
       <MetricCard label="Specialty" value={profile.specialty} detail="Physician" />
-      <HcpStatisticCard label="Prescriptions" value="412" detail="Synthetic TRx · 12 months" />
-      <HcpStatisticCard label="Diagnosis events" value="538" detail="Synthetic Dx · 12 months" />
-      <HcpStatisticCard label="Procedure events" value="186" detail="Synthetic Px · 12 months" />
+      <HcpStatisticCard label="Prescriptions" value="412" detail="Synthetic TRx · 12 months" delta="+11.9%" sparkline={[286, 302, 301, 314, 306, 332, 351, 344, 371, 389, 376, 412]} />
+      <HcpStatisticCard label="Diagnosis events" value="538" detail="Synthetic Dx · 12 months" delta="+8.4%" sparkline={[402, 396, 418, 431, 426, 449, 461, 457, 478, 492, 507, 538]} />
+      <HcpStatisticCard label="Procedure events" value="186" detail="Synthetic Px · 12 months" delta="+6.7%" sparkline={[129, 135, 132, 144, 149, 146, 158, 163, 159, 171, 175, 186]} />
     </div>
     <section id="clinical-behavior" className="grid gap-4" aria-labelledby="clinical-behavior-heading">
       <div><h2 id="clinical-behavior-heading" className="text-lg font-semibold text-foreground">Clinical behavior</h2><p className="text-sm text-muted-foreground">Example activity in a care setting · last 12 months</p></div>
