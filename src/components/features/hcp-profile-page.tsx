@@ -11,10 +11,9 @@ import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
 import { Input } from "@/components/zeta/forms/input"
-import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/shadcn/select"
-import { Tabs, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
 import {
   Empty,
   EmptyContent,
@@ -710,8 +709,12 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         </div>
       </section>
       <section aria-label="Intelligence reports" className="grid gap-4">
-        {presentationMode === "tabs" ? <><TabsBar tabs={tabs} activeTabId={activeTab} onTabChange={(id) => setActiveTab(id as TabId)} tabListLabel="HCP intelligence views" button={false} button2={false} button3={false} button4={false} button5={false} />
-          <div role="tabpanel" aria-label={tabs.find((tab) => tab.id === activeTab)?.label}><TabInsights activeTab={activeTab} hcpCount={hcpCount} /></div></> : <AllInsights hcpCount={hcpCount} />}
+        {presentationMode === "tabs" ? <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
+          <TabsList variant="line" aria-label="HCP intelligence views">
+            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
+          </TabsList>
+          {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
+        </Tabs> : <AllInsights hcpCount={hcpCount} />}
         <div className="flex justify-start" role="group" aria-label="Report presentation">
           <Button type={presentationMode === "tabs" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "tabs"} onClick={() => setPresentationMode("tabs")}>Tabs</Button>
           <Button type={presentationMode === "all-data" ? "Secondary" : "Ghost"} aria-pressed={presentationMode === "all-data"} onClick={() => setPresentationMode("all-data")}>All data</Button>

@@ -5,25 +5,28 @@
   "classes": [
     "flex",
     "items-end",
-    "gap-[0.1rem]",
+    "gap-0.5",
     "w-full",
     "min-w-0",
-    "overflow-visible"
+    "h-10",
+    "overflow-visible",
+    "bg-secondary",
+    "border-b",
+    "border-border"
   ],
   "text": "Audience at a glance Prescribing behavior & trends Content & TV Location & commerce CRM comparison",
-  "ariaLabel": "HCP intelligence views",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.flex.flex-col.justify-center:nth-of-type(1) > div.flex.items-end.gap-0\\.5 > div.flex.items-end.gap-\\[0\\.1rem\\]:nth-of-type(2)",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-4:nth-of-type(2) > div.flex.flex-col.justify-center:nth-of-type(1) > div.flex.items-end.gap-0\\.5",
   "testId": null,
-  "path": "body > div > div > main > div > div > main > section > div > div > div",
-  "outerHtml": "<div data-figma-wrapper=\"106083:5214\" role=\"tablist\" aria-label=\"HCP intelligence views\" class=\"flex items-end gap-[0.1rem] w-full min-w-0 overflow-visible\"><div class=\"h-9 shrink-0 -mb-px items-start\"><div data-slot=\"main-tab-item\" class=\"flex relative z-[1] h-full w-auto min-w-0 max-w-none\"><div role=\"presentation\" data-slot=\"main-tab-item\" data-selected=\"true\" class=\"flex items-center gap-2 py-2.5 rounded-t-[var(--radius-md)] rounded-b-none border-sidebar-border border-b-t…",
+  "path": "body > div > div > main > div > div > main > section > div > div",
+  "outerHtml": "<div data-figma-wrapper=\"106068:12987\" class=\"flex items-end gap-0.5 w-full min-w-0 h-10 overflow-visible bg-secondary border-b border-border\"><div data-figma-wrapper=\"106068:24201\" class=\"flex items-center gap-1 h-full min-h-0 py-2 px-4\"></div><div data-figma-wrapper=\"106083:5214\" role=\"tablist\" aria-label=\"HCP intelligence views\" class=\"flex items-end gap-[0.1rem] w-full min-w-0 overflow-visible\"><div class=\"h-9 shrink-0 -mb-px items-start\"><div data-slot=\"main-tab-item\" cl…",
   "rect": {
-    "x": 247,
-    "y": 505,
-    "width": 1212,
-    "height": 35
+    "x": 193,
+    "y": 501,
+    "width": 1280,
+    "height": 40
   },
-  "url": "http://127.0.0.1:3000/#prescribing-behavior-trends",
-  "pickedAt": "2026-12-17T20:42:52.061Z",
+  "url": "http://127.0.0.1:3000/",
+  "pickedAt": "2026-12-17T21:45:39.319Z",
   "reactComponent": "TabsBar",
   "reactComponentChain": [
     "TabsBar",
@@ -546,7 +549,7 @@
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
   "sourceLine": 640,
   "dataAttributes": {
-    "data-figma-wrapper": "106083:5214"
+    "data-figma-wrapper": "106068:12987"
   },
   "isDesignSystemSource": false,
   "textEditPolicy": "freeform",
