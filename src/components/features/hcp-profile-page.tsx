@@ -10,6 +10,7 @@ import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
+import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
 import {
   Empty,
   EmptyContent,
@@ -80,6 +81,47 @@ const payerMix = [
   { label: "Harbor Health", value: 30 },
   { label: "Summit Health", value: 15 },
   { label: "Other / unknown", value: 10 },
+] as const
+
+const blueJeanChannels = [
+  { name: "Display", value: 568 },
+  { name: "OLV", value: 568 },
+  { name: "CTV", value: 568 },
+  { name: "Linear", value: 568 },
+  { name: "Email", value: 568 },
+  { name: "Social", value: 568 },
+] as const
+
+const blueJeanIndex = [
+  { name: "Display", value: 126 },
+  { name: "OLV", value: 118 },
+  { name: "CTV", value: 114 },
+  { name: "Linear", value: 109 },
+  { name: "Email", value: 105 },
+  { name: "Social", value: 102 },
+] as const
+
+const magazineTransactions = [
+  { name: "Traveler Magazine", value: 1207 },
+  { name: "The New York Times", value: 4274 },
+  { name: "Hudson News", value: 3311 },
+  { name: "Gannett Publishing", value: 1927 },
+] as const
+
+const linearTvPrograms = [
+  { name: "College Football", value: 2211 },
+  { name: "MLB Baseball", value: 1861 },
+  { name: "NFL Football", value: 1424 },
+  { name: "Paid Programming", value: 1319 },
+  { name: "U.S. Open Tennis", value: 1163 },
+  { name: "Lanterns", value: 1123 },
+  { name: "Shelter", value: 1005 },
+  { name: "SportsCenter", value: 921 },
+] as const
+
+const locationVisits = [
+  { name: "7 Eleven", value: 1919 },
+  { name: "Starbucks", value: 1682 },
 ] as const
 
 const trendData = [
@@ -392,6 +434,42 @@ function MarketingInsights() {
   return <section id="prescribing-behavior-trends" className="grid gap-4" aria-labelledby="prescribing-behavior-trends-heading"><div><h2 id="prescribing-behavior-trends-heading" className="text-lg font-semibold text-foreground">Prescribing behavior & trends</h2><p className="text-sm text-muted-foreground">Illustrative reference sample · last 12 months</p></div><div className="grid gap-4 lg:grid-cols-4"><MetricCard label="Mounjaro prescriptions" value="149,732" detail="Simulated total TRx · 12 months" /><MetricCard label="Diabetes category prescriptions" value="345,864" detail="Mounjaro and simulated competitors" /><MetricCard label="Competitive therapy patients" value="68,590" detail="Simulated unique patients" /><MetricCard label="NRx : TRx ratio" value="16%" detail="New-to-brand Rx divided by Mounjaro TRx" /></div><div className="grid gap-4 lg:grid-cols-2"><TrendCard title="Competitive TRx" description="Example weekly trend · 12 months" series="competitive" /><TrendCard title="NRx · New to brand" description="Example weekly trend · 12 months" series="newToBrand" /></div><div className="grid items-stretch gap-4 lg:grid-cols-2"><DonutCard title="Payer mix" description="Illustrative claim share by insurance company" data={payerMix} centerValue="100" centerLabel="percent" /><PackageChartBoundary className="h-full"><ChartCard className="h-full [&>footer]:mt-auto" title="Brand loyalty" subtitle="Illustrative, mutually exclusive sample classifications" icon={<HeartHandshake aria-hidden="true" />} insight="885 HCPs prescribe Mounjaro more than other diabetes brands, while 58 switched after another therapy."><SegmentedBar className="[&_ul]:grid-cols-1" data={[{ name: "Prescribe more", value: 885 }, { name: "Switched", value: 58 }, { name: "Stopped", value: 57 }]} legend="breakdown" ranked height={16} label="Brand loyalty classifications" /></ChartCard></PackageChartBoundary></div></section>
 }
 
+interface BlueJeanFilterProps {
+  label: string
+  value: string
+  onChange: (value: string) => void
+  options: readonly { value: string; label: string }[]
+}
+
+function BlueJeanFilter({ label, value, onChange, options }: BlueJeanFilterProps) {
+  return <label className="grid min-w-0 gap-1 text-xs font-medium text-muted-foreground"><span>{label}</span><NativeSelect value={value} onChange={(event) => onChange(event.target.value)} className="w-full">{options.map((option) => <NativeSelectOption key={option.value} value={option.value}>{option.label}</NativeSelectOption>)}</NativeSelect></label>
+}
+
+function BlueJeanMoments() {
+  const [measure, setMeasure] = React.useState<"volume" | "index">("volume")
+  const [specialty, setSpecialty] = React.useState("all")
+  const [rxWriting, setRxWriting] = React.useState("all")
+  const [dxActivity, setDxActivity] = React.useState("all")
+  const [pxActivity, setPxActivity] = React.useState("all")
+  const activeFilters = [specialty, rxWriting, dxActivity, pxActivity].filter((value) => value !== "all").length
+  const channels = (measure === "volume" ? blueJeanChannels : blueJeanIndex).map((channel, index) => ({ ...channel, value: Math.round(channel.value * (1 - activeFilters * 0.04 - index * activeFilters * 0.005)) }))
+  const specialtyOptions = [{ value: "all", label: "All specialties" }, { value: "cardiology", label: "Cardiology" }, { value: "oncology", label: "Oncology" }] as const
+  const activityOptions = [{ value: "all", label: "All activity" }, { value: "high", label: "High activity" }, { value: "emerging", label: "Emerging activity" }] as const
+  const filterControls = <div className="grid w-full gap-3 md:grid-cols-2 xl:grid-cols-4"><BlueJeanFilter label="HCP specialty" value={specialty} onChange={setSpecialty} options={specialtyOptions} /><BlueJeanFilter label="Rx writing volume" value={rxWriting} onChange={setRxWriting} options={activityOptions} /><BlueJeanFilter label="Dx activity" value={dxActivity} onChange={setDxActivity} options={activityOptions} /><BlueJeanFilter label="Px activity" value={pxActivity} onChange={setPxActivity} options={activityOptions} /></div>
+  const measureControls = <div className="flex rounded-[var(--radius-lg)] bg-muted p-1" role="group" aria-label="Channel measure"><Button size="Extra Small" type={measure === "volume" ? "Outline" : "Ghost"} aria-pressed={measure === "volume"} onClick={() => setMeasure("volume")}>Volume</Button><Button size="Extra Small" type={measure === "index" ? "Outline" : "Ghost"} aria-pressed={measure === "index"} onClick={() => setMeasure("index")}>Index</Button></div>
+
+  return <section id="blue-jean-moments" className="grid gap-4" aria-labelledby="blue-jean-moments-heading">
+    <div><h2 id="blue-jean-moments-heading" className="text-lg font-semibold text-foreground">Blue Jean Moments</h2><p className="text-sm text-muted-foreground">Explore simulated channels and illustrative reference signals.</p></div>
+    <PackageChartBoundary><ChartCard title="Channel breakouts" subtitle="710 fictional HCPs match filters · simulated active channels · last 30 days" insight="Simulated channel activity; volume counts HCPs active in each channel, while index uses 100 as the example baseline."><div className="grid gap-4">{filterControls}<RankedBars data={[...channels]} valueLabel={measure === "volume" ? "HCPs" : "Index"} labels="beside" sort="none" share={false} axis={false} controls={measureControls} height={228} label="Channel breakout activity" /></div></ChartCard></PackageChartBoundary>
+    <Card role="note" className="border-info/20 bg-info/5 p-0"><CardBody className="flex flex-wrap items-center gap-2 px-4 py-3 text-xs text-muted-foreground"><strong className="font-semibold text-info">Workbook reference sample</strong><span>The cards below show fixed sample measures from the reference; audience and clinical filters do not change these values.</span></CardBody></Card>
+    <div className="grid items-stretch gap-4 lg:grid-cols-2">
+      <PackageChartBoundary className="h-full"><ChartCard className="h-full" title="News & magazine transactions" subtitle="Sample customer counts and index · transactions are not measures of reading" insight="The New York Times leads the sample transaction set at 4,274 customers."><RankedBars data={[...magazineTransactions]} valueLabel="Customers" labels="beside" sort="none" share={false} axis={false} height={184} label="News and magazine transactions" /></ChartCard></PackageChartBoundary>
+      <PackageChartBoundary className="h-full"><ChartCard className="h-full" title="Linear TV programs" subtitle="Sample top programs by customer count and index" insight="College Football has the highest sample audience at 2,211 customers."><RankedBars data={[...linearTvPrograms]} valueLabel="Customers" labels="beside" sort="none" share={false} axis={false} height={296} label="Linear TV programs" /></ChartCard></PackageChartBoundary>
+    </div>
+    <PackageChartBoundary><ChartCard title="Location visits" subtitle="Sample customer counts and index · people may appear in multiple locations" insight="7 Eleven and Starbucks lead the sample location visitation signals."><div className="grid gap-4"><label className="grid w-full max-w-xs gap-1 text-xs font-medium text-muted-foreground"><span>Location category</span><NativeSelect defaultValue="all" className="w-full"><NativeSelectOption value="all">All categories</NativeSelectOption><NativeSelectOption value="retail">Retail</NativeSelectOption><NativeSelectOption value="food">Food & beverage</NativeSelectOption></NativeSelect></label><RankedBars data={[...locationVisits]} valueLabel="Customers" labels="beside" sort="none" share={false} axis={false} height={88} label="Location visits" /></div></ChartCard></PackageChartBoundary>
+  </section>
+}
+
 function TabInsights({ activeTab, hcpCount }: { activeTab: TabId; hcpCount: number }) {
   if (activeTab === "profile") return <ProfileInsights hcpCount={hcpCount} />
   if (activeTab === "marketing") return <MarketingInsights />
@@ -420,6 +498,7 @@ function AllInsights({ hcpCount }: { hcpCount: number }) {
     <div className="grid gap-8">
       <ProfileInsights hcpCount={hcpCount} />
       <MarketingInsights />
+      <BlueJeanMoments />
     </div>
   )
 }
