@@ -10,6 +10,7 @@ import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
+import { Statistics } from "@/components/zeta/data-display/statistics"
 import { Input } from "@/components/zeta/forms/input"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
@@ -435,6 +436,10 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
   return <Card><CardBody className="grid gap-1"><span className="text-sm font-medium text-muted-foreground">{label}</span><span className="text-2xl font-semibold text-foreground">{value}</span><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
 }
 
+function HcpStatisticCard({ label, value, detail }: MetricCardProps) {
+  return <Card><CardBody className="grid gap-2"><Statistics type="Value + Label" value={value} label={label} /><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
+}
+
 function StateMapCard() {
   const [geoView, setGeoView] = React.useState<"state" | "city">("state")
   const states = Object.entries(stateCounts).map(([name, value]) => ({ name, value }))
@@ -581,9 +586,9 @@ function IndividualHcpInsights({ profile }: IndividualHcpInsightsProps) {
     </Card>
     <div className="grid gap-4 lg:grid-cols-4">
       <MetricCard label="Specialty" value={profile.specialty} detail="Physician" />
-      <MetricCard label="Prescriptions" value="412" detail="Illustrative TRx · 12 months" />
-      <MetricCard label="Diagnosis events" value="538" detail="Illustrative Dx · 12 months" />
-      <MetricCard label="Procedure events" value="186" detail="Illustrative Px · 12 months" />
+      <HcpStatisticCard label="Prescriptions" value="412" detail="Synthetic TRx · 12 months" />
+      <HcpStatisticCard label="Diagnosis events" value="538" detail="Synthetic Dx · 12 months" />
+      <HcpStatisticCard label="Procedure events" value="186" detail="Synthetic Px · 12 months" />
     </div>
     <section id="clinical-behavior" className="grid gap-4" aria-labelledby="clinical-behavior-heading">
       <div><h2 id="clinical-behavior-heading" className="text-lg font-semibold text-foreground">Clinical behavior</h2><p className="text-sm text-muted-foreground">Example activity in a care setting · last 12 months</p></div>
