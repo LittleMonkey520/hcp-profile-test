@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { BadgePlus, BookOpen, ChevronDown, HeartHandshake, Landmark, MapPin, MapPinned, PieChart as PieChartIcon, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
-import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars, SegmentedBar } from "@olympus/charts"
+import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars, SegmentedBar, Stat } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
 import { ActionBar } from "@/components/zeta/buttons/action-bar"
@@ -10,7 +10,6 @@ import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
-import { Statistics } from "@/components/zeta/data-display/statistics"
 import { Input } from "@/components/zeta/forms/input"
 import { Popover } from "@/components/zeta/menus/popover"
 import { TabsBar } from "@/components/zeta/tabs/tabs-bar"
@@ -437,7 +436,7 @@ function MetricCard({ label, value, detail }: MetricCardProps) {
 }
 
 function HcpStatisticCard({ label, value, detail }: MetricCardProps) {
-  return <Card><CardBody className="grid gap-2"><Statistics type="Value + Label" value={value} label={label} /><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
+  return <Card><CardBody className="grid gap-2"><Stat label={label} value={value} /><span className="text-xs text-muted-foreground">{detail}</span></CardBody></Card>
 }
 
 function StateMapCard() {
