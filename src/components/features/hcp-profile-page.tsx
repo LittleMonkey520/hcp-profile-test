@@ -517,7 +517,18 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
   const specialtyCount = Math.min(10, selected.reduce((sum, audience) => sum + audience.specialties, 0))
   const subSpecialtyCount = Math.min(18, selected.reduce((sum, audience) => sum + audience.subSpecialties, 0))
-  const brief = "Cardiology accounts for 35.2% of providers, California leads the state footprint with 5,960 HCPs, and Meridian Health represents 45% of payer mix."
+  const briefSections = [
+    { href: "#audience-at-a-glance", label: "Audience at a glance", summary: "Cardiology represents 35.2% of providers, while California leads the geographic footprint with 5,960 HCPs." },
+    { href: "#prescribing-behavior-trends", label: "Prescribing behavior & trends", summary: "The audience generated 149,732 simulated Mounjaro prescriptions, and Meridian Health represents 45% of payer mix." },
+    { href: "#media-opportunities", label: "Media opportunities", summary: "There are 12,994 simulated colleagues outside the target list, with an average promotional sensitivity score of 67 out of 100." },
+    { href: "#blue-jean-moments", label: "Blue Jean Moments", summary: "Display is the leading simulated active channel with 568 HCPs, followed by OLV at 492." },
+  ] as const
+  const handleBriefLink = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (presentationMode === "all-data") return
+    event.preventDefault()
+    setPresentationMode("all-data")
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" })))
+  }
 
   if (selectedIds.length === 0) {
     return (
@@ -552,7 +563,9 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         <Card aria-labelledby="athena-brief-heading" className="gap-0 p-0">
           <CardBody className="grid gap-4 p-6">
             <div className="flex items-center gap-2"><LucideSparklesFigma className="size-5 shrink-0" /><h1 id="athena-brief-heading" className="text-base font-semibold leading-6 text-foreground">Athena Brief</h1></div>
-            <p className="text-sm leading-5 text-foreground">{brief}</p>
+            <ul className="grid gap-3">
+              {briefSections.map((section) => <li key={section.href} className="text-sm leading-5 text-foreground"><span>{section.summary}</span>{" "}<Button asChild type="Link" size="Extra Small" className="inline-flex h-auto px-0 align-baseline"><a href={section.href} onClick={(event) => handleBriefLink(event, section.href)}>{section.label}</a></Button></li>)}
+            </ul>
           </CardBody>
         </Card>
         <div className="grid gap-4 lg:grid-cols-3">
