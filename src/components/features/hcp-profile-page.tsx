@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BadgePlus, BookOpen, HeartHandshake, Landmark, MapPin, MapPinned, PieChart as PieChartIcon, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
+import { BadgePlus, BookOpen, ChevronDown, HeartHandshake, Landmark, ListFilter, MapPin, MapPinned, PieChart as PieChartIcon, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars, SegmentedBar, Stat } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -27,7 +27,7 @@ import {
 
 type AudienceId = "cardiology-list" | "oncology-list" | "endocrinology-list" | "neurology-list"
 type TabId = "profile" | "marketing" | "content" | "location" | "crm"
-type PresentationMode = "tabs" | "all-data" | "all-data-2"
+type PresentationMode = "tabs" | "all-data"
 
 interface Audience {
   id: AudienceId
@@ -98,6 +98,14 @@ const decileOptions = [
   { value: "top", label: "Top decile" },
   { value: "second", label: "Second decile" },
   { value: "third", label: "Third decile" },
+] as const
+
+const allDataJumpItems = [
+  { label: "Athena Brief", target: "#athena-brief-heading" },
+  { label: "Audience at a glance", target: "#audience-at-a-glance" },
+  { label: "Prescribing behavior & trends", target: "#prescribing-behavior-trends" },
+  { label: "Media opportunities", target: "#media-opportunities" },
+  { label: "Blue Jean Moments", target: "#blue-jean-moments" },
 ] as const
 
 const providerComposition = [
@@ -278,6 +286,27 @@ function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }
           {filteredProfiles.map((profile) => <Button key={profile.id} type={selectedHcpId === profile.id ? "Secondary" : "Ghost"} size="Small" className="h-auto w-full justify-start text-left" onClick={() => selectProfile(profile.id)}><span className="grid min-w-0 gap-0.5"><span className="font-medium text-foreground">{profile.name}</span><span className="text-xs font-normal text-muted-foreground">{profile.specialty} · {profile.location} · {profile.id}</span></span></Button>)}
           {filteredProfiles.length === 0 ? <p className="px-2 py-1 text-xs text-muted-foreground">No HCPs match this search.</p> : null}
         </div>
+      </div>
+    </Popover>
+  )
+}
+
+interface JumpToMenuProps {
+  onJumpTo: (target: string) => void
+}
+
+function JumpToMenu({ onJumpTo }: JumpToMenuProps) {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      triggerButtonProps={{ variant: "outline", size: "sm" }}
+      trigger={<Button type="Outline" size="Small" aria-label="Jump to report section"><ListFilter aria-hidden="true" />Jump to<ChevronDown aria-hidden="true" /></Button>}
+    >
+      <div className="grid w-full gap-1" role="menu" aria-label="Jump to report section">
+        {allDataJumpItems.map((item) => <Button key={item.target} type="Ghost" size="Small" className="w-full justify-start" onClick={() => { onJumpTo(item.target); setOpen(false) }}>{item.label}</Button>)}
       </div>
     </Popover>
   )
@@ -718,7 +747,6 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const presentationToggle = <div className="flex justify-end" role="group" aria-label="Report presentation">
     <Toggle aria-label="Show tabbed reports" iconPlaceholder={null} pressed={presentationMode === "tabs"} onPressedChange={() => setPresentationMode("tabs")}>Tabs</Toggle>
     <Toggle aria-label="Show all reports" iconPlaceholder={null} pressed={presentationMode === "all-data"} onPressedChange={() => setPresentationMode("all-data")}>All data</Toggle>
-    <Toggle aria-label="Show all reports version two" iconPlaceholder={null} pressed={presentationMode === "all-data-2"} onPressedChange={() => setPresentationMode("all-data-2")}>All data 2</Toggle>
   </div>
 
   if (selectedIds.length === 0) {
@@ -743,7 +771,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 pb-4 pt-4">
-      {!selectedHcp && presentationMode === "all-data-2" ? <ActionBar types="Default" tabs={null} separator={null} button2={false} slot3={false} className="w-full max-w-full" /> : null}
+      {!selectedHcp && presentationMode === "all-data" ? <ActionBar defaultTypes="Default" tabs={null} separator={null} button={<JumpToMenu onJumpTo={(target) => document.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" })} />} button2={false} slot3={false} className="w-full max-w-full" /> : null}
       <ActionBar
         defaultTypes="Filter applied"
         tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} />}
@@ -760,7 +788,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
           <section aria-label="Intelligence reports" className="grid gap-4">
             {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
           </section>
-        </Tabs> : presentationMode === "all-data-2" ? <section aria-label="All data two intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section> : <section aria-label="All intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section>}{presentationToggle}</>}
+        </Tabs> : <section aria-label="All intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section>}{presentationToggle}</>}
     </main>
   )
 }
