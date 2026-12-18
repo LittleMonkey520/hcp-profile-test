@@ -26,7 +26,7 @@ import {
 
 type AudienceId = "cardiology-list" | "oncology-list" | "endocrinology-list" | "neurology-list"
 type TabId = "profile" | "marketing" | "content" | "location" | "crm"
-type PresentationMode = "tabs" | "all-data"
+type PresentationMode = "tabs" | "all-data" | "all-data-2"
 
 interface Audience {
   id: AudienceId
@@ -680,6 +680,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const presentationToggle = <div className="flex justify-end" role="group" aria-label="Report presentation">
     <Toggle aria-label="Show tabbed reports" iconPlaceholder={null} pressed={presentationMode === "tabs"} onPressedChange={() => setPresentationMode("tabs")}>Tabs</Toggle>
     <Toggle aria-label="Show all reports" iconPlaceholder={null} pressed={presentationMode === "all-data"} onPressedChange={() => setPresentationMode("all-data")}>All data</Toggle>
+    <Toggle aria-label="Show all reports version two" iconPlaceholder={null} pressed={presentationMode === "all-data-2"} onPressedChange={() => setPresentationMode("all-data-2")}>All data 2</Toggle>
   </div>
 
   if (selectedIds.length === 0) {
