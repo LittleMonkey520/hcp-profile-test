@@ -12,6 +12,7 @@ import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
 import { Input } from "@/components/zeta/forms/input"
 import { Toggle } from "@/components/zeta/forms/toggle"
+import { Popover } from "@/components/zeta/menus/popover"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/shadcn/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
@@ -90,6 +91,13 @@ const tabs = [
   { id: "marketing", label: "Prescribing behavior & trends" },
   { id: "content", label: "Media opportunities" },
   { id: "location", label: "Blue Jean Moments" },
+] as const
+
+const decileOptions = [
+  { value: "all", label: "All deciles" },
+  { value: "top", label: "Top decile" },
+  { value: "second", label: "Second decile" },
+  { value: "third", label: "Third decile" },
 ] as const
 
 const providerComposition = [
@@ -219,13 +227,38 @@ function AudiencePicker({ id, label, selectedIds, onChange, emptyText = "Select 
   )
 }
 
-interface IndividualHcpPickerProps {
+interface DecileFilterProps {
+  value: string
+  onChange: (value: string) => void
+}
+
+function DecileFilter({ value, onChange }: DecileFilterProps) {
+  const [open, setOpen] = React.useState(false)
+  const selectedOption = decileOptions.find((option) => option.value === value) ?? decileOptions[0]
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by decile">Decile: {selectedOption.label}</Button>}
+    >
+      <div className="grid w-full gap-3">
+        <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Decile selection</p><p className="text-xs text-muted-foreground">Narrow the eligible client list by decile.</p></div>
+        <div className="grid gap-1" role="group" aria-label="Decile filters">
+          {decileOptions.map((option) => <Button key={option.value} type={value === option.value ? "Secondary" : "Ghost"} size="Small" className="w-full justify-start" onClick={() => { onChange(option.value); setOpen(false) }}>{option.label}</Button>)}
+        </div>
+      </div>
+    </Popover>
+  )
+}
+
+interface IndividualHcpFilterProps {
   selectedAudienceIds: readonly AudienceId[]
   selectedHcpId: string | null
   onSelectHcp: (id: string | null) => void
 }
 
-function IndividualHcpPicker({ selectedAudienceIds, selectedHcpId, onSelectHcp }: IndividualHcpPickerProps) {
+function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }: IndividualHcpFilterProps) {
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const availableProfiles = hcpProfiles.filter((profile) => profile.audienceIds.some((audienceId) => selectedAudienceIds.includes(audienceId)))
@@ -239,10 +272,23 @@ function IndividualHcpPicker({ selectedAudienceIds, selectedHcpId, onSelectHcp }
     setQuery("")
   }
 
-  return <div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Individual HCP</span><Select value={selectedHcpId ?? "all"} open={open} onOpenChange={setOpen} onValueChange={(value) => selectProfile(value === "all" ? null : value)}>
-    <SelectTrigger aria-label="Individual HCP" className="w-full"><SelectValue placeholder="All HCPs">{selectedProfile?.name ?? "All HCPs"}</SelectValue></SelectTrigger>
-    <SelectContent position="popper" className="max-h-80"><div className="p-2" onKeyDown={(event) => event.stopPropagation()}><Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or example ID" aria-label="Search HCPs" autoFocus /></div><SelectGroup><SelectLabel>Fictional profiles in the selected audience and deciles.</SelectLabel><SelectItem value="all">All HCPs · Audience summary</SelectItem>{filteredProfiles.map((profile) => <SelectItem key={profile.id} value={profile.id}><span className="grid min-w-0 text-left"><span className="font-medium text-foreground">{profile.name}</span><span className="text-xs font-normal text-muted-foreground">{profile.specialty} · {profile.location}</span><span className="text-xs font-normal text-muted-foreground">{profile.id}</span></span></SelectItem>)}</SelectGroup>{filteredProfiles.length === 0 ? <p className="px-2 py-1 text-xs text-muted-foreground">No HCPs match this search.</p> : null}</SelectContent>
-  </Select></div>
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by individual HCP">Individual HCP: {selectedProfile?.name ?? "All HCPs"}</Button>}
+    >
+      <div className="grid w-full gap-3">
+        <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Individual HCP</p><p className="text-xs text-muted-foreground">Fictional profiles in the selected audience and deciles.</p></div>
+        <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or example ID" aria-label="Search HCPs" autoFocus />
+        <div className="grid max-h-80 gap-1 overflow-y-auto" role="group" aria-label="Individual HCP filters">
+          <Button type={selectedHcpId === null ? "Secondary" : "Ghost"} size="Small" className="w-full justify-start" onClick={() => selectProfile(null)}>All HCPs · Audience summary</Button>
+          {filteredProfiles.map((profile) => <Button key={profile.id} type={selectedHcpId === profile.id ? "Secondary" : "Ghost"} size="Small" className="h-auto w-full justify-start text-left" onClick={() => selectProfile(profile.id)}><span className="grid min-w-0 gap-0.5"><span className="font-medium text-foreground">{profile.name}</span><span className="text-xs font-normal text-muted-foreground">{profile.specialty} · {profile.location} · {profile.id}</span></span></Button>)}
+          {filteredProfiles.length === 0 ? <p className="px-2 py-1 text-xs text-muted-foreground">No HCPs match this search.</p> : null}
+        </div>
+      </div>
+    </Popover>
+  )
 }
 
 interface ReportCardProps {
@@ -707,12 +753,12 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 pb-4 pt-4">
       {!selectedHcp && presentationMode === "all-data-2" ? <ActionBar types="Default" tabs={null} separator={null} button2={false} slot3={false} className="w-full max-w-full" /> : null}
       <ActionBar
-        types="Filter applied"
+        defaultTypes="Filter applied"
         tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} />}
         separator={null}
         button2={false}
         slot3={false}
-        slot2={<div className="grid w-full gap-3 lg:grid-cols-2"><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Select value={decile} onValueChange={setDecile}><SelectTrigger aria-label="Decile selection" className="w-full"><SelectValue /></SelectTrigger><SelectContent position="popper"><SelectGroup><SelectItem value="all">All deciles</SelectItem><SelectItem value="top">Top decile</SelectItem><SelectItem value="second">Second decile</SelectItem><SelectItem value="third">Third decile</SelectItem></SelectGroup></SelectContent></Select></div><IndividualHcpPicker selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
+        slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full"
       />
       {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
