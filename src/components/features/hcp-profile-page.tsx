@@ -10,7 +10,9 @@ import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
+import { Input } from "@/components/zeta/forms/input"
 import { Toggle } from "@/components/zeta/forms/toggle"
+import { Popover } from "@/components/zeta/menus/popover"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/shadcn/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
@@ -26,7 +28,6 @@ import {
 type AudienceId = "cardiology-list" | "oncology-list" | "endocrinology-list" | "neurology-list"
 type TabId = "profile" | "marketing" | "content" | "location" | "crm"
 type PresentationMode = "tabs" | "all-data" | "all-data-2"
-type FilterId = "decile" | "individual-hcp"
 
 interface Audience {
   id: AudienceId
@@ -223,6 +224,62 @@ function AudiencePicker({ id, label, selectedIds, onChange, emptyText = "Select 
         <SelectContent position="popper"><SelectGroup>{audiences.map((audience) => <SelectItem key={audience.id} value={audience.id}>{audience.label}</SelectItem>)}</SelectGroup></SelectContent>
       </Select>
     </div>
+  )
+}
+
+interface DecileFilterProps {
+  value: string
+  onChange: (value: string) => void
+}
+
+function DecileFilter({ value, onChange }: DecileFilterProps) {
+  const [open, setOpen] = React.useState(false)
+  const selectedOption = decileOptions.find((option) => option.value === value) ?? decileOptions[0]
+
+  return (
+    <Popover open={open} onOpenChange={setOpen} trigger={<Button type="Outline" size="Extra Small" aria-label="Filter by decile">{selectedOption.label}</Button>}>
+      <div className="grid w-full gap-3">
+        <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Decile selection</p><p className="text-xs text-muted-foreground">Narrow the eligible client list by decile.</p></div>
+        <div className="grid gap-1" role="group" aria-label="Decile filters">
+          {decileOptions.map((option) => <Button key={option.value} type={value === option.value ? "Secondary" : "Ghost"} size="Small" className="w-full justify-start" onClick={() => { onChange(option.value); setOpen(false) }}>{option.label}</Button>)}
+        </div>
+      </div>
+    </Popover>
+  )
+}
+
+interface IndividualHcpFilterProps {
+  selectedAudienceIds: readonly AudienceId[]
+  selectedHcpId: string | null
+  onSelectHcp: (id: string | null) => void
+}
+
+function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }: IndividualHcpFilterProps) {
+  const [open, setOpen] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const availableProfiles = hcpProfiles.filter((profile) => profile.audienceIds.some((audienceId) => selectedAudienceIds.includes(audienceId)))
+  const selectedProfile = availableProfiles.find((profile) => profile.id === selectedHcpId)
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredProfiles = availableProfiles.filter((profile) => [profile.name, profile.id, profile.specialty, profile.location].some((item) => item.toLowerCase().includes(normalizedQuery)))
+
+  const selectProfile = (id: string | null) => {
+    onSelectHcp(id)
+    setOpen(false)
+    setQuery("")
+  }
+
+  return (
+    <Popover open={open} onOpenChange={setOpen} trigger={<Button type="Outline" size="Extra Small" aria-label="Filter by individual HCP">{selectedProfile?.name ?? "All HCPs"}</Button>}>
+      <div className="grid w-full gap-3">
+        <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Individual HCP</p><p className="text-xs text-muted-foreground">Fictional profiles in the selected audience and deciles.</p></div>
+        <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or example ID" aria-label="Search HCPs" autoFocus />
+        <div className="grid max-h-80 gap-1 overflow-y-auto" role="group" aria-label="Individual HCP filters">
+          <Button type={selectedHcpId === null ? "Secondary" : "Ghost"} size="Small" className="w-full justify-start" onClick={() => selectProfile(null)}>All HCPs · Audience summary</Button>
+          {filteredProfiles.map((profile) => <Button key={profile.id} type={selectedHcpId === profile.id ? "Secondary" : "Ghost"} size="Small" className="h-auto w-full justify-start text-left" onClick={() => selectProfile(profile.id)}><span className="grid min-w-0 gap-0.5"><span className="font-medium text-foreground">{profile.name}</span><span className="text-xs font-normal text-muted-foreground">{profile.specialty} · {profile.location} · {profile.id}</span></span></Button>)}
+          {filteredProfiles.length === 0 ? <p className="px-2 py-1 text-xs text-muted-foreground">No HCPs match this search.</p> : null}
+        </div>
+      </div>
+    </Popover>
   )
 }
 
@@ -616,13 +673,10 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
   const [decile, setDecile] = React.useState("all")
-  const [visibleFilterIds, setVisibleFilterIds] = React.useState<FilterId[]>(["decile", "individual-hcp"])
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("tabs")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const selectedHcp = hcpProfiles.find((profile) => profile.id === selectedHcpId && profile.audienceIds.some((audienceId) => selectedIds.includes(audienceId)))
-  const decileLabel = decileOptions.find((option) => option.value === decile)?.label ?? "All Deciles"
-  const actionFilters = visibleFilterIds.map((id) => ({ id, label: id === "decile" ? decileLabel : selectedHcp?.name ?? "All HCPs" }))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
   const specialtyCount = Math.min(10, selected.reduce((sum, audience) => sum + audience.specialties, 0))
   const subSpecialtyCount = Math.min(18, selected.reduce((sum, audience) => sum + audience.subSpecialties, 0))
@@ -696,18 +750,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         separator={null}
         button2={false}
         slot3={false}
-        filters={actionFilters}
-        onAddFilter={() => setVisibleFilterIds(["decile", "individual-hcp"])}
-        onRemoveFilter={(id) => {
-          if (id === "decile") setDecile("all")
-          if (id === "individual-hcp") setSelectedHcpId(null)
-          setVisibleFilterIds((current) => current.filter((filterId) => filterId !== id))
-        }}
-        onClearFilters={() => {
-          setDecile("all")
-          setSelectedHcpId(null)
-          setVisibleFilterIds([])
-        }}
+        slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full"
       />
       {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
