@@ -705,6 +705,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 pb-4">
+      {!selectedHcp && presentationMode === "all-data-2" ? <ActionBar types="Default" button2={false} slot3={false} className="w-full max-w-full" /> : null}
       <ActionBar
         types="Filter applied"
         button2={false}
@@ -719,7 +720,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
           <section aria-label="Intelligence reports" className="grid gap-4">
             {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
           </section>
-        </Tabs> : <section aria-label="All intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section>}{presentationToggle}</>}
+        </Tabs> : presentationMode === "all-data-2" ? <section aria-label="All data two intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section> : <section aria-label="All intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section>}{presentationToggle}</>}
     </main>
   )
 }

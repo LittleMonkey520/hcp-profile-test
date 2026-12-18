@@ -4,24 +4,28 @@
   "id": null,
   "classes": [
     "flex",
-    "justify-end"
+    "h-full",
+    "min-w-0",
+    "flex-1",
+    "items-center",
+    "gap-4"
   ],
-  "text": "Tabs All data",
-  "ariaLabel": "Report presentation",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.flex.justify-end:nth-of-type(4)",
+  "text": "",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > section.grid.gap-8 > div.flex.flex-col.items-start:nth-of-type(1) > div.flex.h-8.w-full > div.flex.h-full.min-w-0:nth-of-type(1)",
   "testId": null,
-  "path": "body > div > div > main > div > div > main > div",
-  "outerHtml": "<div class=\"flex justify-end\" role=\"group\" aria-label=\"Report presentation\"><button type=\"button\" aria-pressed=\"false\" data-state=\"off\" data-slot=\"toggle\" class=\"group/toggle text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructiv…",
+  "path": "body > div > div > main > div > div > main > section > div > div > div",
+  "outerHtml": "<div data-slot=\"action-bar-actions\" class=\"flex h-full min-w-0 flex-1 items-center gap-4\"><div dir=\"ltr\" data-orientation=\"horizontal\" data-slot=\"tabs\" class=\"group/tabs flex gap-2 data-horizontal:flex-col h-8 w-32 shrink-0\"><div role=\"tablist\" aria-orientation=\"horizontal\" data-slot=\"tabs-list\" data-variant=\"default\" class=\"group/tabs-list inline-flex items-center justify-center text-muted-foreground group-data-horizontal/tabs:h-9 group-data-vertical/tabs:h-fit group-data-ve…",
   "rect": {
     "x": 193,
-    "y": 994,
-    "width": 1280,
+    "y": 501,
+    "width": 1264,
     "height": 32
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-18T15:41:42.302Z",
-  "reactComponent": "HcpProfilePage",
+  "pickedAt": "2026-12-18T16:47:55.425Z",
+  "reactComponent": "ActionBar",
   "reactComponentChain": [
+    "ActionBar",
     "HcpProfilePage",
     "SegmentViewNode",
     "InnerLayoutRouter",
@@ -50,9 +54,15 @@
     "AppRouter",
     "ServerRoot",
     "Root",
-    "Toggle"
+    "TabsProvider",
+    "Tabs"
   ],
   "reactSourceChain": [
+    {
+      "component": "ActionBar",
+      "sourceFile": null,
+      "sourceLine": null
+    },
     {
       "component": "HcpProfilePage",
       "sourceFile": null,
@@ -194,14 +204,26 @@
       "sourceLine": null
     },
     {
-      "component": "Toggle",
+      "component": "TabsProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Tabs",
       "sourceFile": null,
       "sourceLine": null
     }
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "HcpProfilePage",
+  "exactNodeOwner": "ActionBar",
   "exactComponentChain": [
+    {
+      "component": "ActionBar",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "HcpProfilePage",
+      "isHostRoot": false
+    },
     {
       "component": "HcpProfilePage",
       "callsiteFile": null,
@@ -532,13 +554,93 @@
       "isHostRoot": false
     }
   ],
-  "sourceFile": "src/app/(app)/page.tsx",
-  "sourceLine": null,
+  "sourceFile": "src/components/features/hcp-profile-page.tsx",
+  "sourceLine": 634,
+  "dataAttributes": {
+    "data-slot": "action-bar-actions"
+  },
   "isDesignSystemSource": false,
-  "textEditPolicy": "freeform",
+  "textEditPolicy": "unknown",
+  "ownerComponent": "HcpProfilePage",
+  "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
+  "ownerSourceLine": 634,
   "componentBoundaryHasDesignSystem": true,
-  "componentBoundary": "protected-part",
+  "componentBoundary": "unknown",
   "componentApiChain": [
+    {
+      "component": "ActionBar",
+      "sourceFile": "src/components/zeta/buttons/action-bar.tsx",
+      "props": [
+        "types",
+        "defaultTypes",
+        "variant",
+        "onTypesChange",
+        "view",
+        "defaultView",
+        "onViewChange",
+        "filters",
+        "defaultFilters",
+        "onFiltersChange",
+        "onAddFilter",
+        "onRemoveFilter",
+        "onClearFilters",
+        "searchValue",
+        "defaultSearchValue",
+        "onSearchValueChange",
+        "searchPlaceholder",
+        "onCreate",
+        "tabs",
+        "tabsProps",
+        "separator",
+        "separatorProps",
+        "button",
+        "buttonProps",
+        "buttonGroup",
+        "buttonGroupProps",
+        "button2",
+        "button2Props",
+        "actions",
+        "slot",
+        "slot2",
+        "slot3",
+        "children"
+      ],
+      "propConstraints": {
+        "types": {
+          "allowedValues": [
+            "Default",
+            "Filter applied",
+            "Search"
+          ]
+        },
+        "defaultTypes": {
+          "allowedValues": [
+            "Default",
+            "Filter applied",
+            "Search"
+          ],
+          "defaultValue": "Default"
+        },
+        "variant": {
+          "allowedValues": [
+            "Action Bar"
+          ]
+        },
+        "view": {
+          "allowedValues": [
+            "table",
+            "grid"
+          ]
+        },
+        "defaultView": {
+          "allowedValues": [
+            "table",
+            "grid"
+          ],
+          "defaultValue": "table"
+        }
+      }
+    },
     {
       "component": "Layout",
       "sourceFile": "src/components/zeta/layouts/layout.tsx",
@@ -714,45 +816,41 @@
     }
   ],
   "configurableProps": [
-    "layoutType",
-    "pageHeader",
-    "pageHeaderProps",
-    "header",
-    "alert",
-    "showHero",
-    "hero",
-    "heroProps",
+    "types",
+    "defaultTypes",
+    "variant",
+    "onTypesChange",
+    "view",
+    "defaultView",
+    "onViewChange",
+    "filters",
+    "defaultFilters",
+    "onFiltersChange",
+    "onAddFilter",
+    "onRemoveFilter",
+    "onClearFilters",
+    "searchValue",
+    "defaultSearchValue",
+    "onSearchValueChange",
+    "searchPlaceholder",
+    "onCreate",
     "tabs",
-    "activeTabId",
-    "onTabChange",
-    "onTabClose",
-    "onAddTab",
-    "breadcrumb",
-    "contentHeader",
-    "showHeader",
-    "stepper",
-    "steps",
-    "footer",
-    "showMiniMap",
-    "miniMap",
-    "fab",
-    "starterIcon",
-    "starterTitle",
-    "starterDescription",
-    "starterPrimaryLabel",
-    "starterSecondaryLabel",
-    "onStarterPrimary",
-    "onStarterSecondary",
-    "illustration",
-    "canvasAssetSrc",
-    "children",
-    "className"
+    "tabsProps",
+    "separator",
+    "separatorProps",
+    "button",
+    "buttonProps",
+    "buttonGroup",
+    "buttonGroupProps",
+    "button2",
+    "button2Props",
+    "actions",
+    "slot",
+    "slot2",
+    "slot3",
+    "children"
   ],
-  "catalogFile": "src/components/zeta/layouts/layout.tsx",
-  "catalogImport": "@/components/zeta/layouts/layout",
-  "pickedSourceFile": "src/components/zeta/layouts/layout.tsx",
-  "textSourceFile": null,
-  "textSourceLine": null,
-  "editPolicy": "editable",
-  "editGuidance": "The selected wrapper is read-only. Edit the route page content; preserve the Olympus wrapper and shell."
+  "catalogFile": "src/components/zeta/buttons/action-bar.tsx",
+  "catalogImport": "@/components/zeta/buttons/action-bar",
+  "editPolicy": "editable"
 }
