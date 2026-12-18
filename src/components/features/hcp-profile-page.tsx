@@ -94,7 +94,7 @@ const tabs = [
 ] as const
 
 const decileOptions = [
-  { value: "all", label: "All deciles" },
+  { value: "all", label: "All Deciles" },
   { value: "top", label: "Top decile" },
   { value: "second", label: "Second decile" },
   { value: "third", label: "Third decile" },
@@ -240,7 +240,7 @@ function DecileFilter({ value, onChange }: DecileFilterProps) {
     <Popover
       open={open}
       onOpenChange={setOpen}
-      trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by decile">Decile: {selectedOption.label}</Button>}
+      trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by decile">{selectedOption.label}</Button>}
     >
       <div className="grid w-full gap-3">
         <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Decile selection</p><p className="text-xs text-muted-foreground">Narrow the eligible client list by decile.</p></div>
@@ -276,7 +276,7 @@ function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }
     <Popover
       open={open}
       onOpenChange={setOpen}
-      trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by individual HCP">Individual HCP: {selectedProfile?.name ?? "All HCPs"}</Button>}
+      trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by individual HCP">{selectedProfile?.name ?? "All HCPs"}</Button>}
     >
       <div className="grid w-full gap-3">
         <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Individual HCP</p><p className="text-xs text-muted-foreground">Fictional profiles in the selected audience and deciles.</p></div>
