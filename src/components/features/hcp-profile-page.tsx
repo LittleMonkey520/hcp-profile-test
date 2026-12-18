@@ -708,10 +708,12 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       {!selectedHcp && presentationMode === "all-data-2" ? <ActionBar types="Default" tabs={null} separator={null} button2={false} slot3={false} className="w-full max-w-full" /> : null}
       <ActionBar
         types="Filter applied"
+        tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} />}
+        separator={null}
         button2={false}
         slot3={false}
-        slot2={<div className="grid w-full gap-3 lg:grid-cols-3"><AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} /><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Select value={decile} onValueChange={setDecile}><SelectTrigger aria-label="Decile selection" className="w-full"><SelectValue /></SelectTrigger><SelectContent position="popper"><SelectGroup><SelectItem value="all">All deciles</SelectItem><SelectItem value="top">Top decile</SelectItem><SelectItem value="second">Second decile</SelectItem><SelectItem value="third">Third decile</SelectItem></SelectGroup></SelectContent></Select></div><IndividualHcpPicker selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
-        className="w-full [&_[data-slot=action-bar-main]]:hidden [&>[data-slot=separator]]:hidden"
+        slot2={<div className="grid w-full gap-3 lg:grid-cols-2"><div className="grid gap-1"><span className="text-xs font-medium text-muted-foreground">Decile selection</span><Select value={decile} onValueChange={setDecile}><SelectTrigger aria-label="Decile selection" className="w-full"><SelectValue /></SelectTrigger><SelectContent position="popper"><SelectGroup><SelectItem value="all">All deciles</SelectItem><SelectItem value="top">Top decile</SelectItem><SelectItem value="second">Second decile</SelectItem><SelectItem value="third">Third decile</SelectItem></SelectGroup></SelectContent></Select></div><IndividualHcpPicker selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
+        className="w-full"
       />
       {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
           <TabsList variant="line" aria-label="HCP intelligence views">
