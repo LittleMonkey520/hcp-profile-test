@@ -237,7 +237,7 @@ function DecileFilter({ value, onChange }: DecileFilterProps) {
   const selectedOption = decileOptions.find((option) => option.value === value) ?? decileOptions[0]
 
   return (
-    <Popover open={open} onOpenChange={setOpen} trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by decile" className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">{selectedOption.label}</Button>}>
+    <Popover open={open} onOpenChange={setOpen} triggerButtonProps={{ variant: "secondary", size: "xs", className: "h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs" }} trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by decile" className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">{selectedOption.label}</Button>}>
       <div className="grid w-full gap-3">
         <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Decile selection</p><p className="text-xs text-muted-foreground">Narrow the eligible client list by decile.</p></div>
         <div className="grid gap-1" role="group" aria-label="Decile filters">
@@ -269,7 +269,7 @@ function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen} trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by individual HCP" className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">{selectedProfile?.name ?? "All HCPs"}</Button>}>
+    <Popover open={open} onOpenChange={setOpen} triggerButtonProps={{ variant: "secondary", size: "xs", className: "h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs" }} trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by individual HCP" className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">{selectedProfile?.name ?? "All HCPs"}</Button>}>
       <div className="grid w-full gap-3">
         <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Individual HCP</p><p className="text-xs text-muted-foreground">Fictional profiles in the selected audience and deciles.</p></div>
         <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or example ID" aria-label="Search HCPs" autoFocus />
