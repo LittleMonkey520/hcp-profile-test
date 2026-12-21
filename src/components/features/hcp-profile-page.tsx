@@ -771,13 +771,12 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 pb-4 pt-4">
-      {!selectedHcp && presentationMode === "all-data" ? <ActionBar defaultTypes="Default" tabs={null} separator={null} button={<JumpToMenu onJumpTo={(target) => document.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" })} />} button2={false} slot3={false} className="w-full max-w-full" /> : null}
       <ActionBar
         defaultTypes="Filter applied"
         tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} />}
         separator={null}
         button2={false}
-        slot3={false}
+        slot3={presentationMode === "all-data" ? <JumpToMenu onJumpTo={(target) => document.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" })} /> : false}
         slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full"
       />
