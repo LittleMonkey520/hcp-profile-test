@@ -781,7 +781,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
               <EmptyDescription>Select an audience to see its HCP profile</EmptyDescription>
             </EmptyHeader>
             <EmptyContent className="max-w-md items-stretch text-left">
-              <Button type="Outline" size="Small" onClick={() => setSegmentPickerOpen(true)}>Select audience</Button>
+              <Button type="Default" size="Small" onClick={() => setSegmentPickerOpen(true)}>Select audience</Button>
             </EmptyContent>
           </Empty>
         </section>
