@@ -10,9 +10,9 @@
     "type-check": "tsc --noEmit",
     "design-system:check": "node .codex/skills/scripts/audit-hand-built-ui.js .",
     "build": "npm run design-system:check && next build",
-    "postinstall": "node vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/build-css.cjs . public/olympus-package-compat.css",
-    "predev": "node vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/build-css.cjs . public/olympus-package-compat.css",
-    "prebuild": "node vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/build-css.cjs . public/olympus-package-compat.css"
+    "postinstall": "node vendor/olympus/adapters/dc30627c624f2b2dfb08d4a2f2245f613ca019c607142acab6938026bbd06e7f/build-css.cjs . public/olympus-package-compat.css",
+    "predev": "node vendor/olympus/adapters/dc30627c624f2b2dfb08d4a2f2245f613ca019c607142acab6938026bbd06e7f/build-css.cjs . public/olympus-package-compat.css",
+    "prebuild": "node vendor/olympus/adapters/dc30627c624f2b2dfb08d4a2f2245f613ca019c607142acab6938026bbd06e7f/build-css.cjs . public/olympus-package-compat.css"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -22,10 +22,10 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@hookform/resolvers": "^5.4.0",
-    "@olympus/charts": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-charts-0.0.16.tgz",
-    "@olympus/motion": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-motion-0.0.5.tgz",
-    "@olympus/tokens": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-tokens-0.1.9.tgz",
-    "@olympus/ui": "file:vendor/olympus/8ae6cc9b0debc94daaabbc8eebe72eeb2ca2d902be1c34aa396dd83e395e65a8/olympus-ui-0.2.12.tgz",
+    "@olympus/charts": "file:vendor/olympus/02d81a21787800cd2add14de55c37d744e27502512fb07d740ecc9f0d63da68a/olympus-charts-0.0.17.tgz",
+    "@olympus/motion": "file:vendor/olympus/02d81a21787800cd2add14de55c37d744e27502512fb07d740ecc9f0d63da68a/olympus-motion-0.0.5.tgz",
+    "@olympus/tokens": "file:vendor/olympus/02d81a21787800cd2add14de55c37d744e27502512fb07d740ecc9f0d63da68a/olympus-tokens-0.1.9.tgz",
+    "@olympus/ui": "file:vendor/olympus/02d81a21787800cd2add14de55c37d744e27502512fb07d740ecc9f0d63da68a/olympus-ui-0.2.13.tgz",
     "@radix-ui/react-accordion": "^1.2.16",
     "@radix-ui/react-alert-dialog": "^1.1.19",
     "@radix-ui/react-aspect-ratio": "^1.1.11",

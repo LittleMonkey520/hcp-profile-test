@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "02d81a21787800cd2add14de55c37d744e27502512fb07d740ecc9f0d63da68a",
+  "sourceCommit": "0a873a7ea36a3ef3dc6566076fde67d1fbd8ad8b",
+  "packages": [
+    {
+      "name": "@olympus/ui",
+      "version": "0.2.13",
+      "file": "olympus-ui-0.2.13.tgz",
+      "sha256": "55a33b355931c90c6ff71cc6ff3da2b16a74669fd59b8f6632132de619cca319"
+    },
+    {
+      "name": "@olympus/charts",
+      "version": "0.0.17",
+      "file": "olympus-charts-0.0.17.tgz",
+      "sha256": "0f95d78dbdae77a5e4619d334687a05361c403b521042ec936ede00818cd9d6e"
+    },
+    {
+      "name": "@olympus/motion",
+      "version": "0.0.5",
+      "file": "olympus-motion-0.0.5.tgz",
+      "sha256": "3fca3a683fc5a846e481c117cd0b761aad016df850ad508cfa934a1d56dd1e42"
+    },
+    {
+      "name": "@olympus/tokens",
+      "version": "0.1.9",
+      "file": "olympus-tokens-0.1.9.tgz",
+      "sha256": "aa309a65feb4b2fd75e763029d931b30e6d55de1cdfadf794c160796aa9b9c46"
+    }
+  ]
+}

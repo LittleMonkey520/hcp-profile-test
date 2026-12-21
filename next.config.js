@@ -11,7 +11,7 @@ module.exports = phase => ({
     : '.next',
 })
 
-const { withOlympusPackageCompat } = require('./vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/next.cjs')
+const { withOlympusPackageCompat } = require('./vendor/olympus/adapters/dc30627c624f2b2dfb08d4a2f2245f613ca019c607142acab6938026bbd06e7f/next.cjs')
 const odsPreviousNextConfig = module.exports
 module.exports = (...args) => {
   const value = typeof odsPreviousNextConfig === 'function' ? odsPreviousNextConfig(...args) : odsPreviousNextConfig

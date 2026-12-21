@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c631f02038da62041c82e2ea71c6ecbf932861b7",
+  "packageReleaseId": "02d81a21787800cd2add14de55c37d744e27502512fb07d740ecc9f0d63da68a",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "aa26de23ec1b319c43762356bea2fe3715783633cedceea93536ba720d8692e8"
+    },
+    {
+      "path": "boundary.tsx",
+      "sha256": "900878ae1d7421ec7a3facb20b30b659d5f4a03df2f766a494e3e2d4a219f57a"
+    },
+    {
+      "path": "build-css.cjs",
+      "sha256": "7af474c8341abcf6dfad5e29b56e43227b1f605aa0d478f39355e00945304528"
+    },
+    {
+      "path": "next.cjs",
+      "sha256": "27e04ebbaf5501da0bc489330eb192c976edc246a6d7f8b5f391263426617dd8"
+    },
+    {
+      "path": "portal-original.d.ts",
+      "sha256": "e67ec33660471e5f1a800d3ebcf827a1fcc111dfe20ca4c6d7a0a5aa8ee69f34"
+    },
+    {
+      "path": "portal.tsx",
+      "sha256": "e98e69a7d6a9a460d365066e991bdaf9dcd205d7c365d412f419e5de64fccdef"
+    }
+  ],
+  "adapterId": "dc30627c624f2b2dfb08d4a2f2245f613ca019c607142acab6938026bbd06e7f"
+}

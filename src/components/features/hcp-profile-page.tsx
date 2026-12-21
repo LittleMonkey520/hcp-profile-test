@@ -790,7 +790,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       />
       {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
           <TabsList variant="line" aria-label="HCP intelligence views">
-            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
+            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id} className="data-[state=active]:text-foreground data-[state=active]:after:opacity-100">{tab.label}</TabsTrigger>)}
           </TabsList>
           <section aria-label="Intelligence reports" className="grid gap-4">
             {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
