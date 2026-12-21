@@ -221,13 +221,15 @@ interface AudiencePickerProps {
   onChange: (ids: AudienceId[]) => void
   emptyText?: string
   showLabel?: boolean
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
-function AudiencePicker({ id, label, selectedIds, onChange, emptyText = "Select segment", showLabel = true }: AudiencePickerProps) {
+function AudiencePicker({ id, label, selectedIds, onChange, emptyText = "Select segment", showLabel = true, open, onOpenChange }: AudiencePickerProps) {
   return (
     <div className="grid min-w-0 gap-1">
       {showLabel ? <span className="text-xs font-medium text-muted-foreground">{label}</span> : null}
-      <Select value={selectedIds[0]} onValueChange={(value) => onChange([value as AudienceId])}>
+      <Select value={selectedIds[0]} onValueChange={(value) => onChange([value as AudienceId])} open={open} onOpenChange={onOpenChange}>
         <SelectTrigger id={id} aria-label={label} className="w-full"><SelectValue placeholder={emptyText} /></SelectTrigger>
         <SelectContent position="popper"><SelectGroup>{audiences.map((audience) => <SelectItem key={audience.id} value={audience.id}>{audience.label}</SelectItem>)}</SelectGroup></SelectContent>
       </Select>
@@ -701,6 +703,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
   const [actionBarType, setActionBarType] = React.useState<"Default" | "Filter applied" | "Search">("Filter applied")
+  const [segmentPickerOpen, setSegmentPickerOpen] = React.useState(false)
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const selectedHcp = hcpProfiles.find((profile) => profile.id === selectedHcpId && profile.audienceIds.some((audienceId) => selectedIds.includes(audienceId)))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
@@ -745,10 +748,31 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     <Toggle aria-label="Show tabbed reports" iconPlaceholder={null} pressed={presentationMode === "tabs"} onPressedChange={() => setPresentationMode("tabs")}>Tabs</Toggle>
     <Toggle aria-label="Show all reports" iconPlaceholder={null} pressed={presentationMode === "all-data"} onPressedChange={() => setPresentationMode("all-data")}>All data</Toggle>
   </div>
+  const actionBar = <ActionBar
+    types={actionBarType}
+    onTypesChange={setActionBarType}
+    tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} open={segmentPickerOpen} onOpenChange={setSegmentPickerOpen} />}
+    separator={null}
+    button2={false}
+    slot3={false}
+    buttonGroup={<>
+      <ButtonGroup className="h-8 shrink-0 [&>button]:rounded-[var(--radius-lg)] [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-[var(--radius-lg)]!">
+        <Button variant="outline" size="icon" aria-label="Search" aria-expanded={actionBarType === "Search"} onClick={() => setActionBarType(actionBarType === "Search" ? "Default" : "Search")} className="size-8 border-r-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Search className="size-4" /></Button>
+        <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
+        <Button variant="outline" size="icon" aria-label="Filters" aria-expanded={actionBarType === "Filter applied"} onClick={() => setActionBarType(actionBarType === "Filter applied" ? "Default" : "Filter applied")} className="size-8 border-x-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><ListFilter className="size-4" /></Button>
+        <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
+        <Button variant="outline" size="icon" aria-label="More actions" disabled className="size-8 border-l-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Ellipsis className="size-4 opacity-50" /></Button>
+      </ButtonGroup>
+      {presentationMode === "all-data" ? <JumpToMenu /> : null}
+    </>}
+    slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
+    className="w-full"
+  />
 
   if (selectedIds.length === 0) {
     return (
-      <main className="flex min-h-full w-full flex-1 flex-col">
+      <main className="mx-auto flex min-h-full w-full max-w-7xl flex-1 flex-col gap-4 pb-4 pt-4">
+        {actionBar}
         <section className="flex min-h-0 flex-1 items-center justify-center" aria-labelledby="audience-selection-heading">
           <Empty className="max-w-md flex-none border-0 bg-transparent p-0">
             <EmptyHeader className="w-full max-w-xl">
@@ -757,7 +781,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
               <EmptyDescription>Select an audience to see its HCP profile</EmptyDescription>
             </EmptyHeader>
             <EmptyContent className="max-w-md items-stretch text-left">
-              <AudiencePicker id="segment-selection-start" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} emptyText="Select an audience" showLabel={false} />
+              <Button type="Outline" size="Small" onClick={() => setSegmentPickerOpen(true)}>Select audience</Button>
             </EmptyContent>
           </Empty>
         </section>
@@ -768,26 +792,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 pb-4 pt-4">
-      <ActionBar
-        types={actionBarType}
-        onTypesChange={setActionBarType}
-        tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} />}
-        separator={null}
-        button2={false}
-        slot3={false}
-        buttonGroup={<>
-          <ButtonGroup className="h-8 shrink-0 [&>button]:rounded-[var(--radius-lg)] [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-[var(--radius-lg)]!">
-            <Button variant="outline" size="icon" aria-label="Search" aria-expanded={actionBarType === "Search"} onClick={() => setActionBarType(actionBarType === "Search" ? "Default" : "Search")} className="size-8 border-r-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Search className="size-4" /></Button>
-            <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
-            <Button variant="outline" size="icon" aria-label="Filters" aria-expanded={actionBarType === "Filter applied"} onClick={() => setActionBarType(actionBarType === "Filter applied" ? "Default" : "Filter applied")} className="size-8 border-x-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><ListFilter className="size-4" /></Button>
-            <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
-            <Button variant="outline" size="icon" aria-label="More actions" disabled className="size-8 border-l-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Ellipsis className="size-4 opacity-50" /></Button>
-          </ButtonGroup>
-          {presentationMode === "all-data" ? <JumpToMenu /> : null}
-        </>}
-        slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
-        className="w-full"
-      />
+      {actionBar}
       {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
           <TabsList variant="line" aria-label="HCP intelligence views">
             {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id} className="data-[state=active]:text-foreground data-[state=active]:after:opacity-100">{tab.label}</TabsTrigger>)}
