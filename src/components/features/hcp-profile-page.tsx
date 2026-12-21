@@ -306,7 +306,7 @@ function JumpToMenu({ onJumpTo }: JumpToMenuProps) {
       trigger={<Button type="Outline" size="Small" aria-label="Jump to report section"><ListFilter aria-hidden="true" />Jump to<ChevronDown aria-hidden="true" /></Button>}
     >
       <div className="grid w-full gap-1" role="menu" aria-label="Jump to report section">
-        {allDataJumpItems.map((item) => <Button key={item.target} type="Ghost" size="Small" className="w-full justify-start" onClick={() => { onJumpTo(item.target); setOpen(false) }}>{item.label}</Button>)}
+        {allDataJumpItems.map((item) => <Button key={item.target} type="Ghost" size="Small" className="w-full justify-start" onClick={() => { setOpen(false); requestAnimationFrame(() => onJumpTo(item.target)) }}>{item.label}</Button>)}
       </div>
     </Popover>
   )
