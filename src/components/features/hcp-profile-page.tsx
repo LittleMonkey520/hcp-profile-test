@@ -101,7 +101,6 @@ const decileOptions = [
 ] as const
 
 const allDataJumpItems = [
-  { label: "Athena Brief", target: "#athena-brief-heading" },
   { label: "Audience at a glance", target: "#audience-at-a-glance" },
   { label: "Prescribing behavior & trends", target: "#prescribing-behavior-trends" },
   { label: "Media opportunities", target: "#media-opportunities" },
