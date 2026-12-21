@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BadgePlus, BookOpen, ChevronDown, HeartHandshake, Landmark, ListFilter, MapPin, MapPinned, PieChart as PieChartIcon, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
+import { BadgePlus, BookOpen, ChevronDown, Ellipsis, HeartHandshake, Landmark, ListFilter, MapPin, MapPinned, PieChart as PieChartIcon, Search, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars, SegmentedBar, Stat } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -13,6 +13,7 @@ import { Badge } from "@/components/zeta/content/badge"
 import { Input } from "@/components/zeta/forms/input"
 import { Toggle } from "@/components/zeta/forms/toggle"
 import { Popover } from "@/components/zeta/menus/popover"
+import { ButtonGroup, ButtonGroupSeparator } from "@/components/shadcn/button-group"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/shadcn/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@olympus/ui/shadcn/tabs"
@@ -699,6 +700,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [decile, setDecile] = React.useState("all")
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
+  const [actionBarType, setActionBarType] = React.useState<"Default" | "Filter applied" | "Search">("Filter applied")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const selectedHcp = hcpProfiles.find((profile) => profile.id === selectedHcpId && profile.audienceIds.some((audienceId) => selectedIds.includes(audienceId)))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
@@ -767,11 +769,22 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 pb-4 pt-4">
       <ActionBar
-        defaultTypes="Filter applied"
+        types={actionBarType}
+        onTypesChange={setActionBarType}
         tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} />}
         separator={null}
         button2={false}
-        slot3={presentationMode === "all-data" ? <JumpToMenu /> : false}
+        slot3={false}
+        buttonGroup={<>
+          <ButtonGroup className="h-8 shrink-0 [&>button]:rounded-[var(--radius-lg)] [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-[var(--radius-lg)]!">
+            <Button variant="outline" size="icon" aria-label="Search" aria-expanded={actionBarType === "Search"} onClick={() => setActionBarType(actionBarType === "Search" ? "Default" : "Search")} className="size-8 border-r-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Search className="size-4" /></Button>
+            <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
+            <Button variant="outline" size="icon" aria-label="Filters" aria-expanded={actionBarType === "Filter applied"} onClick={() => setActionBarType(actionBarType === "Filter applied" ? "Default" : "Filter applied")} className="size-8 border-x-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><ListFilter className="size-4" /></Button>
+            <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
+            <Button variant="outline" size="icon" aria-label="More actions" disabled className="size-8 border-l-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Ellipsis className="size-4 opacity-50" /></Button>
+          </ButtonGroup>
+          {presentationMode === "all-data" ? <JumpToMenu /> : null}
+        </>}
         slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full"
       />
