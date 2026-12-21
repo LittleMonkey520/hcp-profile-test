@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BadgePlus, BookOpen, ChevronDown, Ellipsis, HeartHandshake, Landmark, ListFilter, MapPin, MapPinned, PieChart as PieChartIcon, Search, ShoppingBag, TrendingUp, Tv, UsersRound, type LucideIcon } from "lucide-react"
+import { BadgePlus, BookOpen, ChevronDown, Ellipsis, HeartHandshake, Landmark, ListFilter, MapPin, MapPinned, PieChart as PieChartIcon, Plus, Search, ShoppingBag, TrendingUp, Tv, UsersRound, X, type LucideIcon } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars, SegmentedBar, Stat } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -291,6 +291,45 @@ function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }
       </div>
     </Popover>
   )
+}
+
+type AudienceFilterId = "decile" | "hcp"
+
+interface AddAudienceFilterProps {
+  activeFilters: readonly AudienceFilterId[]
+  onAdd: (filter: AudienceFilterId) => void
+}
+
+function AddAudienceFilter({ activeFilters, onAdd }: AddAudienceFilterProps) {
+  const [open, setOpen] = React.useState(false)
+  const options: readonly { id: AudienceFilterId; label: string }[] = [
+    { id: "decile", label: "Deciles" },
+    { id: "hcp", label: "Individual HCP" },
+  ]
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      align="start"
+      triggerButtonProps={{ variant: "outline", size: "xs" }}
+      trigger={<Button type="Outline" size="Extra Small" aria-label="Add filter"><Plus aria-hidden="true" />Filter</Button>}
+    >
+      <div className="grid w-full gap-1" role="menu" aria-label="Add audience filter">
+        {options.map((option) => <Button key={option.id} type="Ghost" size="Small" disabled={activeFilters.includes(option.id)} className="w-full justify-start" onClick={() => { onAdd(option.id); setOpen(false) }}>{option.label}</Button>)}
+      </div>
+    </Popover>
+  )
+}
+
+interface AppliedAudienceFilterProps {
+  label: string
+  onRemove: () => void
+  children: React.ReactNode
+}
+
+function AppliedAudienceFilter({ label, onRemove, children }: AppliedAudienceFilterProps) {
+  return <div className="flex items-center gap-1"><div>{children}</div><Button type="Secondary" size="Icon Extra Small" aria-label={`Remove ${label} filter`} onClick={onRemove}><X aria-hidden="true" /></Button></div>
 }
 
 function JumpToMenu() {
@@ -702,7 +741,8 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [decile, setDecile] = React.useState("all")
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
-  const [actionBarType, setActionBarType] = React.useState<"Default" | "Filter applied" | "Search">("Filter applied")
+  const [actionBarType, setActionBarType] = React.useState<"Default" | "Filter applied" | "Search">("Default")
+  const [activeFilters, setActiveFilters] = React.useState<AudienceFilterId[]>([])
   const [segmentPickerOpen, setSegmentPickerOpen] = React.useState(false)
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const selectedHcp = hcpProfiles.find((profile) => profile.id === selectedHcpId && profile.audienceIds.some((audienceId) => selectedIds.includes(audienceId)))
@@ -748,6 +788,11 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     <Toggle aria-label="Show tabbed reports" iconPlaceholder={null} pressed={presentationMode === "tabs"} onPressedChange={() => setPresentationMode("tabs")}>Tabs</Toggle>
     <Toggle aria-label="Show all reports" iconPlaceholder={null} pressed={presentationMode === "all-data"} onPressedChange={() => setPresentationMode("all-data")}>All data</Toggle>
   </div>
+  const removeFilter = (filter: AudienceFilterId) => {
+    setActiveFilters((current) => current.filter((item) => item !== filter))
+    if (filter === "decile") setDecile("all")
+    if (filter === "hcp") setSelectedHcpId(null)
+  }
   const actionBar = <ActionBar
     types={selectedIds.length === 0 && actionBarType === "Filter applied" ? "Default" : actionBarType}
     onTypesChange={setActionBarType}
@@ -765,7 +810,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       </ButtonGroup>
       {selectedIds.length > 0 && presentationMode === "all-data" ? <JumpToMenu /> : null}
     </>}
-    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div> : undefined}
+    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} />{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div> : undefined}
     className="w-full"
   />
 

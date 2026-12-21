@@ -135,3 +135,6 @@
 {"timestamp":"2026-12-21T20:50:34.371Z","prompt":"Picked element: hug the button","engine":"codex","model":"gpt-5.6-sol"}
 {"timestamp":"2026-12-21T20:55:02.920Z","prompt":"remove filters from the empty state","engine":"codex","model":"gpt-5.6-sol"}
 {"timestamp":"2026-12-21T20:58:12.027Z","prompt":"still show the filter button in between search and menu.  Hide \"Jump to\" from the first empty state","engine":"codex","model":"gpt-5.6-sol"}
+{"timestamp":"2026-12-21T21:06:46.279Z","prompt":"When audience is selected and data is populated, \n do not show all deciles and all hcp filter pills on screen. \nwhen filter button is clicked, show +filter button below and on click of +filter, show Deciles and Individual HCP as filtering options inside the popover menu ","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-21T21:07:06.246Z","prompt":"https://design.zetaglobal.net/storybook/?path=/docs/blocks-navigation-action-bar--docs","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-21T21:09:42.704Z","prompt":"add \"x\" remove icon next to All declies and all HCPs pills so the user can remove filtering \nhttps://design.zetaglobal.net/storybook/?path=/docs/blocks-navigation-action-bar--docs","engine":"codex","model":"gpt-5.6-terra"}
