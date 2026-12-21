@@ -749,7 +749,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     <Toggle aria-label="Show all reports" iconPlaceholder={null} pressed={presentationMode === "all-data"} onPressedChange={() => setPresentationMode("all-data")}>All data</Toggle>
   </div>
   const actionBar = <ActionBar
-    types={actionBarType}
+    types={selectedIds.length === 0 && actionBarType === "Filter applied" ? "Default" : actionBarType}
     onTypesChange={setActionBarType}
     tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} open={segmentPickerOpen} onOpenChange={setSegmentPickerOpen} />}
     separator={null}
@@ -759,13 +759,15 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       <ButtonGroup className="h-8 shrink-0 [&>button]:rounded-[var(--radius-lg)] [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-[var(--radius-lg)]!">
         <Button variant="outline" size="icon" aria-label="Search" aria-expanded={actionBarType === "Search"} onClick={() => setActionBarType(actionBarType === "Search" ? "Default" : "Search")} className="size-8 border-r-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Search className="size-4" /></Button>
         <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
-        <Button variant="outline" size="icon" aria-label="Filters" aria-expanded={actionBarType === "Filter applied"} onClick={() => setActionBarType(actionBarType === "Filter applied" ? "Default" : "Filter applied")} className="size-8 border-x-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><ListFilter className="size-4" /></Button>
-        <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
+        {selectedIds.length > 0 ? <>
+          <Button variant="outline" size="icon" aria-label="Filters" aria-expanded={actionBarType === "Filter applied"} onClick={() => setActionBarType(actionBarType === "Filter applied" ? "Default" : "Filter applied")} className="size-8 border-x-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><ListFilter className="size-4" /></Button>
+          <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
+        </> : null}
         <Button variant="outline" size="icon" aria-label="More actions" disabled className="size-8 border-l-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Ellipsis className="size-4 opacity-50" /></Button>
       </ButtonGroup>
       {presentationMode === "all-data" ? <JumpToMenu /> : null}
     </>}
-    slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
+    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div> : undefined}
     className="w-full"
   />
 
@@ -781,7 +783,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
               <EmptyDescription>Select an audience to see its HCP profile</EmptyDescription>
             </EmptyHeader>
             <EmptyContent className="max-w-md items-stretch text-left">
-              <Button type="Default" size="Small" onClick={() => setSegmentPickerOpen(true)}>Select audience</Button>
+              <Button type="Default" size="Small" className="self-center" onClick={() => setSegmentPickerOpen(true)}>Select audience</Button>
             </EmptyContent>
           </Empty>
         </section>
