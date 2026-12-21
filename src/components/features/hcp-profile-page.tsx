@@ -290,11 +290,7 @@ function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }
   )
 }
 
-interface JumpToMenuProps {
-  onJumpTo: (target: string) => void
-}
-
-function JumpToMenu({ onJumpTo }: JumpToMenuProps) {
+function JumpToMenu() {
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -305,7 +301,7 @@ function JumpToMenu({ onJumpTo }: JumpToMenuProps) {
       trigger={<Button type="Outline" size="Small" aria-label="Jump to report section"><ListFilter aria-hidden="true" />Jump to<ChevronDown aria-hidden="true" /></Button>}
     >
       <div className="grid w-full gap-1" role="menu" aria-label="Jump to report section">
-        {allDataJumpItems.map((item) => <Button key={item.target} type="Ghost" size="Small" className="w-full justify-start" onClick={() => { setOpen(false); requestAnimationFrame(() => onJumpTo(item.target)) }}>{item.label}</Button>)}
+        {allDataJumpItems.map((item) => <Button key={item.target} asChild type="Ghost" size="Small" className="w-full justify-start"><a href={item.target} onClick={() => setOpen(false)}>{item.label}</a></Button>)}
       </div>
     </Popover>
   )
@@ -775,7 +771,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         tabs={<AudiencePicker id="segment-selection" label="Segment selection" selectedIds={selectedIds} onChange={setSelectedIds} showLabel={false} />}
         separator={null}
         button2={false}
-        slot3={presentationMode === "all-data" ? <JumpToMenu onJumpTo={(target) => document.querySelector(target)?.scrollIntoView({ behavior: "smooth", block: "start" })} /> : false}
+        slot3={presentationMode === "all-data" ? <JumpToMenu /> : false}
         slot2={<div className="flex w-full flex-wrap items-center gap-2"><DecileFilter value={decile} onChange={setDecile} /><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></div>}
         className="w-full"
       />
