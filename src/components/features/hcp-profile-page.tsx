@@ -703,7 +703,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
   const [decile, setDecile] = React.useState("all")
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
-  const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("tabs")
+  const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
   const selected = audiences.filter((audience) => selectedIds.includes(audience.id))
   const selectedHcp = hcpProfiles.find((profile) => profile.id === selectedHcpId && profile.audienceIds.some((audienceId) => selectedIds.includes(audienceId)))
   const hcpCount = selected.reduce((sum, audience) => sum + audience.hcpCount, 0)
@@ -783,7 +783,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       />
       {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
           <TabsList variant="line" aria-label="HCP intelligence views">
-            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id} className="data-[state=active]:text-foreground data-[state=active]:after:bg-foreground data-[state=active]:after:opacity-100">{tab.label}</TabsTrigger>)}
+            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
           </TabsList>
           <section aria-label="Intelligence reports" className="grid gap-4">
             {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
