@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BadgePlus, BookOpen, ChevronDown, Ellipsis, HeartHandshake, Landmark, ListFilter, MapPin, MapPinned, PieChart as PieChartIcon, Plus, Search, ShoppingBag, TrendingUp, Tv, UsersRound, X, type LucideIcon } from "lucide-react"
+import { BadgePlus, BookOpen, Ellipsis, HeartHandshake, Landmark, ListFilter, MapPin, MapPinned, PieChart as PieChartIcon, Plus, Search, ShoppingBag, TrendingUp, Tv, UsersRound, X, type LucideIcon } from "lucide-react"
 import { BarChart, ChartCard, GeoMap, LineChart, PieChart, RankedBars, SegmentedBar, Stat } from "@olympus/charts"
 import { OlympusPackageBoundary } from "@/../vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary"
 import { LucideSparklesFigma } from "@/components/zeta/assets/lucide-sparkles-figma"
@@ -106,13 +106,6 @@ const dateOptions = [
   { value: "30-days", label: "Last 30 days" },
   { value: "90-days", label: "Last 90 days" },
   { value: "12-months", label: "Last 12 months" },
-] as const
-
-const allDataJumpItems = [
-  { label: "Audience at a glance", target: "#audience-at-a-glance" },
-  { label: "Prescribing behavior & trends", target: "#prescribing-behavior-trends" },
-  { label: "Media opportunities", target: "#media-opportunities" },
-  { label: "Blue Jean Moments", target: "#blue-jean-moments" },
 ] as const
 
 const providerComposition = [
@@ -359,23 +352,6 @@ interface AppliedAudienceFilterProps {
 
 function AppliedAudienceFilter({ label, onRemove, children }: AppliedAudienceFilterProps) {
   return <div className="flex items-center gap-1"><div>{children}</div><Button type="Secondary" size="Icon Extra Small" aria-label={`Remove ${label} filter`} onClick={onRemove}><X aria-hidden="true" /></Button></div>
-}
-
-function JumpToMenu() {
-  const [open, setOpen] = React.useState(false)
-
-  return (
-    <Popover
-      open={open}
-      onOpenChange={setOpen}
-      triggerButtonProps={{ variant: "outline", size: "sm" }}
-      trigger={<Button type="Outline" size="Small" aria-label="Jump to report section"><ListFilter aria-hidden="true" />Jump to<ChevronDown aria-hidden="true" /></Button>}
-    >
-      <div className="grid w-full gap-1" role="menu" aria-label="Jump to report section">
-        {allDataJumpItems.map((item) => <Button key={item.target} asChild type="Ghost" size="Small" className="w-full justify-start"><a href={item.target} onClick={() => setOpen(false)}>{item.label}</a></Button>)}
-      </div>
-    </Popover>
-  )
 }
 
 interface ReportCardProps {
@@ -839,7 +815,6 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         <ButtonGroupSeparator className="my-0 h-full w-px self-stretch data-vertical:my-0" />
         <Button variant="outline" size="icon" aria-label="More actions" disabled className="size-8 border-l-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Ellipsis className="size-4 opacity-50" /></Button>
       </ButtonGroup>
-      {selectedIds.length > 0 && presentationMode === "all-data" ? <JumpToMenu /> : null}
     </>}
     slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} />{activeFilters.includes("date") ? <AppliedAudienceFilter label="date" onRemove={() => removeFilter("date")}><DateFilter value={dateRange} onChange={setDateRange} /></AppliedAudienceFilter> : null}{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div> : undefined}
     className="w-full"
