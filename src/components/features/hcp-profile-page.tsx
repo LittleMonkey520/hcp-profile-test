@@ -353,8 +353,8 @@ function AddAudienceFilter({ activeFilters, onAdd, onApplyDate }: AddAudienceFil
       open={open}
       onOpenChange={handleOpenChange}
       align="start"
-      triggerButtonProps={{ variant: "outline", size: "xs", className: "h-6 gap-1.5 rounded-[var(--radius-md)] border-input bg-[hsl(var(--custom-bg-input-30))] px-2 text-xs leading-3 font-normal shadow-xs" }}
-      trigger={<Button variant="outline" size="xs" aria-label="Add filter" className="h-6 gap-1.5 rounded-[var(--radius-md)] border-input bg-[hsl(var(--custom-bg-input-30))] px-2 text-xs leading-3 font-normal shadow-xs"><Plus className="size-4" aria-hidden="true" />Filter</Button>}
+      triggerButtonProps={{ variant: "outline", size: "xs", "aria-label": "Add filter", className: "h-6 gap-1.5 rounded-[var(--radius-md)] border-input bg-[hsl(var(--custom-bg-input-30))] px-2 text-xs leading-3 font-normal shadow-xs" }}
+      trigger={<><Plus className="size-4" aria-hidden="true" />Filter</>}
     >
       {view === "menu" ? <div className="grid w-full gap-1" role="menu" aria-label="Add audience filter">
         {options.map((option) => <Button key={option.id} type="Ghost" size="Small" disabled={activeFilters.includes(option.id)} className="w-full justify-start" onClick={() => { if (option.id === "date") { setView("date"); return }; onAdd(option.id); setOpen(false) }}>{option.label}</Button>)}

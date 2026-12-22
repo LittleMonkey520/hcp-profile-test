@@ -1,82 +1,60 @@
 {
-  "tag": "button",
+  "tag": "div",
   "hasElementChildren": true,
   "id": null,
   "classes": [
-    "group/button",
+    "group/tabs-list",
     "inline-flex",
-    "shrink-0",
+    "w-fit",
     "items-center",
     "justify-center",
-    "border",
-    "bg-clip-padding",
-    "whitespace-nowrap",
-    "transition-all",
-    "outline-none",
-    "select-none",
-    "focus-visible:border-ring",
-    "focus-visible:ring-3",
-    "focus-visible:ring-ring/50",
-    "active:not-aria-[haspopup]:translate-y-px",
-    "disabled:pointer-events-none",
-    "disabled:opacity-50",
-    "aria-invalid:border-destructive",
-    "aria-invalid:ring-3",
-    "aria-invalid:ring-destructive/20",
-    "dark:aria-invalid:border-destructive/50",
-    "dark:aria-invalid:ring-destructive/40",
-    "[&_svg]:pointer-events-none",
-    "[&_svg]:shrink-0",
-    "hover:bg-muted",
-    "hover:text-foreground",
-    "aria-expanded:bg-muted",
-    "aria-expanded:text-foreground",
-    "dark:border-input",
-    "dark:bg-input/30",
-    "dark:hover:bg-input/50",
-    "in-data-[slot=button-group]:rounded-md",
-    "has-data-[icon=inline-end]:pr-1.5",
-    "has-data-[icon=inline-start]:pl-1.5",
-    "[&_svg:not([class*='size-'])]:size-3",
-    "h-6",
-    "gap-1.5",
-    "rounded-[var(--radius-md)]",
-    "border-input",
-    "bg-[hsl(var(--custom-bg-input-30))]",
-    "px-2",
-    "text-xs",
-    "leading-3",
-    "font-normal",
-    "shadow-xs"
+    "rounded-lg",
+    "p-[3px]",
+    "text-muted-foreground",
+    "group-data-horizontal/tabs:h-9",
+    "group-data-vertical/tabs:h-fit",
+    "group-data-vertical/tabs:flex-col",
+    "data-[variant=line]:rounded-none",
+    "bg-muted"
   ],
-  "text": "Filter",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > div.py-4 > div:nth-of-type(1) > div.flex.max-w-full.flex-col > div.flex.h-6.w-full:nth-of-type(3) > div.flex.min-w-0.items-center > button.group\\/button.inline-flex.shrink-0",
+  "text": "State City",
+  "ariaLabel": "Geographic view",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > div.py-4 > div:nth-of-type(4) > section.grid.gap-8 > div.grid.gap-8 > section.grid.gap-4:nth-of-type(1) > div.grid.gap-4.lg\\:grid-cols-2:nth-of-type(2) > div.block.w-full:nth-of-type(2) > div.flex.flex-col.overflow-clip > div.min-h-0.flex-1.overflow-auto:nth-of-type(2) > div.flex.w-full.flex-col > div.flex.min-h-5.flex-wrap:nth-of-type(1) > div.group\\/tabs.flex.gap-2 > div.group\\/tabs-list.inline-flex.w-fit",
   "testId": null,
-  "path": "body > div > div > main > div > div > div > div > div > div > div > button",
-  "outerHtml": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" data-slot=\"button\" data-variant=\"outline\" data-size=\"xs\" class=\"group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-d…",
+  "path": "section#audience-at-a-glance > div > div > div > div > div > div > div > div",
+  "outerHtml": "<div role=\"tablist\" aria-orientation=\"horizontal\" data-slot=\"tabs-list\" data-variant=\"default\" class=\"group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-9 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none bg-muted\" aria-label=\"Geographic view\" tabindex=\"0\" data-orientation=\"horizontal\" style=\"outline: none;\"><button type=\"button\" role=\"tab\" aria-sel…",
   "rect": {
-    "x": 195,
-    "y": 145,
-    "width": 87,
-    "height": 24
+    "x": 1657,
+    "y": 486,
+    "width": 100,
+    "height": 36
   },
   "url": "http://127.0.0.1:3000/",
-  "pickedAt": "2026-12-22T19:13:29.411Z",
-  "reactComponent": "Popover",
+  "pickedAt": "2026-12-22T19:17:30.715Z",
+  "reactComponent": "TabsList",
   "reactComponentChain": [
-    "Primitive.button",
-    "Primitive.div.Slot",
     "Primitive.div",
-    "PopperAnchor",
-    "PopoverTrigger",
-    "Slot.Slot",
-    "Button",
-    "PopoverProvider",
-    "PopperProvider",
-    "Popper",
-    "Popover",
-    "AddAudienceFilter",
-    "ActionBar",
+    "Primitive.div.Slot",
+    "RovingFocusGroupProvider",
+    "RovingFocusGroupImpl",
+    "RovingFocusGroupCollectionSlot.Slot",
+    "RovingFocusGroupCollectionSlot",
+    "RovingFocusGroupCollectionProviderProvider",
+    "RovingFocusGroupCollectionProvider",
+    "RovingFocusGroup",
+    "TabsList",
+    "TabsProvider",
+    "Tabs",
+    "ChartLegendLayout",
+    "GeoMap",
+    "Card",
+    "CardShell",
+    "ChartCard",
+    "OlympusPackageBoundary",
+    "PackageChartBoundary",
+    "StateMapCard",
+    "ProfileInsights",
+    "AllInsights",
     "GridItem",
     "Grid",
     "HcpProfilePage",
@@ -106,17 +84,23 @@
     "RootErrorBoundary",
     "AppRouter",
     "ServerRoot",
-    "Root"
+    "Root",
+    "Primitive.button",
+    "Primitive.span.Slot",
+    "Primitive.span",
+    "RovingFocusGroupCollectionItemSlot.Slot",
+    "RovingFocusGroupCollectionItemSlot",
+    "RovingFocusGroupItem",
+    "TabsTrigger"
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "Primitive.button",
-  "sourceFile": "src/components/shadcn/popover.tsx",
-  "sourceLine": 17,
+  "exactNodeOwner": "Primitive.div",
+  "sourceFile": "src/components/features/hcp-profile-page.tsx",
+  "sourceLine": 566,
   "dataAttributes": {
-    "data-state": "closed",
-    "data-slot": "button",
-    "data-variant": "outline",
-    "data-size": "xs"
+    "data-slot": "tabs-list",
+    "data-variant": "default",
+    "data-orientation": "horizontal"
   },
   "isDesignSystemSource": false,
   "reactSourceChain": [
@@ -126,7 +110,7 @@
       "sourceLine": null
     },
     {
-      "component": "Primitive.button",
+      "component": "Primitive.div",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -141,29 +125,74 @@
       "sourceLine": null
     },
     {
-      "component": "PopperAnchor",
+      "component": null,
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "PopoverTrigger",
-      "sourceFile": "src/components/shadcn/popover.tsx",
-      "sourceLine": 17
+      "component": "RovingFocusGroupProvider",
+      "sourceFile": null,
+      "sourceLine": null
     },
     {
-      "component": "PopoverTrigger",
-      "sourceFile": "src/components/zeta/menus/popover.tsx",
-      "sourceLine": 55
+      "component": "RovingFocusGroupImpl",
+      "sourceFile": null,
+      "sourceLine": null
     },
     {
-      "component": "Slot.Slot",
-      "sourceFile": "src/components/shadcn/button.tsx",
-      "sourceLine": 57
+      "component": "RovingFocusGroupCollectionSlot.Slot",
+      "sourceFile": null,
+      "sourceLine": null
     },
     {
-      "component": "Button",
-      "sourceFile": "src/components/zeta/menus/popover.tsx",
-      "sourceLine": 54
+      "component": "RovingFocusGroupCollectionSlot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionProviderProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroup",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsList",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsList",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 566
+    },
+    {
+      "component": "Primitive.div",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Tabs",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Tabs",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 566
     },
     {
       "component": null,
@@ -171,64 +200,109 @@
       "sourceLine": null
     },
     {
-      "component": "PopoverProvider",
+      "component": null,
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "PopperProvider",
+      "component": "ChartLegendLayout",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "Popper",
-      "sourceFile": null,
-      "sourceLine": null
-    },
-    {
-      "component": "Popover",
-      "sourceFile": "src/components/shadcn/popover.tsx",
-      "sourceLine": 11
-    },
-    {
-      "component": "Popover",
-      "sourceFile": "src/components/zeta/menus/popover.tsx",
-      "sourceLine": 53
-    },
-    {
-      "component": "Popover",
+      "component": "GeoMap",
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 352
+      "sourceLine": 577
     },
     {
-      "component": "AddAudienceFilter",
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Card",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "CardShell",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "ChartCard",
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 855
+      "sourceLine": 569
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "OlympusPackageBoundary",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 68
+    },
+    {
+      "component": "PackageChartBoundary",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 569
+    },
+    {
+      "component": "StateMapCard",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 608
     },
     {
       "component": null,
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 855
+      "sourceLine": 606
     },
     {
       "component": null,
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 855
+      "sourceLine": 604
+    },
+    {
+      "component": "ProfileInsights",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 750
     },
     {
       "component": null,
-      "sourceFile": "src/components/zeta/buttons/action-bar.tsx",
-      "sourceLine": 115
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 750
     },
     {
-      "component": "ActionBar",
-      "sourceFile": null,
-      "sourceLine": null
+      "component": "AllInsights",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 895
+    },
+    {
+      "component": null,
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 895
+    },
+    {
+      "component": null,
+      "sourceFile": "src/components/zeta/layouts/grid.tsx",
+      "sourceLine": 151
     },
     {
       "component": "GridItem",
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 888
     },
     {
       "component": "Grid",
@@ -411,24 +485,49 @@
       "sourceLine": null
     },
     {
-      "component": null,
-      "sourceFile": "src/components/shadcn/button.tsx",
-      "sourceLine": 57
+      "component": "Primitive.button",
+      "sourceFile": null,
+      "sourceLine": null
     },
     {
-      "component": "Button",
-      "sourceFile": "src/components/zeta/buttons/button.tsx",
-      "sourceLine": 50
+      "component": "Primitive.span.Slot",
+      "sourceFile": null,
+      "sourceLine": null
     },
     {
-      "component": "Button",
+      "component": "Primitive.span",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionItemSlot.Slot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionItemSlot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupItem",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsTrigger",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsTrigger",
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
-      "sourceLine": 357
+      "sourceLine": 566
     }
   ],
   "exactComponentChain": [
     {
-      "component": "Primitive.button",
+      "component": "Primitive.div",
       "callsiteFile": null,
       "callsiteLine": null,
       "callsiteOwner": "Primitive.div.Slot",
@@ -445,104 +544,174 @@
       "component": "Primitive.div",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "PopperAnchor",
+      "callsiteOwner": "RovingFocusGroupImpl",
       "isHostRoot": true
     },
     {
-      "component": "PopperAnchor",
+      "component": "RovingFocusGroupProvider",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "PopoverTrigger",
+      "callsiteOwner": "RovingFocusGroupImpl",
       "isHostRoot": true
     },
     {
-      "component": "PopoverTrigger",
-      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/shadcn/popover.tsx",
-      "callsiteLine": 17,
-      "callsiteOwner": "PopoverTrigger",
-      "isHostRoot": true
-    },
-    {
-      "component": "PopoverTrigger",
-      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/zeta/menus/popover.tsx",
-      "callsiteLine": 55,
-      "callsiteOwner": "Slot.Slot",
-      "isHostRoot": true
-    },
-    {
-      "component": "Slot.Slot",
-      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/shadcn/button.tsx",
-      "callsiteLine": 57,
-      "callsiteOwner": "Button",
-      "isHostRoot": true
-    },
-    {
-      "component": "Button",
-      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/zeta/menus/popover.tsx",
-      "callsiteLine": 54,
-      "callsiteOwner": "Popover",
-      "isHostRoot": true
-    },
-    {
-      "component": "PopoverProvider",
+      "component": "RovingFocusGroupImpl",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "Popover",
+      "callsiteOwner": "RovingFocusGroupCollectionSlot.Slot",
       "isHostRoot": true
     },
     {
-      "component": "PopperProvider",
+      "component": "RovingFocusGroupCollectionSlot.Slot",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "Popper",
+      "callsiteOwner": "RovingFocusGroupCollectionSlot",
       "isHostRoot": true
     },
     {
-      "component": "Popper",
+      "component": "RovingFocusGroupCollectionSlot",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "Popover",
+      "callsiteOwner": "RovingFocusGroup",
       "isHostRoot": true
     },
     {
-      "component": "Popover",
-      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/shadcn/popover.tsx",
-      "callsiteLine": 11,
-      "callsiteOwner": "Popover",
+      "component": "RovingFocusGroupCollectionProviderProvider",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroupCollectionProvider",
       "isHostRoot": true
     },
     {
-      "component": "Popover",
-      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/zeta/menus/popover.tsx",
-      "callsiteLine": 53,
-      "callsiteOwner": "Popover",
+      "component": "RovingFocusGroupCollectionProvider",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroup",
       "isHostRoot": true
     },
     {
-      "component": "Popover",
+      "component": "RovingFocusGroup",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "TabsList",
+      "isHostRoot": true
+    },
+    {
+      "component": "TabsList",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "TabsList",
+      "isHostRoot": true
+    },
+    {
+      "component": "TabsList",
       "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
-      "callsiteLine": 352,
-      "callsiteOwner": "AddAudienceFilter",
+      "callsiteLine": 566,
+      "callsiteOwner": "StateMapCard",
       "isHostRoot": true
     },
     {
-      "component": "AddAudienceFilter",
-      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
-      "callsiteLine": 855,
-      "callsiteOwner": "HcpProfilePage",
-      "isHostRoot": true
-    },
-    {
-      "component": "ActionBar",
+      "component": "Primitive.div",
       "callsiteFile": null,
       "callsiteLine": null,
+      "callsiteOwner": "Tabs",
+      "isHostRoot": false
+    },
+    {
+      "component": "TabsProvider",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "Tabs",
+      "isHostRoot": false
+    },
+    {
+      "component": "Tabs",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "Tabs",
+      "isHostRoot": false
+    },
+    {
+      "component": "Tabs",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 566,
+      "callsiteOwner": "StateMapCard",
+      "isHostRoot": false
+    },
+    {
+      "component": "ChartLegendLayout",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "GeoMap",
+      "isHostRoot": false
+    },
+    {
+      "component": "GeoMap",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 577,
+      "callsiteOwner": "StateMapCard",
+      "isHostRoot": false
+    },
+    {
+      "component": "Card",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "CardShell",
+      "isHostRoot": false
+    },
+    {
+      "component": "CardShell",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "ChartCard",
+      "isHostRoot": false
+    },
+    {
+      "component": "ChartCard",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 569,
+      "callsiteOwner": "StateMapCard",
+      "isHostRoot": false
+    },
+    {
+      "component": "OlympusPackageBoundary",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 68,
+      "callsiteOwner": "PackageChartBoundary",
+      "isHostRoot": false
+    },
+    {
+      "component": "PackageChartBoundary",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 569,
+      "callsiteOwner": "StateMapCard",
+      "isHostRoot": false
+    },
+    {
+      "component": "StateMapCard",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 608,
+      "callsiteOwner": "ProfileInsights",
+      "isHostRoot": false
+    },
+    {
+      "component": "ProfileInsights",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 750,
+      "callsiteOwner": "AllInsights",
+      "isHostRoot": false
+    },
+    {
+      "component": "AllInsights",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 895,
       "callsiteOwner": "HcpProfilePage",
       "isHostRoot": false
     },
     {
       "component": "GridItem",
-      "callsiteFile": null,
-      "callsiteLine": null,
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 888,
       "callsiteOwner": "HcpProfilePage",
       "isHostRoot": false
     },
@@ -884,281 +1053,253 @@
     }
   ],
   "textEditPolicy": "freeform",
-  "ownerComponent": "AddAudienceFilter",
+  "ownerComponent": "PackageChartBoundary",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 352,
+  "ownerSourceLine": 566,
   "componentBoundaryHasDesignSystem": true,
   "componentBoundary": "instance",
   "componentApiChain": [
     {
-      "component": "PopoverTrigger",
-      "sourceFile": "node_modules/@radix-ui/react-popover/dist/popover.d.mts",
+      "component": "TabsList",
+      "sourceFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
       "props": [
-        "asChild"
+        "loop",
+        "asChild",
+        "variant"
       ],
       "propConstraints": {
+        "loop": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean"
+        },
         "asChild": {
           "allowedValues": [
             "true",
             "false"
           ],
           "kind": "boolean"
-        }
-      }
-    },
-    {
-      "component": "Button",
-      "sourceFile": "src/components/shadcn/button.tsx",
-      "props": [
-        "disabled",
-        "formNoValidate",
-        "autoFocus",
-        "hidden",
-        "title",
-        "itemScope",
-        "aria-label",
-        "variant",
-        "size",
-        "asChild"
-      ],
-      "propConstraints": {
-        "disabled": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "formNoValidate": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "autoFocus": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "hidden": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "title": {
-          "allowedValues": [],
-          "kind": "string"
-        },
-        "itemScope": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "aria-label": {
-          "allowedValues": [],
-          "kind": "string"
         },
         "variant": {
           "allowedValues": [
-            "link",
-            "default",
-            "outline",
-            "secondary",
-            "ghost",
-            "destructive"
+            "line",
+            "default"
           ],
-          "kind": "enum",
-          "defaultValue": "default"
+          "kind": "enum"
+        }
+      },
+      "instanceFile": "src/components/features/hcp-profile-page.tsx",
+      "instanceLine": 566,
+      "instanceValues": {
+        "loop": "__unset__",
+        "asChild": "__unset__",
+        "variant": "__unset__"
+      }
+    },
+    {
+      "component": "Tabs",
+      "sourceFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
+      "props": [
+        "value",
+        "defaultValue",
+        "onValueChange",
+        "orientation",
+        "dir",
+        "activationMode",
+        "asChild"
+      ],
+      "propConstraints": {
+        "value": {
+          "allowedValues": [],
+          "kind": "string"
         },
-        "size": {
+        "defaultValue": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "orientation": {
           "allowedValues": [
-            "default",
-            "xs",
-            "sm",
-            "lg",
-            "icon",
-            "icon-xs",
-            "icon-sm",
-            "icon-lg"
+            "horizontal",
+            "vertical"
           ],
-          "kind": "enum",
-          "defaultValue": "default"
+          "kind": "enum"
+        },
+        "dir": {
+          "allowedValues": [
+            "ltr",
+            "rtl"
+          ],
+          "kind": "enum"
+        },
+        "activationMode": {
+          "allowedValues": [
+            "manual",
+            "automatic"
+          ],
+          "kind": "enum"
         },
         "asChild": {
           "allowedValues": [
             "true",
             "false"
           ],
-          "kind": "boolean",
-          "defaultValue": "false"
+          "kind": "boolean"
         }
       }
     },
     {
-      "component": "Popover",
-      "sourceFile": "src/components/zeta/menus/popover.tsx",
+      "component": "GeoMap",
+      "sourceFile": "node_modules/@olympus/charts/packages/charts/src/components/geo-map.d.ts",
+      "props": [
+        "data",
+        "type",
+        "domain",
+        "scale",
+        "callouts",
+        "legend",
+        "legendPosition",
+        "valueLabel",
+        "controls",
+        "formatValue",
+        "height",
+        "label",
+        "className"
+      ],
+      "propConstraints": {
+        "scale": {
+          "allowedValues": [
+            "ramp",
+            "thermal"
+          ],
+          "kind": "enum"
+        },
+        "legend": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean"
+        },
+        "type": {
+          "allowedValues": [
+            "us",
+            "world"
+          ],
+          "kind": "enum"
+        },
+        "legendPosition": {
+          "allowedValues": [
+            "bottom",
+            "right"
+          ],
+          "kind": "enum"
+        },
+        "valueLabel": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "controls": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "label": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "className": {
+          "allowedValues": [],
+          "kind": "string"
+        }
+      }
+    },
+    {
+      "component": "ChartCard",
+      "sourceFile": "node_modules/@olympus/charts/packages/charts/src/components/chart-card.d.ts",
       "props": [
         "title",
-        "autoFocus",
-        "hidden",
-        "itemScope",
-        "aria-label",
-        "asChild",
-        "side",
-        "sideOffset",
-        "align",
-        "alignOffset",
-        "arrowPadding",
-        "avoidCollisions",
-        "collisionBoundary",
-        "collisionPadding",
-        "sticky",
-        "hideWhenDetached",
-        "updatePositionStrategy",
-        "deferPointerDownOutside",
-        "onEscapeKeyDown",
-        "onPointerDownOutside",
-        "onFocusOutside",
-        "onInteractOutside",
-        "onOpenAutoFocus",
-        "onCloseAutoFocus",
-        "forceMount",
-        "open",
-        "defaultOpen",
-        "onOpenChange",
-        "modal",
+        "subtitle",
+        "icon",
+        "kpi",
+        "stats",
+        "insight",
+        "updated",
         "children",
-        "trigger",
-        "triggerButtonProps",
-        "triggerButtonProps.variant",
-        "triggerButtonProps.size"
+        "className",
+        "kpi.label",
+        "kpi.value",
+        "kpi.delta",
+        "kpi.direction",
+        "kpi.tone",
+        "kpi.deltaLabel"
       ],
       "propConstraints": {
         "title": {
           "allowedValues": [],
           "kind": "string"
         },
-        "autoFocus": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "hidden": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "itemScope": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "defaultValue": "false"
-        },
-        "aria-label": {
+        "subtitle": {
           "allowedValues": [],
           "kind": "string"
         },
-        "asChild": {
+        "icon": {
           "allowedValues": [
             "true",
             "false"
           ],
-          "kind": "boolean"
+          "kind": "visibility",
+          "requiresContent": true
         },
-        "side": {
+        "kpi.label": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "kpi.value": {
           "allowedValues": [
-            "top",
-            "right",
-            "bottom",
-            "left"
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "kpi.delta": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "kpi.direction": {
+          "allowedValues": [
+            "up",
+            "down"
           ],
           "kind": "enum"
         },
-        "align": {
+        "kpi.tone": {
           "allowedValues": [
-            "center",
-            "start",
-            "end"
-          ],
-          "kind": "enum",
-          "defaultValue": "center"
-        },
-        "avoidCollisions": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean"
-        },
-        "sticky": {
-          "allowedValues": [
-            "partial",
-            "always"
+            "positive",
+            "negative"
           ],
           "kind": "enum"
         },
-        "hideWhenDetached": {
+        "kpi.deltaLabel": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "insight": {
           "allowedValues": [
             "true",
             "false"
           ],
-          "kind": "boolean"
+          "kind": "visibility",
+          "requiresContent": true
         },
-        "updatePositionStrategy": {
-          "allowedValues": [
-            "always",
-            "optimized"
-          ],
-          "kind": "enum"
-        },
-        "deferPointerDownOutside": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean"
-        },
-        "open": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean",
-          "interactiveChangeProp": "onOpenChange"
-        },
-        "defaultOpen": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean"
-        },
-        "modal": {
-          "allowedValues": [
-            "true",
-            "false"
-          ],
-          "kind": "boolean"
+        "updated": {
+          "allowedValues": [],
+          "kind": "string"
         },
         "children": {
           "allowedValues": [
@@ -1168,7 +1309,37 @@
           "kind": "visibility",
           "requiresContent": true
         },
-        "trigger": {
+        "className": {
+          "allowedValues": [],
+          "kind": "string"
+        }
+      }
+    },
+    {
+      "component": "OlympusPackageBoundary",
+      "sourceFile": "vendor/olympus/adapters/b467a4e7688da47efdd8e2fd9bfdb81e3a7070172a72bbf46acb290f786c0793/boundary.tsx",
+      "props": [
+        "brand",
+        "theme",
+        "children",
+        "className"
+      ],
+      "propConstraints": {
+        "brand": {
+          "allowedValues": [
+            "zeta",
+            "athenaos"
+          ],
+          "kind": "enum"
+        },
+        "theme": {
+          "allowedValues": [
+            "light",
+            "dark"
+          ],
+          "kind": "enum"
+        },
+        "children": {
           "allowedValues": [
             "true",
             "false"
@@ -1176,82 +1347,122 @@
           "kind": "visibility",
           "requiresContent": true
         },
-        "triggerButtonProps.variant": {
-          "allowedValues": [
-            "link",
-            "default",
-            "outline",
-            "secondary",
-            "ghost",
-            "destructive"
-          ],
-          "kind": "enum",
-          "defaultValue": "default"
-        },
-        "triggerButtonProps.size": {
-          "allowedValues": [
-            "default",
-            "xs",
-            "sm",
-            "lg",
-            "icon",
-            "icon-xs",
-            "icon-sm",
-            "icon-lg"
-          ],
-          "kind": "enum",
-          "defaultValue": "default"
+        "className": {
+          "allowedValues": [],
+          "kind": "string"
         }
-      },
-      "instanceFile": "src/components/features/hcp-profile-page.tsx",
-      "instanceLine": 352,
-      "instanceValues": {
-        "title": "__unset__",
-        "autoFocus": "false",
-        "hidden": "false",
-        "itemScope": "false",
-        "aria-label": "__unset__",
-        "asChild": "__unset__",
-        "side": "__unset__",
-        "align": "start",
-        "avoidCollisions": "__unset__",
-        "sticky": "__unset__",
-        "hideWhenDetached": "__unset__",
-        "updatePositionStrategy": "__unset__",
-        "deferPointerDownOutside": "__unset__",
-        "open": "__computed__",
-        "defaultOpen": "__unset__",
-        "modal": "__unset__",
-        "trigger": "true",
-        "triggerButtonProps.variant": "outline",
-        "triggerButtonProps.size": "xs"
-      },
-      "instancePropLabels": {
-        "open": "Initially open"
       }
     },
     {
-      "component": "AddAudienceFilter",
+      "component": "PackageChartBoundary",
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
       "props": [
-        "activeFilters",
-        "onAdd",
-        "onApplyDate"
+        "children",
+        "className"
+      ],
+      "propConstraints": {
+        "children": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "className": {
+          "allowedValues": [],
+          "kind": "string"
+        }
+      }
+    },
+    {
+      "component": "StateMapCard",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "props": []
+    },
+    {
+      "component": "ProfileInsights",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "props": [
+        "hcpCount"
+      ]
+    },
+    {
+      "component": "AllInsights",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "props": [
+        "hcpCount"
+      ]
+    },
+    {
+      "component": "GridItem",
+      "sourceFile": "src/components/zeta/layouts/grid.tsx",
+      "props": [
+        "responsive",
+        "span",
+        "start"
       ]
     },
     {
       "component": "HcpProfilePage",
       "sourceFile": "src/components/features/hcp-profile-page.tsx",
       "props": []
+    },
+    {
+      "component": "TabsTrigger",
+      "sourceFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
+      "props": [
+        "value",
+        "asChild"
+      ],
+      "propConstraints": {
+        "value": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "asChild": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean"
+        }
+      },
+      "instanceFile": "src/components/features/hcp-profile-page.tsx",
+      "instanceLine": 566,
+      "instanceValues": {}
+    },
+    {
+      "component": "TabsTrigger",
+      "sourceFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
+      "props": [
+        "value",
+        "asChild"
+      ],
+      "propConstraints": {
+        "value": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "asChild": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean"
+        }
+      },
+      "instanceFile": "src/components/features/hcp-profile-page.tsx",
+      "instanceLine": 566,
+      "instanceValues": {}
     }
   ],
   "configurableProps": [
-    "asChild"
+    "loop",
+    "asChild",
+    "variant"
   ],
-  "catalogFile": "node_modules/@radix-ui/react-popover/dist/popover.d.mts",
-  "catalogImport": "@/node_modules/@radix-ui/react-popover/dist/popover.d.mts",
-  "textSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "textSourceLine": 357,
-  "textSourceComponent": "Button",
+  "catalogFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
+  "catalogImport": "@/node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
   "editPolicy": "editable"
 }
