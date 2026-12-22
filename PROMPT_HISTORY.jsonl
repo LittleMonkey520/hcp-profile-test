@@ -141,3 +141,5 @@
 {"timestamp":"2026-12-21T21:13:35.393Z","prompt":"When individual HCP is selected and the user clicks \"x\" from the filtering pills, remove the pill and show all HCP","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-22T15:28:06.294Z","prompt":"On click of + Filter, add Date as one of the options to filter.\n","engine":"codex","model":"gpt-5.6-terra"}
 {"timestamp":"2026-12-22T18:09:37.009Z","prompt":"remove \"jump to\" selector","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-22T18:29:37.896Z","prompt":"ON click of \"+ Filter\" and i choose the Date from the popover, DO NOT close the popover, just update the content to the screenshot. figma: https://www.figma.com/design/FUjlp1M0xrCeTz3nWgTTYb/Olympus?m=auto&node-id=114550-116033&t=qvrsr4USnX3kzXkJ-1\n","engine":"codex","model":"gpt-5.6-terra"}
+{"timestamp":"2026-12-22T18:34:38.124Z","prompt":"on Date popover, show Last 12months instead of TOday","engine":"codex","model":"gpt-5.6-terra"}

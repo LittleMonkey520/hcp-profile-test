@@ -10,6 +10,7 @@ import { Button } from "@/components/zeta/buttons/button"
 import { Card, CardBody, CardHeader } from "@/components/zeta/cards/card"
 import { Avatar } from "@/components/zeta/avatars/avatar"
 import { Badge } from "@/components/zeta/content/badge"
+import { Checkbox } from "@/components/zeta/forms/checkbox"
 import { Input } from "@/components/zeta/forms/input"
 import { Toggle } from "@/components/zeta/forms/toggle"
 import { Popover } from "@/components/zeta/menus/popover"
@@ -102,11 +103,26 @@ const decileOptions = [
 ] as const
 
 const dateOptions = [
-  { value: "all", label: "All dates" },
-  { value: "30-days", label: "Last 30 days" },
-  { value: "90-days", label: "Last 90 days" },
-  { value: "12-months", label: "Last 12 months" },
+  { value: "today", label: "Today" },
+  { value: "yesterday", label: "Yesterday" },
+  { value: "last-7-days", label: "Last 7 days" },
+  { value: "last-30-days", label: "Last 30 days" },
 ] as const
+
+const dateFieldOptions = [
+  { value: "created", label: "Date created" },
+  { value: "modified", label: "Date modified" },
+  { value: "launched", label: "Date launched" },
+] as const
+
+type DateField = (typeof dateFieldOptions)[number]["value"]
+
+interface DateFilterValue {
+  range: string
+  fields: readonly DateField[]
+}
+
+const defaultDateFilter: DateFilterValue = { range: "today", fields: [] }
 
 const providerComposition = [
   { label: "Cardiology", value: 35, count: 250, percentage: "35.2%" },
@@ -259,20 +275,20 @@ function DecileFilter({ value, onChange }: DecileFilterProps) {
 }
 
 interface DateFilterProps {
-  value: string
-  onChange: (value: string) => void
+  value: DateFilterValue
+  onChange: (value: DateFilterValue) => void
 }
 
 function DateFilter({ value, onChange }: DateFilterProps) {
   const [open, setOpen] = React.useState(false)
-  const selectedOption = dateOptions.find((option) => option.value === value) ?? dateOptions[0]
+  const selectedOption = dateOptions.find((option) => option.value === value.range) ?? dateOptions[0]
 
   return (
     <Popover open={open} onOpenChange={setOpen} align="start" triggerButtonProps={{ variant: "secondary", size: "xs", className: "h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs" }} trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by date" className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">{selectedOption.label}</Button>}>
       <div className="grid w-full gap-3">
         <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Date</p><p className="text-xs text-muted-foreground">Limit the reporting period for this audience.</p></div>
         <div className="grid gap-1" role="group" aria-label="Date filters">
-          {dateOptions.map((option) => <Button key={option.value} type={value === option.value ? "Secondary" : "Ghost"} size="Small" className="w-full justify-start" onClick={() => { onChange(option.value); setOpen(false) }}>{option.label}</Button>)}
+          {dateOptions.map((option) => <Button key={option.value} type={value.range === option.value ? "Secondary" : "Ghost"} size="Small" className="w-full justify-start" onClick={() => { onChange({ ...value, range: option.value }); setOpen(false) }}>{option.label}</Button>)}
         </div>
       </div>
     </Popover>
@@ -319,27 +335,59 @@ type AudienceFilterId = "date" | "decile" | "hcp"
 interface AddAudienceFilterProps {
   activeFilters: readonly AudienceFilterId[]
   onAdd: (filter: AudienceFilterId) => void
+  onApplyDate: (value: DateFilterValue) => void
 }
 
-function AddAudienceFilter({ activeFilters, onAdd }: AddAudienceFilterProps) {
+function AddAudienceFilter({ activeFilters, onAdd, onApplyDate }: AddAudienceFilterProps) {
   const [open, setOpen] = React.useState(false)
+  const [view, setView] = React.useState<"menu" | "date">("menu")
+  const [dateFields, setDateFields] = React.useState<DateField[]>([])
+  const [dateRange, setDateRange] = React.useState(defaultDateFilter.range)
   const options: readonly { id: AudienceFilterId; label: string }[] = [
     { id: "date", label: "Date" },
     { id: "decile", label: "Deciles" },
     { id: "hcp", label: "Individual HCP" },
   ]
+  const allDateFieldsSelected = dateFields.length === dateFieldOptions.length
+  const resetDateView = () => {
+    setView("menu")
+    setDateFields([])
+    setDateRange(defaultDateFilter.range)
+  }
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen)
+    if (!nextOpen) resetDateView()
+  }
+  const toggleDateField = (field: DateField, checked: boolean) => {
+    setDateFields((current) => checked ? [...new Set([...current, field])] : current.filter((item) => item !== field))
+  }
+  const applyDateFilter = () => {
+    onApplyDate({ range: dateRange, fields: dateFields })
+    onAdd("date")
+    setOpen(false)
+  }
 
   return (
     <Popover
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={handleOpenChange}
       align="start"
       triggerButtonProps={{ variant: "outline", size: "xs" }}
       trigger={<Button type="Outline" size="Extra Small" aria-label="Add filter"><Plus aria-hidden="true" />Filter</Button>}
     >
-      <div className="grid w-full gap-1" role="menu" aria-label="Add audience filter">
-        {options.map((option) => <Button key={option.id} type="Ghost" size="Small" disabled={activeFilters.includes(option.id)} className="w-full justify-start" onClick={() => { onAdd(option.id); setOpen(false) }}>{option.label}</Button>)}
-      </div>
+      {view === "menu" ? <div className="grid w-full gap-1" role="menu" aria-label="Add audience filter">
+        {options.map((option) => <Button key={option.id} type="Ghost" size="Small" disabled={activeFilters.includes(option.id)} className="w-full justify-start" onClick={() => { if (option.id === "date") { setView("date"); return }; onAdd(option.id); setOpen(false) }}>{option.label}</Button>)}
+      </div> : <div className="grid w-full gap-4" role="group" aria-label="Date filter configuration">
+        <Checkbox label="All" checked={allDateFieldsSelected} onCheckedChange={(checked) => setDateFields(checked === true ? dateFieldOptions.map((option) => option.value) : [])} />
+        <div className="grid gap-3 sm:grid-cols-2">
+          {dateFieldOptions.map((option) => <Checkbox key={option.value} label={option.label} checked={dateFields.includes(option.value)} onCheckedChange={(checked) => toggleDateField(option.value, checked === true)} />)}
+        </div>
+        <Select value={dateRange} onValueChange={setDateRange}>
+          <SelectTrigger aria-label="Date range" className="w-full"><SelectValue /></SelectTrigger>
+          <SelectContent position="popper"><SelectGroup>{dateOptions.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectGroup></SelectContent>
+        </Select>
+        <div className="flex justify-end"><Button type="Default" size="Small" onClick={applyDateFilter}>Apply</Button></div>
+      </div>}
     </Popover>
   )
 }
@@ -744,7 +792,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
   const [decile, setDecile] = React.useState("all")
-  const [dateRange, setDateRange] = React.useState("all")
+  const [dateFilter, setDateFilter] = React.useState<DateFilterValue>(defaultDateFilter)
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
   const [actionBarType, setActionBarType] = React.useState<"Default" | "Filter applied" | "Search">("Default")
@@ -796,7 +844,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   </div>
   const removeFilter = (filter: AudienceFilterId) => {
     setActiveFilters((current) => current.filter((item) => item !== filter))
-    if (filter === "date") setDateRange("all")
+    if (filter === "date") setDateFilter(defaultDateFilter)
     if (filter === "decile") setDecile("all")
     if (filter === "hcp") setSelectedHcpId(null)
   }
@@ -816,7 +864,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         <Button variant="outline" size="icon" aria-label="More actions" disabled className="size-8 border-l-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Ellipsis className="size-4 opacity-50" /></Button>
       </ButtonGroup>
     </>}
-    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} />{activeFilters.includes("date") ? <AppliedAudienceFilter label="date" onRemove={() => removeFilter("date")}><DateFilter value={dateRange} onChange={setDateRange} /></AppliedAudienceFilter> : null}{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div> : undefined}
+    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} onApplyDate={setDateFilter} />{activeFilters.includes("date") ? <AppliedAudienceFilter label="date" onRemove={() => removeFilter("date")}><DateFilter value={dateFilter} onChange={setDateFilter} /></AppliedAudienceFilter> : null}{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div> : undefined}
     className="w-full"
   />
 
