@@ -828,6 +828,13 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
     if (filter === "decile") setDecile("all")
     if (filter === "hcp") setSelectedHcpId(null)
   }
+  const clearFilters = () => {
+    setActiveFilters([])
+    setDateFilter(defaultDateFilter)
+    setDecile("all")
+    setSelectedHcpId(null)
+    setActionBarType("Default")
+  }
   const actionBar = <ActionBar
     types={selectedIds.length === 0 && actionBarType === "Filter applied" ? "Default" : actionBarType}
     onTypesChange={setActionBarType}
@@ -844,7 +851,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
         <Button variant="outline" size="icon" aria-label="More actions" disabled className="size-8 border-l-0 bg-[hsl(var(--custom-bg-input-30))] p-2 shadow-xs"><Ellipsis className="size-4 opacity-50" /></Button>
       </ButtonGroup>
     </>}
-    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} onApplyDate={setDateFilter} />{activeFilters.includes("date") ? <Button variant="secondary" size="xs" aria-label="Remove Date filter" onClick={() => removeFilter("date")} className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">Date<X className="size-4" aria-hidden="true" /></Button> : null}{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div> : undefined}
+    slot2={selectedIds.length > 0 ? <div className="flex h-6 w-full items-center justify-between gap-4"><div className="flex min-w-0 items-center gap-2.5"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} onApplyDate={setDateFilter} />{activeFilters.includes("date") ? <Button variant="secondary" size="xs" aria-label="Remove Date filter" onClick={() => removeFilter("date")} className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">Date<X className="size-4" aria-hidden="true" /></Button> : null}{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div>{activeFilters.length > 0 ? <Button variant="ghost" size="xs" onClick={clearFilters} className="h-6 px-2 text-xs leading-3 font-normal">Clear filters</Button> : null}</div> : undefined}
     className="w-full"
   />
 
