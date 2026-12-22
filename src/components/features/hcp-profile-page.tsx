@@ -13,6 +13,7 @@ import { Badge } from "@/components/zeta/content/badge"
 import { Checkbox } from "@/components/zeta/forms/checkbox"
 import { Input } from "@/components/zeta/forms/input"
 import { Toggle } from "@/components/zeta/forms/toggle"
+import { Grid, GridItem } from "@/components/zeta/layouts/grid"
 import { Popover } from "@/components/zeta/menus/popover"
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/shadcn/button-group"
 import { NativeSelect, NativeSelectOption } from "@/components/shadcn/native-select"
@@ -857,36 +858,43 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
 
   if (selectedIds.length === 0) {
     return (
-      <main className="mx-auto flex min-h-full w-full max-w-7xl flex-1 flex-col gap-4 pb-4 pt-4">
-        {actionBar}
-        <section className="flex min-h-0 flex-1 items-center justify-center" aria-labelledby="audience-selection-heading">
-          <Empty className="max-w-md flex-none border-0 bg-transparent p-0">
-            <EmptyHeader className="w-full max-w-xl">
-              <EmptyMedia variant="default" aria-hidden="true"><UsersRound className="size-5" /></EmptyMedia>
-              <EmptyTitle id="audience-selection-heading">No audience selected</EmptyTitle>
-              <EmptyDescription>Select an audience to see its HCP profile</EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent className="max-w-md items-stretch text-left">
-              <Button type="Default" size="Small" className="self-center" onClick={() => setSegmentPickerOpen(true)}>Select audience</Button>
-            </EmptyContent>
-          </Empty>
-        </section>
-        <p className="p-4 text-xs text-muted-foreground">Prototype only · All figures are synthetic and do not represent actual HCPs or live Zeta data.</p>
-      </main>
+      <Grid columns={12} className="min-h-full py-4">
+        <GridItem span="full">{actionBar}</GridItem>
+        <GridItem span="full">
+          <section className="flex min-h-0 items-center justify-center" aria-labelledby="audience-selection-heading">
+            <Empty className="max-w-md flex-none border-0 bg-transparent p-0">
+              <EmptyHeader className="w-full max-w-xl">
+                <EmptyMedia variant="default" aria-hidden="true"><UsersRound className="size-5" /></EmptyMedia>
+                <EmptyTitle id="audience-selection-heading">No audience selected</EmptyTitle>
+                <EmptyDescription>Select an audience to see its HCP profile</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent className="max-w-md items-stretch text-left">
+                <Button type="Default" size="Small" className="self-center" onClick={() => setSegmentPickerOpen(true)}>Select audience</Button>
+              </EmptyContent>
+            </Empty>
+          </section>
+        </GridItem>
+        <GridItem span="full"><p className="text-xs text-muted-foreground">Prototype only · All figures are synthetic and do not represent actual HCPs or live Zeta data.</p></GridItem>
+      </Grid>
     )
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 pb-4 pt-4">
-      {actionBar}
-      {selectedHcp ? <IndividualHcpInsights profile={selectedHcp} /> : <>{athenaBrief}{audienceMetrics}{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
+    <Grid columns={12} className="py-4">
+      <GridItem span="full">{actionBar}</GridItem>
+      {selectedHcp ? <GridItem span="full"><IndividualHcpInsights profile={selectedHcp} /></GridItem> : <>
+        <GridItem span="full">{athenaBrief}</GridItem>
+        <GridItem span="full">{audienceMetrics}</GridItem>
+        <GridItem span="full">{presentationMode === "tabs" ? <Tabs orientation="horizontal" className="w-full flex-col" value={activeTab} onValueChange={(value) => setActiveTab(value as TabId)}>
           <TabsList variant="line" aria-label="HCP intelligence views">
-            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
+            {tabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id} className="after:bg-primary">{tab.label}</TabsTrigger>)}
           </TabsList>
           <section aria-label="Intelligence reports" className="grid gap-4">
             {tabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="pt-4"><TabInsights activeTab={tab.id} hcpCount={hcpCount} /></TabsContent>)}
           </section>
-        </Tabs> : <section aria-label="All intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section>}{presentationToggle}</>}
-    </main>
+        </Tabs> : <section aria-label="All intelligence reports" className="grid gap-8"><AllInsights hcpCount={hcpCount} /></section>}</GridItem>
+        <GridItem span="full">{presentationToggle}</GridItem>
+      </>}
+    </Grid>
   )
 }
