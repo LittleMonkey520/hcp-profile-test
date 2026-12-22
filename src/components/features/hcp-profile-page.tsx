@@ -101,6 +101,13 @@ const decileOptions = [
   { value: "third", label: "Third decile" },
 ] as const
 
+const dateOptions = [
+  { value: "all", label: "All dates" },
+  { value: "30-days", label: "Last 30 days" },
+  { value: "90-days", label: "Last 90 days" },
+  { value: "12-months", label: "Last 12 months" },
+] as const
+
 const allDataJumpItems = [
   { label: "Audience at a glance", target: "#audience-at-a-glance" },
   { label: "Prescribing behavior & trends", target: "#prescribing-behavior-trends" },
@@ -258,6 +265,27 @@ function DecileFilter({ value, onChange }: DecileFilterProps) {
   )
 }
 
+interface DateFilterProps {
+  value: string
+  onChange: (value: string) => void
+}
+
+function DateFilter({ value, onChange }: DateFilterProps) {
+  const [open, setOpen] = React.useState(false)
+  const selectedOption = dateOptions.find((option) => option.value === value) ?? dateOptions[0]
+
+  return (
+    <Popover open={open} onOpenChange={setOpen} align="start" triggerButtonProps={{ variant: "secondary", size: "xs", className: "h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs" }} trigger={<Button type="Secondary" size="Extra Small" aria-label="Filter by date" className="h-6 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs leading-3 font-normal shadow-xs">{selectedOption.label}</Button>}>
+      <div className="grid w-full gap-3">
+        <div className="grid gap-1"><p className="text-sm font-semibold text-foreground">Date</p><p className="text-xs text-muted-foreground">Limit the reporting period for this audience.</p></div>
+        <div className="grid gap-1" role="group" aria-label="Date filters">
+          {dateOptions.map((option) => <Button key={option.value} type={value === option.value ? "Secondary" : "Ghost"} size="Small" className="w-full justify-start" onClick={() => { onChange(option.value); setOpen(false) }}>{option.label}</Button>)}
+        </div>
+      </div>
+    </Popover>
+  )
+}
+
 interface IndividualHcpFilterProps {
   selectedAudienceIds: readonly AudienceId[]
   selectedHcpId: string | null
@@ -293,7 +321,7 @@ function IndividualHcpFilter({ selectedAudienceIds, selectedHcpId, onSelectHcp }
   )
 }
 
-type AudienceFilterId = "decile" | "hcp"
+type AudienceFilterId = "date" | "decile" | "hcp"
 
 interface AddAudienceFilterProps {
   activeFilters: readonly AudienceFilterId[]
@@ -303,6 +331,7 @@ interface AddAudienceFilterProps {
 function AddAudienceFilter({ activeFilters, onAdd }: AddAudienceFilterProps) {
   const [open, setOpen] = React.useState(false)
   const options: readonly { id: AudienceFilterId; label: string }[] = [
+    { id: "date", label: "Date" },
     { id: "decile", label: "Deciles" },
     { id: "hcp", label: "Individual HCP" },
   ]
@@ -739,6 +768,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   const [selectedIds, setSelectedIds] = React.useState<AudienceId[]>([])
   const [selectedHcpId, setSelectedHcpId] = React.useState<string | null>(null)
   const [decile, setDecile] = React.useState("all")
+  const [dateRange, setDateRange] = React.useState("all")
   const [activeTab, setActiveTab] = React.useState<TabId>("profile")
   const [presentationMode, setPresentationMode] = React.useState<PresentationMode>("all-data")
   const [actionBarType, setActionBarType] = React.useState<"Default" | "Filter applied" | "Search">("Default")
@@ -790,6 +820,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
   </div>
   const removeFilter = (filter: AudienceFilterId) => {
     setActiveFilters((current) => current.filter((item) => item !== filter))
+    if (filter === "date") setDateRange("all")
     if (filter === "decile") setDecile("all")
     if (filter === "hcp") setSelectedHcpId(null)
   }
@@ -810,7 +841,7 @@ export function HcpProfilePage({}: HcpProfilePageProps) {
       </ButtonGroup>
       {selectedIds.length > 0 && presentationMode === "all-data" ? <JumpToMenu /> : null}
     </>}
-    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} />{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div> : undefined}
+    slot2={selectedIds.length > 0 ? <div className="flex w-full flex-wrap items-center gap-2"><AddAudienceFilter activeFilters={activeFilters} onAdd={(filter) => setActiveFilters((current) => current.includes(filter) ? current : [...current, filter])} />{activeFilters.includes("date") ? <AppliedAudienceFilter label="date" onRemove={() => removeFilter("date")}><DateFilter value={dateRange} onChange={setDateRange} /></AppliedAudienceFilter> : null}{activeFilters.includes("decile") ? <AppliedAudienceFilter label="decile" onRemove={() => removeFilter("decile")}><DecileFilter value={decile} onChange={setDecile} /></AppliedAudienceFilter> : null}{activeFilters.includes("hcp") ? <AppliedAudienceFilter label="individual HCP" onRemove={() => removeFilter("hcp")}><IndividualHcpFilter selectedAudienceIds={selectedIds} selectedHcpId={selectedHcpId} onSelectHcp={setSelectedHcpId} /></AppliedAudienceFilter> : null}</div> : undefined}
     className="w-full"
   />
 
