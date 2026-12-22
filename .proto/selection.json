@@ -1,65 +1,51 @@
 {
-  "tag": "button",
-  "hasElementChildren": false,
+  "tag": "div",
+  "hasElementChildren": true,
   "id": null,
   "classes": [
-    "group/button",
+    "group/tabs-list",
     "inline-flex",
-    "shrink-0",
+    "w-fit",
     "items-center",
     "justify-center",
-    "border",
-    "border-transparent",
-    "bg-clip-padding",
-    "text-sm",
-    "font-medium",
-    "whitespace-nowrap",
-    "transition-all",
-    "outline-none",
-    "select-none",
-    "focus-visible:border-ring",
-    "focus-visible:ring-3",
-    "focus-visible:ring-ring/50",
-    "active:not-aria-[haspopup]:translate-y-px",
-    "disabled:pointer-events-none",
-    "disabled:opacity-50",
-    "aria-invalid:border-destructive",
-    "aria-invalid:ring-3",
-    "aria-invalid:ring-destructive/20",
-    "dark:aria-invalid:border-destructive/50",
-    "dark:aria-invalid:ring-destructive/40",
-    "[&_svg]:pointer-events-none",
-    "[&_svg]:shrink-0",
-    "[&_svg:not([class*='size-'])]:size-4",
-    "bg-primary",
-    "text-primary-foreground",
-    "hover:bg-primary/80",
-    "h-8",
+    "rounded-lg",
+    "p-[3px]",
+    "text-muted-foreground",
+    "group-data-horizontal/tabs:h-9",
+    "group-data-vertical/tabs:h-fit",
+    "group-data-vertical/tabs:flex-col",
+    "data-[variant=line]:rounded-none",
     "gap-1",
-    "rounded-[min(var(--radius-md),10px)]",
-    "px-2.5",
-    "in-data-[slot=button-group]:rounded-md",
-    "has-data-[icon=inline-end]:pr-1.5",
-    "has-data-[icon=inline-start]:pl-1.5"
+    "bg-transparent"
   ],
-  "text": "Select audience",
-  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.min-h-full > section.flex.min-h-0.flex-1 > div.flex.w-full.min-w-0 > div.flex.w-full.min-w-0:nth-of-type(2) > button.group\\/button.inline-flex.shrink-0",
+  "text": "Audience at a glance Prescribing behavior & trends Media opportunities Blue Jean Moments",
+  "ariaLabel": "HCP intelligence views",
+  "selector": "div.h-screen.w-full.flex:nth-of-type(2) > div.relative.isolate.flex:nth-of-type(2) > main.relative.flex.min-h-0 > div.relative.flex.min-h-0 > div.min-h-0.w-full.flex-1 > main.mx-auto.flex.w-full > div.group\\/tabs.flex.gap-2:nth-of-type(4) > div.group\\/tabs-list.inline-flex.w-fit",
   "testId": null,
-  "path": "body > div > div > main > div > div > main > section > div > div > button",
-  "outerHtml": "<button data-slot=\"button\" data-variant=\"default\" data-size=\"sm\" class=\"group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-inva…",
+  "path": "body > div > div > main > div > div > main > div > div",
+  "outerHtml": "<div role=\"tablist\" aria-orientation=\"horizontal\" data-slot=\"tabs-list\" data-variant=\"line\" class=\"group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-9 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none gap-1 bg-transparent\" aria-label=\"HCP intelligence views\" tabindex=\"0\" data-orientation=\"horizontal\" style=\"outline: none;\"><button type=\"button\" rol…",
   "rect": {
-    "x": 762,
-    "y": 762,
-    "width": 448,
-    "height": 32
+    "x": 346,
+    "y": 533,
+    "width": 641,
+    "height": 36
   },
-  "url": "http://127.0.0.1:3000/#prescribing-behavior-trends",
-  "pickedAt": "2026-12-21T20:50:17.710Z",
-  "reactComponent": "Button",
+  "url": "http://127.0.0.1:3000/",
+  "pickedAt": "2026-12-22T19:06:25.012Z",
+  "reactComponent": "TabsList",
   "reactComponentChain": [
-    "Button",
-    "EmptyContent",
-    "Empty",
+    "Primitive.div",
+    "Primitive.div.Slot",
+    "RovingFocusGroupProvider",
+    "RovingFocusGroupImpl",
+    "RovingFocusGroupCollectionSlot.Slot",
+    "RovingFocusGroupCollectionSlot",
+    "RovingFocusGroupCollectionProviderProvider",
+    "RovingFocusGroupCollectionProvider",
+    "RovingFocusGroup",
+    "TabsList",
+    "TabsProvider",
+    "Tabs",
     "HcpProfilePage",
     "SegmentViewNode",
     "InnerLayoutRouter",
@@ -87,42 +73,133 @@
     "RootErrorBoundary",
     "AppRouter",
     "ServerRoot",
-    "Root"
+    "Root",
+    "Primitive.button",
+    "Primitive.span.Slot",
+    "Primitive.span",
+    "RovingFocusGroupCollectionItemSlot.Slot",
+    "RovingFocusGroupCollectionItemSlot",
+    "RovingFocusGroupItem",
+    "TabsTrigger"
   ],
   "exactNodeSourceFile": null,
-  "exactNodeOwner": "Button",
+  "exactNodeOwner": "Primitive.div",
   "sourceFile": "src/components/features/hcp-profile-page.tsx",
-  "sourceLine": 699,
+  "sourceLine": 883,
   "dataAttributes": {
-    "data-slot": "button",
-    "data-variant": "default",
-    "data-size": "sm",
-    "data-figma-state": "enabled"
+    "data-slot": "tabs-list",
+    "data-variant": "line",
+    "data-orientation": "horizontal"
   },
   "isDesignSystemSource": false,
   "reactSourceChain": [
     {
-      "component": "Button",
+      "component": null,
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "EmptyContent",
+      "component": "Primitive.div",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "Empty",
+      "component": "Primitive.div.Slot",
       "sourceFile": null,
       "sourceLine": null
+    },
+    {
+      "component": "Primitive.div",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupImpl",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionSlot.Slot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionSlot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionProviderProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroup",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsList",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsList",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 883
+    },
+    {
+      "component": "Primitive.div",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsProvider",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Tabs",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Tabs",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 882
+    },
+    {
+      "component": null,
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 860
     },
     {
       "component": "HcpProfilePage",
+      "sourceFile": "src/app/(app)/page.tsx",
+      "sourceLine": 4
+    },
+    {
+      "component": "SegmentViewNode",
       "sourceFile": null,
       "sourceLine": null
     },
     {
-      "component": "SegmentViewNode",
+      "component": null,
       "sourceFile": null,
       "sourceLine": null
     },
@@ -177,6 +254,16 @@
       "sourceLine": null
     },
     {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
       "component": "SegmentStateProvider",
       "sourceFile": null,
       "sourceLine": null
@@ -188,38 +275,58 @@
     },
     {
       "component": null,
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/components/ShellLayout.tsx",
+      "sourceLine": 5
+    },
+    {
+      "component": null,
+      "sourceFile": "src/components/zeta/layouts/layout.tsx",
+      "sourceLine": 329
+    },
+    {
+      "component": null,
+      "sourceFile": "src/components/zeta/layouts/layout.tsx",
+      "sourceLine": 313
+    },
+    {
+      "component": null,
+      "sourceFile": "src/components/zeta/layouts/layout.tsx",
+      "sourceLine": 232
     },
     {
       "component": "Layout",
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/components/olympus/patterns/layout-default.tsx",
+      "sourceLine": 68
     },
     {
       "component": "LayoutDefault",
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+      "sourceLine": 104
+    },
+    {
+      "component": null,
+      "sourceFile": "src/components/zeta/layouts/appshell.tsx",
+      "sourceLine": 89
     },
     {
       "component": "AppShell",
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/components/olympus/starter-shells/zmp.tsx",
+      "sourceLine": 40
     },
     {
       "component": "ZmpStarterShell",
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/components/ShellLayout.tsx",
+      "sourceLine": 5
     },
     {
       "component": null,
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/app/layout.tsx",
+      "sourceLine": 12
     },
     {
       "component": null,
-      "sourceFile": null,
-      "sourceLine": null
+      "sourceFile": "src/app/layout.tsx",
+      "sourceLine": 11
     },
     {
       "component": null,
@@ -233,6 +340,16 @@
     },
     {
       "component": "__next_root_layout_boundary__",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RedirectBoundary",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "HTTPAccessFallbackBoundary",
       "sourceFile": null,
       "sourceLine": null
     },
@@ -252,6 +369,36 @@
       "sourceLine": null
     },
     {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
       "component": "Router",
       "sourceFile": null,
       "sourceLine": null
@@ -262,12 +409,22 @@
       "sourceLine": null
     },
     {
+      "component": "ErrorBoundary",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
       "component": "RootErrorBoundary",
       "sourceFile": null,
       "sourceLine": null
     },
     {
       "component": "AppRouter",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": null,
       "sourceFile": null,
       "sourceLine": null
     },
@@ -290,41 +447,165 @@
       "component": null,
       "sourceFile": null,
       "sourceLine": null
+    },
+    {
+      "component": "Primitive.button",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Primitive.span.Slot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "Primitive.span",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionItemSlot.Slot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupCollectionItemSlot",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "RovingFocusGroupItem",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsTrigger",
+      "sourceFile": null,
+      "sourceLine": null
+    },
+    {
+      "component": "TabsTrigger",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "sourceLine": 884
     }
   ],
   "exactComponentChain": [
     {
-      "component": "Button",
+      "component": "Primitive.div",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "Button",
+      "callsiteOwner": "Primitive.div.Slot",
       "isHostRoot": true
     },
     {
-      "component": "Button",
+      "component": "Primitive.div.Slot",
       "callsiteFile": null,
       "callsiteLine": null,
+      "callsiteOwner": "Primitive.div",
+      "isHostRoot": true
+    },
+    {
+      "component": "Primitive.div",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroupImpl",
+      "isHostRoot": true
+    },
+    {
+      "component": "RovingFocusGroupProvider",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroupImpl",
+      "isHostRoot": true
+    },
+    {
+      "component": "RovingFocusGroupImpl",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroupCollectionSlot.Slot",
+      "isHostRoot": true
+    },
+    {
+      "component": "RovingFocusGroupCollectionSlot.Slot",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroupCollectionSlot",
+      "isHostRoot": true
+    },
+    {
+      "component": "RovingFocusGroupCollectionSlot",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroup",
+      "isHostRoot": true
+    },
+    {
+      "component": "RovingFocusGroupCollectionProviderProvider",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroupCollectionProvider",
+      "isHostRoot": true
+    },
+    {
+      "component": "RovingFocusGroupCollectionProvider",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "RovingFocusGroup",
+      "isHostRoot": true
+    },
+    {
+      "component": "RovingFocusGroup",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "TabsList",
+      "isHostRoot": true
+    },
+    {
+      "component": "TabsList",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "TabsList",
+      "isHostRoot": true
+    },
+    {
+      "component": "TabsList",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 883,
       "callsiteOwner": "HcpProfilePage",
       "isHostRoot": true
     },
     {
-      "component": "EmptyContent",
+      "component": "Primitive.div",
       "callsiteFile": null,
       "callsiteLine": null,
-      "callsiteOwner": "HcpProfilePage",
+      "callsiteOwner": "Tabs",
       "isHostRoot": false
     },
     {
-      "component": "Empty",
+      "component": "TabsProvider",
       "callsiteFile": null,
       "callsiteLine": null,
+      "callsiteOwner": "Tabs",
+      "isHostRoot": false
+    },
+    {
+      "component": "Tabs",
+      "callsiteFile": null,
+      "callsiteLine": null,
+      "callsiteOwner": "Tabs",
+      "isHostRoot": false
+    },
+    {
+      "component": "Tabs",
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/features/hcp-profile-page.tsx",
+      "callsiteLine": 882,
       "callsiteOwner": "HcpProfilePage",
       "isHostRoot": false
     },
     {
       "component": "HcpProfilePage",
-      "callsiteFile": null,
-      "callsiteLine": null,
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/app/(app)/page.tsx",
+      "callsiteLine": 4,
       "callsiteOwner": "HomePage",
       "isHostRoot": false
     },
@@ -421,29 +702,29 @@
     },
     {
       "component": "Layout",
-      "callsiteFile": null,
-      "callsiteLine": null,
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/olympus/patterns/layout-default.tsx",
+      "callsiteLine": 68,
       "callsiteOwner": "LayoutDefault",
       "isHostRoot": false
     },
     {
       "component": "LayoutDefault",
-      "callsiteFile": null,
-      "callsiteLine": null,
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/zeta/layouts/appshell.tsx",
+      "callsiteLine": 104,
       "callsiteOwner": "AppShell",
       "isHostRoot": false
     },
     {
       "component": "AppShell",
-      "callsiteFile": null,
-      "callsiteLine": null,
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/olympus/starter-shells/zmp.tsx",
+      "callsiteLine": 40,
       "callsiteOwner": "ZmpStarterShell",
       "isHostRoot": false
     },
     {
       "component": "ZmpStarterShell",
-      "callsiteFile": null,
-      "callsiteLine": null,
+      "callsiteFile": "/Users/EKim/Documents/ODS/hcp-profile-test/src/components/ShellLayout.tsx",
+      "callsiteLine": 5,
       "callsiteOwner": "ShellLayout",
       "isHostRoot": false
     },
@@ -654,11 +935,426 @@
   "textEditPolicy": "freeform",
   "ownerComponent": "HcpProfilePage",
   "ownerSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "ownerSourceLine": 699,
+  "ownerSourceLine": 883,
   "componentBoundaryHasDesignSystem": true,
-  "componentBoundary": "unknown",
-  "textSourceFile": "src/components/features/hcp-profile-page.tsx",
-  "textSourceLine": 784,
-  "textSourceComponent": "Button",
+  "componentBoundary": "instance",
+  "componentApiChain": [
+    {
+      "component": "TabsList",
+      "sourceFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
+      "props": [
+        "loop",
+        "asChild",
+        "variant"
+      ],
+      "propConstraints": {
+        "loop": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean"
+        },
+        "asChild": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean"
+        },
+        "variant": {
+          "allowedValues": [
+            "line",
+            "default"
+          ],
+          "kind": "enum"
+        }
+      },
+      "instanceFile": "src/components/features/hcp-profile-page.tsx",
+      "instanceLine": 883,
+      "instanceValues": {
+        "loop": "__unset__",
+        "asChild": "__unset__",
+        "variant": "line"
+      }
+    },
+    {
+      "component": "Tabs",
+      "sourceFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
+      "props": [
+        "value",
+        "defaultValue",
+        "onValueChange",
+        "orientation",
+        "dir",
+        "activationMode",
+        "asChild"
+      ],
+      "propConstraints": {
+        "value": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "defaultValue": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "orientation": {
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ],
+          "kind": "enum"
+        },
+        "dir": {
+          "allowedValues": [
+            "ltr",
+            "rtl"
+          ],
+          "kind": "enum"
+        },
+        "activationMode": {
+          "allowedValues": [
+            "manual",
+            "automatic"
+          ],
+          "kind": "enum"
+        },
+        "asChild": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean"
+        }
+      }
+    },
+    {
+      "component": "HcpProfilePage",
+      "sourceFile": "src/components/features/hcp-profile-page.tsx",
+      "props": []
+    },
+    {
+      "component": "Layout",
+      "sourceFile": "src/components/zeta/layouts/layout.tsx",
+      "props": [
+        "layoutType",
+        "pageHeader",
+        "pageHeaderProps",
+        "header",
+        "alert",
+        "showHero",
+        "hero",
+        "heroProps",
+        "tabs",
+        "activeTabId",
+        "onTabChange",
+        "onTabClose",
+        "onAddTab",
+        "breadcrumb",
+        "contentHeader",
+        "showHeader",
+        "stepper",
+        "steps",
+        "footer",
+        "showMiniMap",
+        "miniMap",
+        "fab",
+        "starterIcon",
+        "starterTitle",
+        "starterDescription",
+        "starterPrimaryLabel",
+        "starterSecondaryLabel",
+        "onStarterPrimary",
+        "onStarterSecondary",
+        "illustration",
+        "canvasAssetSrc",
+        "children",
+        "className",
+        "heroProps.heroBackground",
+        "heroProps.heroIllustration",
+        "heroProps.description",
+        "heroProps.title",
+        "heroProps.children",
+        "heroProps.className"
+      ],
+      "propConstraints": {
+        "layoutType": {
+          "allowedValues": [
+            "Default",
+            "Canvas",
+            "Stepper",
+            "Starter Page"
+          ],
+          "kind": "enum",
+          "defaultValue": "Default"
+        },
+        "showHero": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean",
+          "defaultValue": "false"
+        },
+        "showHeader": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean",
+          "defaultValue": "false"
+        },
+        "showMiniMap": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "boolean",
+          "defaultValue": "false"
+        },
+        "pageHeader": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "header": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "alert": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "defaultValue": "false"
+        },
+        "hero": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "heroProps.heroBackground": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "heroProps.heroIllustration": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "heroProps.description": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "heroProps.title": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "heroProps.children": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "heroProps.className": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "tabs": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "defaultValue": "false"
+        },
+        "activeTabId": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "breadcrumb": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "contentHeader": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "stepper": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "footer": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "miniMap": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "fab": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "starterIcon": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "starterTitle": {
+          "allowedValues": [],
+          "kind": "string",
+          "defaultValue": "Title"
+        },
+        "starterDescription": {
+          "allowedValues": [],
+          "kind": "string",
+          "defaultValue": "Description"
+        },
+        "starterPrimaryLabel": {
+          "allowedValues": [],
+          "kind": "string",
+          "defaultValue": "Button"
+        },
+        "starterSecondaryLabel": {
+          "allowedValues": [],
+          "kind": "string",
+          "defaultValue": "Button"
+        },
+        "illustration": {
+          "allowedValues": [
+            "47",
+            "46",
+            "45",
+            "44",
+            "43",
+            "42",
+            "41",
+            "40",
+            "39",
+            "38",
+            "37",
+            "36",
+            "35",
+            "34",
+            "33",
+            "32",
+            "31",
+            "30",
+            "29",
+            "28",
+            "27",
+            "26",
+            "25",
+            "24",
+            "23",
+            "22",
+            "21",
+            "20",
+            "19",
+            "18",
+            "17",
+            "16",
+            "15",
+            "14",
+            "13",
+            "12",
+            "11",
+            "10",
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "kind": "enum",
+          "defaultValue": "31"
+        },
+        "canvasAssetSrc": {
+          "allowedValues": [],
+          "kind": "string"
+        },
+        "children": {
+          "allowedValues": [
+            "true",
+            "false"
+          ],
+          "kind": "visibility",
+          "requiresContent": true
+        },
+        "className": {
+          "allowedValues": [],
+          "kind": "string"
+        }
+      }
+    }
+  ],
+  "configurableProps": [
+    "loop",
+    "asChild",
+    "variant"
+  ],
+  "catalogFile": "node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
+  "catalogImport": "@/node_modules/@olympus/ui/packages/ui/src/primitives/tabs.d.ts",
   "editPolicy": "editable"
 }

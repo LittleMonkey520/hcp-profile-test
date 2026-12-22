@@ -5147,7 +5147,7 @@
     {
       "from": "src/styles/olympus.css",
       "to": "src/design-system/tokens/globals.css",
-      "sha256": "bad596741e8cfea62f262ddb8718439a53c5d671ab8ffeec6733a032b6b106bc"
+      "sha256": "831722bfed0d61e9f7dde82948639aa76a57827264f75d6b64d09b932caecb15"
     },
     {
       "from": "starter-shells.json",
